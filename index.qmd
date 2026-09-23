@@ -1,0 +1,7 @@
+---
+title: "Amapolaa.github.io"
+---
+
+This is a my personal website. Happy Fall!!
+
+To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
