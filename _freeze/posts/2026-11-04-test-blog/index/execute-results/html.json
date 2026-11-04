@@ -1,0 +1,15 @@
+{
+  "hash": "f0d46f46a300adfc59c6cfba6f932cd0",
+  "result": {
+    "engine": "knitr",
+    "markdown": "---\ntitle: \"My first BLOG!! :D\"\ndescription: \"A short description that appears on the listening page.\"\n\ndate: 11-04-2026\ncategories: [Quarto, R, MEDS, Geospatial]\nbibiliography: references.bib\ncitation:\n    url: https://amapolaa,github.io/posts/2026-11-04-test-blog/\ndraft: false\n---\n\nHere is where your blog post will begin..\n\n\n## Method 1 to add footnote\n\n\n::: {.cell}\n\n```{.r .cell-code}\n1+1\n```\n\n::: {.cell-output .cell-output-stdout}\n\n```\n[1] 2\n```\n\n\n:::\n:::\n\n\n\nThis was explored in previous work (@Csik2021)",
+    "supporting": [],
+    "filters": [
+      "rmarkdown/pagebreak.lua"
+    ],
+    "includes": {},
+    "engineDependencies": {},
+    "preserve": {},
+    "postProcess": true
+  }
+}

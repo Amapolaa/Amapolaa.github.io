@@ -1,0 +1,22 @@
+---
+title: "My first BLOG!! :D"
+description: "A short description that appears on the listening page."
+date: 11-04-2026
+categories: [Quarto, R, MEDS, Geospatial]
+bibiliography: references.bib
+citation:
+    url: https://amapolaa,github.io/posts/2026-11-04-test-blog/
+draft: false
+---
+
+Here is where your blog post will begin..
+
+
+## Method 1 to add footnote
+
+```{r}
+1+1
+```
+
+
+This was explored in previous work (@Csik2021)

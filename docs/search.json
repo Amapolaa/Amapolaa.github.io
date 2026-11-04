@@ -4,13 +4,34 @@
     "href": "about.html",
     "title": "About",
     "section": "",
-    "text": "About this site"
+    "text": "About this site. Under construction"
   },
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Amapolaa.github.io",
+    "title": "Amapola Garcia",
     "section": "",
-    "text": "This is a my personal website. Happy Fall!!\nTo learn more about Quarto websites visit https://quarto.org/docs/websites."
+    "text": "This is a my personal website. Happy Fall!!"
+  },
+  {
+    "objectID": "post.html",
+    "href": "post.html",
+    "title": "Blog",
+    "section": "",
+    "text": "My first BLOG!! :D\n\n\n\nQuarto\n\nR\n\nMEDS\n\nGeospatial\n\n\n\nA short description that appears on the listening page.\n\n\n\n\n\n\nNov 4, 2026\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "posts/2026-11-04-test-blog/index.html",
+    "href": "posts/2026-11-04-test-blog/index.html",
+    "title": "My first BLOG!! :D",
+    "section": "",
+    "text": "Here is where your blog post will begin.."
+  },
+  {
+    "objectID": "posts/2026-11-04-test-blog/index.html#method-1-to-add-footnote",
+    "href": "posts/2026-11-04-test-blog/index.html#method-1-to-add-footnote",
+    "title": "My first BLOG!! :D",
+    "section": "Method 1 to add footnote",
+    "text": "Method 1 to add footnote\n\n1+1\n\n[1] 2\n\n\nThis was explored in previous work (@Csik2021)"
   }
 ]

@@ -3,20 +3,19 @@ project:
   output-dir: docs
 
 website:
-  title: "Amapolaa.github.io"
+  title: "Amapola Garcia"
   navbar:
     left:
       - href: index.qmd
         text: Home
       - about.qmd
+      - post.qmd
+      - href: resources.qmd
+        text: Resources
 
 format:
   html:
-    theme: 
-      - cosmo
-      - brand
-    css: styles.css
+    theme: styles.scss  # replaces `css: styles.css`
+    mainfont: Nunito
     toc: true
-
-
-
+    page-layout: full

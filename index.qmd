@@ -1,7 +1,20 @@
 ---
-title: "Amapolaa.github.io"
+title: "Amapola Garcia"
+image: "images/profile_pic.png"
+toc : false
+about: 
+  template: jolla
+  image-shape: round
+  image-width: 10em
+  links:
+    - text: LinkedIn
+      href: https://www.linkedin.com/in/amapolagarcia/
+      target: _blank
+    - text: GitHub
+      href: https://github.com/Amapolaa
+      target: _blank 
+    - text: Email
+      href: mailto:amapola.agg@gmail.com 
 ---
 
 This is a my personal website. Happy Fall!!
-
-To learn more about Quarto websites visit <https://quarto.org/docs/websites>.

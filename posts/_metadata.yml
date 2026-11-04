@@ -1,0 +1,14 @@
+freeze: auto #uses the freeze that doesnt re-render when we do quarto preview
+
+title-block-banner: true #makes a colored banner and content underneath it
+
+
+# you add this so you can add to all of your blog post
+author:
+    -name: Amapola Garcia
+    url: https://github.com/Amapolaa
+    affiliations:
+     Masters of Enviromental Data Science Program @ The Bren School
+    affiliation-url: https://ucsb-meds.github.io/
+
+    [^1]: Here is the associated footnote text.
