@@ -21,6 +21,41 @@ The 2021 Texas power crisis unfolded in February, when severe winter weather str
 ## Research Question
 
 # Background and Methodology
+## Setup
+```{r}
+#Load all of the libraries
+library(sf)
+library(stars)
+library(tidyverse)
+library(tmap)
+library(here)
+```
+
+## Night Lights
+```{r}
+#Set the path to the folder containing the night-light raster files
+data_dir <- here::here("posts/2026-11-30-texas-winter-outage/data/VNP46A1")
+
+#Find all TIFF files in that folder and save their file paths
+night_light_files <- list.files(
+    data_dir,
+    pattern = "\\.tif$", # looks for files ending in tif
+    full.names = TRUE, #inlcude the folder path for each file
+    ignore.case = TRUE #matches .tif
+)|> 
+    sort() #sorts ascending order
+
+#Read the two tiles collected on February 7
+night_20210207_h08v05 <- stars::read_stars(night_light_files[1])
+night_20210207_h08v06 <- stars::read_stars(night_light_files[2])
+
+#Read the two tiles collected on February 16
+night_20210216_h08v05 <- stars::read_stars(night_light_files[3])
+night_20210216_h08v06 <- stars::read_stars(night_light_files[4])
+
+```
+
+
 
 # Core findings/ Analysis
 
