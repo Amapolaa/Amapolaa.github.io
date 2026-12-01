@@ -1,22 +1,39 @@
 ---
-title: "My first BLOG!! :D"
-description: "A short description that appears on the listening page."
-date: 11-04-2026
-categories: [Quarto, R, MEDS, Geospatial]
+title: " What Houston Night Lights Can Show About Possible Outages During Winter Storm Uri"
+subtitle: "A satellite-based screening of possible blackout areas during the 2021 winter storm"
+description: "Comparing satellite night-light images from February 7 and 16, 2021, to map possible outage areas in Houston and estimate how many mapped residential buildings overlapped them."
+author:
+- name: Amapola Garcia
+url: https://github.com/Amapolaa/Texas-Winter-Outage
+date: 11-30-2026
+categories: [Geospatial,Quarto, R, Remote Sensing]
 bibiliography: references.bib
 citation:
-    url: https://amapolaa,github.io/posts/2026-11-04-test-blog/
+    url: h
+image: "figures/texas.png"
 draft: false
 ---
 
-Here is where your blog post will begin..
+# About
+
+In February 2021, winter storm Uri hit Texas, where about 4.5 million customers lost power. One of the storm's biggest impacts hit Texas, where people across the state suffered extended outages of electricity and water. 
 
 
-## Method 1 to add footnote
 
-```{r}
-1+1
-```
+## Research Question
+
+# Background and Methodology
+
+# Core findings/ Analysis
+
+# Limitations
+
+# Takeaways
+
+# Conclusion
 
 
-This was explored in previous work (@Csik2021)
+# References
+
+Campbell, J. (2021). 2021 Texas power crisis. EBSCO. https://www.ebsco.com/research-starters/power-and-energy/2021-texas-power-crisis/
+

@@ -18,7 +18,7 @@
     "href": "post.html",
     "title": "Blog",
     "section": "",
-    "text": "My first BLOG!! :D\n\n\n\nQuarto\n\nR\n\nMEDS\n\nGeospatial\n\n\n\nA short description that appears on the listening page.\n\n\n\n\n\n\nNov 4, 2026\n\n\n\n\n\n\nNo matching items"
+    "text": "What Houston Night Lights Can Show About Possible Outages During Winter Storm Uri\n\n\n\nGeospatial\n\nQuarto\n\nR\n\nRemote Sensing\n\n\n\nComparing satellite night-light images from February 7 and 16, 2021, to map possible outage areas in Houston and estimate how many mapped residential buildings overlapped…\n\n\n\nAmapola Garcia\n\n\nNov 30, 2026\n\n\n\n\n\n\n\n\n\n\n\nMy first BLOG!! :D\n\n\n\nQuarto\n\nR\n\nMEDS\n\nGeospatial\n\n\n\nA short description that appears on the listening page.\n\n\n\n\n\n\nNov 4, 2026\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "posts/2026-11-04-test-blog/index.html",
@@ -31,6 +31,20 @@
     "objectID": "posts/2026-11-04-test-blog/index.html#method-1-to-add-footnote",
     "href": "posts/2026-11-04-test-blog/index.html#method-1-to-add-footnote",
     "title": "My first BLOG!! :D",
+    "section": "Method 1 to add footnote",
+    "text": "Method 1 to add footnote\n\n1+1\n\n[1] 2\n\n\nThis was explored in previous work (@Csik2021)"
+  },
+  {
+    "objectID": "posts/2026-11-30-texas-winter-outage/index.html",
+    "href": "posts/2026-11-30-texas-winter-outage/index.html",
+    "title": "What Houston Night Lights Can Show About Possible Outages During Winter Storm Uri",
+    "section": "",
+    "text": "In Feburary 2021, a major winter storm swept across the U.S. central plains, setting nationwide records for low temperatures. One of the storm’s biggest impacts hit Texas, where people across the state suffered extended outages of electricity and water. It was one of the worst winter weather events in history, causing loss of life and economic impacts that will unfold over years. When disaster strikes, the flurry of political positioning and finger-pointing can make it difficult to understand what really happened."
+  },
+  {
+    "objectID": "posts/2026-11-30-texas-winter-outage/index.html#method-1-to-add-footnote",
+    "href": "posts/2026-11-30-texas-winter-outage/index.html#method-1-to-add-footnote",
+    "title": "Texas Winter Outage",
     "section": "Method 1 to add footnote",
     "text": "Method 1 to add footnote\n\n1+1\n\n[1] 2\n\n\nThis was explored in previous work (@Csik2021)"
   }
