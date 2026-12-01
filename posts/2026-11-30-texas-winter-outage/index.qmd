@@ -14,10 +14,8 @@ image: "figures/texas.png"
 draft: false
 ---
 
-# About
-
-In February 2021, winter storm Uri hit Texas, where about 4.5 million customers lost power. One of the storm's biggest impacts hit Texas, where people across the state suffered extended outages of electricity and water. 
-
+# Introduction
+The 2021 Texas power crisis unfolded in February, when severe winter weather struck the state and put unprecedented strain on its power grid. An ice storm, followed by two additional winter storms, drove temperatures below freezing and prompted the Electric Reliability Council of Texas (ERCOT) to initiate rolling blackouts. Power outages left over 4.8 million customers without electricity for extended periods (Campbell, J., 2021). It was one of the worst crises in Texas, with reported deaths and significant outages affecting electricity and water infrastructure. This scale of events raises a practical question: Where did VIIRS night-light data show possible blackout areas during Winter Storm Uri, and how many mapped residential building features overlapped those areas?
 
 
 ## Research Question
