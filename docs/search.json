@@ -18,7 +18,7 @@
     "href": "post.html",
     "title": "Blog",
     "section": "",
-    "text": "My Python Analysis\n\n\n\nPython\n\n\n\n\n\n\n\nAmapola Garcia\n\n\nDec 1, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nWhat Houston’s Night Lights Can Show About Possible Outages During Winter Storm Uri\n\n\n\nGeospatial\n\nQuarto\n\nR\n\nRemote Sensing\n\n\n\nComparing satellite night-light images from February 7 and 16, 2021, to map possible outage areas in Houston and estimate how many mapped residential buildings overlapped…\n\n\n\nAmapola Garcia\n\n\nNov 30, 2026\n\n\n\n\n\n\n\n\n\n\n\nMy first BLOG!! :D\n\n\n\nQuarto\n\nR\n\nMEDS\n\nGeospatial\n\n\n\nA short description that appears on the listening page.\n\n\n\n\n\n\nNov 4, 2026\n\n\n\n\n\n\nNo matching items"
+    "text": "What Houston’s Night Lights Can Show About Possible Outages During Winter Storm Uri\n\n\n\nGeospatial\n\nQuarto\n\nR\n\nRemote Sensing\n\n\n\nComparing satellite night-light images from February 7 and 16, 2021, to map possible outage areas in Houston and estimate how many mapped residential buildings overlapped…\n\n\n\nAmapola Garcia\n\n\nNov 30, 2026\n\n\n\n\n\n\n\n\n\n\n\nMy first BLOG!! :D\n\n\n\nQuarto\n\nR\n\nMEDS\n\nGeospatial\n\n\n\nA short description that appears on the listening page.\n\n\n\n\n\n\nNov 4, 2026\n\n\n\n\n\n\n\n\n\n\n\nEnviromental and Geospatial Analysis on the 2025 Eaton and Palisades Fires”\n\n\n\nQuarto\n\nR\n\nMEDS\n\nGeospatial\n\n\n\nA short description that appears on the listening page.\n\n\n\n\n\n\nNov 4, 2026\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "posts/2026-11-04-test-blog/index.html",
@@ -257,5 +257,12 @@
     "title": "What Houston’s Night Lights Can Show About Possible Outages During Winter Storm Uri",
     "section": "References",
     "text": "References\nCampbell, J. (2021). 2021 Texas power crisis. EBSCO. https://www.ebsco.com/research-starters/power-and-energy/2021-texas-power-crisis/"
+  },
+  {
+    "objectID": "posts/2026-12-01-EP-fires/index.html",
+    "href": "posts/2026-12-01-EP-fires/index.html",
+    "title": "Enviromental and Geospatial Analysis on the 2025 Eaton and Palisades Fires”",
+    "section": "",
+    "text": "CitationBibTeX citation:@online{2026,\n  author = {},\n  title = {Enviromental and {Geospatial} {Analysis} on the 2025 {Eaton}\n    and {Palisades} {Fires\"}},\n  date = {2026-11-04},\n  url = {https://amapolaa,github.io/posts/2026-11-04-test-blog/},\n  langid = {en}\n}\nFor attribution, please cite this work as:\n“Enviromental and Geospatial Analysis on the 2025 Eaton and\nPalisades Fires\".” 2026. November 4. https://amapolaa,github.io/posts/2026-11-04-test-blog/."
   }
 ]
