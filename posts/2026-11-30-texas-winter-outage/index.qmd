@@ -1,38 +1,40 @@
 ---
-title: " What Houston Night Lights Can Show About Possible Outages During Winter Storm Uri"
+title: "What Houston's Night Lights Can Show About Possible Outages During Winter Storm Uri"
 subtitle: "A satellite-based screening of possible blackout areas during the 2021 winter storm"
 description: "Comparing satellite night-light images from February 7 and 16, 2021, to map possible outage areas in Houston and estimate how many mapped residential buildings overlapped them."
-author:
-- name: Amapola Garcia
-url: https://github.com/Amapolaa/Texas-Winter-Outage
-date: 11-30-2026
-categories: [Geospatial,Quarto, R, Remote Sensing]
-bibiliography: references.bib
-citation:
-    url: h
+author: "Amapola Garcia"
+date: "2026-11-30"
+categories: [Geospatial, Quarto, R, Remote Sensing]
 image: "figures/texas.png"
 draft: false
 ---
+## About
+In February 2021, severe winter weather impacted Texas, placing extraordinary strain on the state's power grid. An initial ice storm, followed by two subsequent winter storms, drove temperatures below freezing and led the Electric Reliability Council of Texas (ERCOT) to implement rolling blackouts. More than 4.8 million customers experienced prolonged electricity outages (Campbell, 2021). These outages disrupted water services, caused loss of life, and affecting both electricity and water infrastructure.
 
-# Introduction
-The 2021 Texas power crisis unfolded in February, when severe winter weather struck the state and put unprecedented strain on its power grid. An ice storm, followed by two additional winter storms, drove temperatures below freezing and prompted the Electric Reliability Council of Texas (ERCOT) to initiate rolling blackouts. Power outages left over 4.8 million customers without electricity for extended periods (Campbell, J., 2021). It was one of the worst crises in Texas, with reported deaths and significant outages affecting electricity and water infrastructure. This scale of events raises a practical question: Where did VIIRS night-light data show possible blackout areas during Winter Storm Uri, and how many mapped residential building features overlapped those areas?
+## Purpose
+In this post, I compare VIIRS night-light images from February 7 and 16, 2021, to identify locations in the Houston area where nighttime brightness decreased. I then quantify mapped residential building features that overlap with these potential outage areas. Because satellite data and building footprints cannot confirm power loss at individual residences, these results are estimates. I do not assess whether impacts varied across different communities.
 
+**Research Question:** Where in the Houston area did VIIRS night-light data indicate possible blackout areas during Winter Storm Uri, and how many mapped residential building features overlapped with those areas?
 
-## Research Question
+## Data and Approach
 
-# Background and Methodology
-## Setup
+## Night-light imagery
+This analysis combines nighttime-light data from NASA's [LAADS DAAC](https://ladsweb.modaps.eosdis.nasa.gov/). *The visible Infrared Imaging Radiometer Suite (VIIRS)*, an instrument aboard the Suomi NPP satellite, with road and residential building data from OpenStreetMap. Images from February 7 and 16, 2021, were compared to identify locations where nighttime brightness decreased, and mapped features overlapping those possible outage areas were examined.
+
+- The two tiles that cover the Houston area on each date:
+    * `h08v05`
+    * `h08v06`
+
 ```{r}
-#Load all of the libraries
+#| message: false
+#| code-fold: true
+#import libraries
 library(sf)
 library(stars)
 library(tidyverse)
 library(tmap)
 library(here)
-```
 
-## Night Lights
-```{r}
 #Set the path to the folder containing the night-light raster files
 data_dir <- here::here("posts/2026-11-30-texas-winter-outage/data/VNP46A1")
 
@@ -55,18 +57,278 @@ night_20210216_h08v06 <- stars::read_stars(night_light_files[4])
 
 ```
 
+## Road & Building Data
+ The Road and building data were both obtained from the [OpenStreetMap project](https://planet.openstreetmap.org/), and were prepared for the Houston metropolitan area. I selected motorway features from the road layer and transformed them to `EPSG:3083` which serves as the projected coordinate system used for the analysis. 
 
+## Road Data
+```{r}
+#| code-fold: true
+#| message: false
+#| code-summary: "Shows the code for reading and preparing motorway data"
+#Reads the roads Geopackage only keeping highways
+highways <- sf::st_read(
+    here::here("posts/2026-11-30-texas-winter-outage/data/VNP46A1/gis_osm_roads_free_1.gpkg"
+    ),
+    query = "SELECT * FROM gis_osm_roads_free_1 WHERE fclass='motorway'",
+    quiet = TRUE
+    )
 
-# Core findings/ Analysis
+#Transform highways to the projected CRS used for Houston analysis
+highways_projected <- sf::st_transform(highways, crs = 3083)
 
-# Limitations
+```
 
-# Takeaways
+For the building layer, I selected features tagged as residential, apartments, houses, static caravans, or detached buildings, as well as records where both `type` and `name` are missing. I transformed the selected features to EPSG:3083 to align with the road data and because the query includes unclassified records, I refer to these as selected building features rather than confirmed homes.
 
-# Conclusion
+## Building Data
+```{r}
+#| code-fold: true
+#| message: false
+#| code-summary: "Shows the code for selecting building features"
+# Housing #
+#select the building  data, using the SQL query
+house_query <- 
+"SELECT * FROM gis_osm_buildings_a_free_1
+WHERE (type IS NULL AND name IS NULL)
+OR type IN ('residential', 'apartments', 'house','static_caravan', 'detached')
+"
 
+#reads the geopackage for building data from OpenStreetMap
+houses <- sf::st_read(
+  here::here('posts/2026-11-30-texas-winter-outage/data/VNP46A1/gis_osm_buildings_a_free_1.gpkg.zip'),
+  query = house_query,
+  quiet = TRUE
+  )
+#matches the CRS
+houses_projected <- sf::st_transform(houses,crs = 3083)
 
-# References
+```
 
+## Analysis
+### Comparing the Night-Light Images
+For my analysis, I combined the two VIIRS tiles for each date into one raster for February 7 and another for February 16, 2021. I then subtracted the February 7 brightness values from the February 16 values. I classified pixels with brightness decreases greater than 200 nW cm⁻² sr⁻¹ as possible outage areas.
+
+```{r}
+#| message: false
+#| code-fold: true
+#| code-summary: "Combine two tiles from each date into one raster for that date"
+
+# Combine the two tiles for each date
+feb_7_combined <- stars::st_mosaic(
+    night_20210207_h08v05,
+    night_20210207_h08v06
+)
+
+feb_16_combined <- stars::st_mosaic(
+    night_20210216_h08v05,
+    night_20210216_h08v06
+)
+
+```
+
+## Calculate the change and create mask
+```{r}
+#| message: false
+#| code-fold: true
+# Calculate the change February 7 brightness from February 16 brightness
+night_light_change <- feb_16_combined - feb_7_combined
+
+# Flags pixels where brightness decreased by more than 200
+pixels_below_threshold <- sum(
+    night_light_change[[1]] < -200,
+na.rm = TRUE
+)
+
+# Set cells without a decrease greater than 200 to NA
+blackout_values <- night_light_change[[1]]
+blackout_values[
+  !is.na(blackout_values) & blackout_values >= -200
+] <- NA
+
+# Mark the remaining blackout candidate cells as 1
+blackout_values[!is.na(blackout_values)] <- 1
+
+# Create a new stars object for the blackout mask
+blackout_mask <- night_light_change
+blackout_mask[[1]] <- blackout_values
+
+# Compare qualifying cells with cells kept in the mask
+sum(night_light_change[[1]] < -200, na.rm = TRUE)
+sum(!is.na(blackout_mask[[1]]))
+
+# Convert the non-NA mask cells to polygons
+blackout_polygons <- sf::st_as_sf(
+  blackout_mask,
+  as_points = FALSE,
+  merge = TRUE,
+  na.rm = TRUE
+)
+
+sf::st_make_valid(blackout_polygons) # Repair any invalid polygon geometries
+
+```
+
+## Crop the candidate areas to Houston
+I cropped the candidate polygons to a bounding box around the Houston area, then transformed them to EPSG:3083 to align with the motorway data.
+```{r}
+#| message: false
+#| code-fold: true
+#| code-summary: "Shows the code for cropping and transforming candidates areas"
+ 
+# Define the Houston bounding box in WGS 84
+houston_bbox <- sf::st_bbox(
+  c(xmin = -96.5, ymin = 29, xmax = -94.5, ymax = 30.5),
+  crs = sf::st_crs(blackout_polygons)
+)
+
+# Keeps blackout polygons within the Houston bounding box
+blackout_houston <- sf::st_crop(blackout_polygons, houston_bbox)
+
+#needs same CRS as highway data
+blackout_houston_3083 <- sf::st_transform(
+    blackout_houston,
+    crs = 3083 )
+
+```
+
+## Exclude highway areas
+To reduce the influence of highway lighting, I created a 200-meter buffer around the selected Highways and combined overlapping buffers. I then removed the buffered areas from the possible outage areas.
+```{r}
+#| code-fold: true
+#| message: false
+#| code-summary: "Show the code for creating and applying the highway buffer"
+#create a 200-meter zone around each other
+highways_buffer <- sf::st_buffer(highways_projected, dist = 200)
+
+#combine overlapping buffer xones into one geometry
+highways_buffer_union <- sf::st_union(highways_buffer)
+
+#remove blackout areas that will overlap the highway buffer
+blackout_no_highways <- sf::st_difference(
+  blackout_houston_3083,
+  highways_buffer_union
+)
+```
+
+## Count overlapping building features 
+I used a spatial join to identify selected building features that intersect the possible outage areas after removing the highway buffer. I kept one record per OpenStreetMap ID so each mapped feature was counted once.
+```{r}
+#| code-fold: true
+#| message: false
+# Stop the spatial join if the layers do not share a CRS
+if (sf::st_crs(houses_projected) != sf::st_crs(blackout_no_highways)) {
+  stop("Cannot identify affected buildings: the CRS values do not match.")
+}
+
+# Find the resid buildings that intersect with black out areas
+houses_affected <- sf::st_join( #Week 3 lab will join based on geometries that intersect
+  houses_projected,
+  blackout_no_highways,
+  join = sf::st_intersects,
+  left = FALSE #can perform inner joins by setting
+) |> 
+  dplyr::distinct(osm_id, .keep_all = TRUE) #keep one row per unique
+
+# Warn if no building features intersect the blackout areas
+if (nrow(houses_affected) == 0) {
+  warning("No building features intersect the blackout areas."
+)}
+```
+
+## Results
+The spatial analysis identified **157,409 selected OpenStreetMap building features** that overlapped the possible outage areas after the motorway buffer was removed. This is an estimate based on mapped building features, not a confirmed count of homes or households that lost power.
+```{r}
+#| fig-width: 10
+#| fig-height: 8
+#| code-fold: true
+#| message: false
+#crop both date mosaics to the Houston bounding box
+feb_7_houston <- sf::st_crop(feb_7_combined, houston_bbox)
+feb_16_houston <- sf::st_crop(feb_16_combined, houston_bbox)
+
+#find the shared brightness ranges for both dates
+night_light_min <- min(
+  min(feb_7_houston[[1]], na.rm = TRUE),
+  min(feb_16_houston[[1]], na.rm = TRUE)
+)
+night_light_max <- max(
+  quantile(feb_7_houston[[1]], probs = 0.99, na.rm = TRUE),
+  quantile(feb_16_houston[[1]], probs = 0.99, na.rm = TRUE)
+)#combine both min and date to find the limit
+night_lights_limits <- c(night_light_min, night_light_max)
+
+```
+
+```{r}
+#| code-fold: true
+#| message: false
+
+# FEB 7 Map
+feb_7_map <- tm_shape(feb_7_houston) +
+  tm_raster(
+    col.scale = tm_scale_continuous(
+      values = "inferno",
+      limits = night_lights_limits
+    ),
+    col.legend = tm_legend(
+      title = "Night-light intensity \n(nW cm^-2 sr^-1)"
+    )
+  ) +
+  tm_title("Pre-storm: February 7, 2021") 
+
+# FEB 16 map
+feb_16_map <- tm_shape(feb_16_houston) + 
+  tm_raster(
+    col.scale = tm_scale_continuous(
+      values = "inferno",
+      limits = night_lights_limits
+    ),
+    col.legend = tm_legend(
+      title = "Night-light intensity\n(nW cm^-2 sr^-1)"
+    )
+  ) +
+  tm_title("During storm: February 16, 2021")
+ 
+
+# Display the maps side by side
+tmap_arrange(feb_7_map,feb_16_map, ncol = 2)
+
+```
+
+```{r}
+#| fig-width: 10
+#| fig-height: 8
+#| code-fold: true
+#| message: false
+
+# Map the filtered building over the blackout areas,with a legend, scale bar and compass
+tm_shape(blackout_no_highways) +
+  tm_polygons(
+    fill = "#D55E00",
+    fill_alpha = 0.4
+  ) +
+  tm_shape(houses_affected) +
+  tm_polygons(
+    fill = "#0072B2",
+    fill_alpha = 0.8
+  ) +
+  tm_add_legend(
+    type = "polygons",
+    title = "Affected areas and Building",
+    labels = c("Blackout areas", "Affected buildings"),
+    fill = c("#D55E00", "#0072B2")
+  ) +
+  tm_title("Houston buildings in potential blackout areas") +
+  tm_scalebar() +
+  tm_compass()
+```
+
+## Limitations
+The comparison utilizes images from only two dates. A decrease in nighttime brightness may indicate a power outage, but it cannot confirm power loss at an individual building. The results also depend on the selected brightness threshold and motorway buffer. OpenStreetMap building data may be incomplete or inconsistently classified, and the building query includes some unclassified records. Demographic data were not used, so it is not possible to determine whether some communities were affected more than others.
+
+## Takeaway
+The VIIRS comparison identified locations in Houston where nighttime brightness decreased between February 7 and February 16, 2021. The spatial join identified selected mapped building features within the possible outage areas, but this is an estimate rather than a verified count of homes without power. Comparing these results with utility outage records and community-level data could further evaluate the screening.
+
+## References
 Campbell, J. (2021). 2021 Texas power crisis. EBSCO. https://www.ebsco.com/research-starters/power-and-energy/2021-texas-power-crisis/
 
