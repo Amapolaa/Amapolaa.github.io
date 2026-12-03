@@ -18,7 +18,7 @@
     "href": "post.html",
     "title": "Blog",
     "section": "",
-    "text": "What Houston’s Night Lights Can Show About Possible Outages During Winter Storm Uri\n\n\n\nGeospatial\n\nQuarto\n\nR\n\nRemote Sensing\n\n\n\nComparing satellite night-light images from February 7 and 16, 2021, to map possible outage areas in Houston and estimate how many mapped residential buildings overlapped…\n\n\n\nAmapola Garcia\n\n\nNov 30, 2026\n\n\n\n\n\n\n\n\n\n\n\nMy first BLOG!! :D\n\n\n\nQuarto\n\nR\n\nMEDS\n\nGeospatial\n\n\n\nA short description that appears on the listening page.\n\n\n\n\n\n\nNov 4, 2026\n\n\n\n\n\n\n\n\n\n\n\nEnviromental and Geospatial Analysis on the 2025 Eaton and Palisades Fires”\n\n\n\nQuarto\n\nR\n\nMEDS\n\nGeospatial\n\n\n\nA short description that appears on the listening page.\n\n\n\n\n\n\nNov 4, 2026\n\n\n\n\n\n\nNo matching items"
+    "text": "Mapping the Eaton and Palisades Fires\n\n\n\nPython\n\nGeospatial Analysis\n\nMEDS\n\n\n\n\n\n\n\n\n\n\nDec 1, 2026\n\n\n\n\n\n\n\n\n\n\n\n\n\nWhat Houston’s Night Lights Can Show About Possible Outages During Winter Storm Uri\n\n\n\nGeospatial\n\nQuarto\n\nR\n\nRemote Sensing\n\n\n\nComparing satellite night-light images from February 7 and 16, 2021, to map possible outage areas in Houston and estimate how many mapped residential buildings overlapped…\n\n\n\nAmapola Garcia\n\n\nNov 30, 2026\n\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "posts/2026-11-04-test-blog/index.html",
@@ -264,5 +264,145 @@
     "title": "Enviromental and Geospatial Analysis on the 2025 Eaton and Palisades Fires”",
     "section": "",
     "text": "CitationBibTeX citation:@online{2026,\n  author = {},\n  title = {Enviromental and {Geospatial} {Analysis} on the 2025 {Eaton}\n    and {Palisades} {Fires\"}},\n  date = {2026-11-04},\n  url = {https://amapolaa,github.io/posts/2026-11-04-test-blog/},\n  langid = {en}\n}\nFor attribution, please cite this work as:\n“Enviromental and Geospatial Analysis on the 2025 Eaton and\nPalisades Fires\".” 2026. November 4. https://amapolaa,github.io/posts/2026-11-04-test-blog/."
+  },
+  {
+    "objectID": "posts/eaton-palisades-fire/index.html",
+    "href": "posts/eaton-palisades-fire/index.html",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "",
+    "text": "View the analysis notebooks on GitHub"
+  },
+  {
+    "objectID": "posts/eaton-palisades-fire/index.html#analysis-highlights",
+    "href": "posts/eaton-palisades-fire/index.html#analysis-highlights",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "Analysis highlights",
+    "text": "Analysis highlights\nFalse Color - Restored the coordinate reference system (CRS) of the Landsat NetCDF data using xarray and rioxarray. - Created true-color and false-color Landsat images and overlaid the Eaton and Palisades fire perimeters to help identify burn scars.\nEnviromental Justice Analysis - Used gpd.sjoin() to find census tracts that intersected each fire perimeter and gpd.clip() to show where the tracts overlapped the fire areas. - Used a shared color scale to compare the EJI estimate of the percentage of residents who identify with a racial or ethnic minority group across the two fire areas."
+  },
+  {
+    "objectID": "posts/eaton-palisades-fire/index.html#about-the-data",
+    "href": "posts/eaton-palisades-fire/index.html#about-the-data",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "About the data",
+    "text": "About the data\n\nLandsat 8 surface reflectance. The February 23, 2025 image is from Landsat Collection 2 Level-2. The course provided a subset covering both fire areas. Microsoft Planetary Computer\nFire perimeters. The Eaton and Palisades perimeter layers show the fire boundaries used in the maps. Los Angeles County Enterprise GIS\nEnvironmental Justice Index. I used E_MINRTY from the 2024 California EJI geodatabase. It estimates the percentage of residents in each census tract who identify with a racial or ethnic minority group. CDC and ATSDR Environmental Justice Index"
+  },
+  {
+    "objectID": "posts/eaton-palisades-fire/index.html#mapping-the-fire-scars",
+    "href": "posts/eaton-palisades-fire/index.html#mapping-the-fire-scars",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "Mapping the fire scars",
+    "text": "Mapping the fire scars\nInclude a link to your GitHub repository at the top of the post. The repository should be presentation-ready and contain the full, detailed analysis."
+  },
+  {
+    "objectID": "posts/eaton-palisades-fire/index.html#mapping-the-fire-scars-1",
+    "href": "posts/eaton-palisades-fire/index.html#mapping-the-fire-scars-1",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "Mapping the fire scars",
+    "text": "Mapping the fire scars\nBreak the analysis into logical sections. Include only the most relevant code. Aim for a clean, professional layout with properly formatted code snippets and images.\n\nExploring the social dimensions\nShowcase your main visualizations with clear captions. Follow each visualization with a description explaining takeaways and relevance."
+  },
+  {
+    "objectID": "posts/EDS220-eaton-palisades-fire/index.html",
+    "href": "posts/EDS220-eaton-palisades-fire/index.html",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "",
+    "text": "View the analysis notebooks on GitHub"
+  },
+  {
+    "objectID": "posts/EDS220-eaton-palisades-fire/index.html#analysis-highlights",
+    "href": "posts/EDS220-eaton-palisades-fire/index.html#analysis-highlights",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "Analysis highlights",
+    "text": "Analysis highlights\nFalse Color - Restored the coordinate reference system (CRS) of the Landsat NetCDF data using xarray and rioxarray. - Created true-color and false-color Landsat images and overlaid the Eaton and Palisades fire perimeters to help identify burn scars. - Used gpd.sjoin() to find census tracts that intersected each fire perimeter and gpd.clip() to show where the tracts overlapped the fire areas. - Used a shared color scale to compare the EJI estimate of the percentage of residents who identify with a racial or ethnic minority group across the two fire areas."
+  },
+  {
+    "objectID": "posts/EDS220-eaton-palisades-fire/index.html#about-the-data",
+    "href": "posts/EDS220-eaton-palisades-fire/index.html#about-the-data",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "About the data",
+    "text": "About the data\n\nLandsat 8 surface reflectance. The February 23, 2025 image is from Landsat Collection 2 Level-2. The course provided a subset covering both fire areas. Microsoft Planetary Computer\nFire perimeters. The Eaton and Palisades perimeter layers show the fire boundaries used in the maps. Los Angeles County Enterprise GIS\nEnvironmental Justice Index. I used E_MINRTY from the 2024 California EJI geodatabase. It estimates the percentage of residents in each census tract who identify with a racial or ethnic minority group. CDC and ATSDR Environmental Justice Index"
+  },
+  {
+    "objectID": "posts/EDS220-eaton-palisades-fire/index.html#analysis",
+    "href": "posts/EDS220-eaton-palisades-fire/index.html#analysis",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "Analysis",
+    "text": "Analysis\n\nLoad the data\nimport os\n\nimport geopandas as gpd\nimport matplotlib.pyplot as plt\nimport numpy as np\nimport pandas as pd\nimport rioxarray as rio\nimport xarray as xr\n#|message : False\n#\n#Import Eaton perimeter data\nedf = os.path.join(\"/Users/amapolagarcia/Amapolaa.github.io/posts/eaton-palisades-fire/data/Eaton_Perimeter_20250121/Eaton_Perimeter_20250121.shp\")\neaton = gpd.read_file(edf)\n\n\n#Import Palisadas perimeter data\npdf = os.path.join(\"/Users/amapolagarcia/Amapolaa.github.io/posts/eaton-palisades-fire/data/Palisades_Perimieter_20250121/Palisades_Perimieter_20250121.shp\")\npalisades = gpd.read_file(pdf)\n\n#Import Net CDF\n#use xr.open_dataset()\nnetcdf = xr.open_dataset(\n    \"posts/eaton-palisades-fire/data/landsat8-2025-02-23-palisades-eaton.nc\",\n    engine=\"netcdf4\",\n)\nnetcdf"
+  },
+  {
+    "objectID": "posts/EDS220-eaton-palisades-fire/index.html#data-exploration",
+    "href": "posts/EDS220-eaton-palisades-fire/index.html#data-exploration",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "Data Exploration",
+    "text": "Data Exploration\n\nFire perimeter data\nUsing .head() method, I am able to see a glimpse of the first few rows of the daraframe. Both fire perimeters have exactly one row and 24 columns.\n#checking the dataset 1\neaton.head() #one row & 24 cols\n\n#check dataset 2\npalisades.head() \nI examined the Eaton and Palisades fire perimeter layers above. Each layer contains one feature and 24 columns,including fire name, year, acreage, and geometry. Both layers use EPSG:4269(NAD83) a geographic coordinate reference system(CRS). So coordinates are expressed in degrees. Because the layers share columns and CRS, they can be combined for mapping while maintaining each fire as a separate feature.\n#checking both crs\nprint(eaton.crs)\nprint(palisades.crs)\n\n\nNetCDF data\n# Glimpse the Landsat dataset\nnetcdf.head()\n\n#checking CRS code\nprint(netcdf.rio.crs)\nThe Landsat dataset contains five image bands:(red,green,blue,near-infrared(nir08),and shortwave infrared(swir22). Each band is represented as two-dimensional array with (y(rows):1418, x(cols):2742). The dataset includes x and y coordinates for the grid and a single time coordinateAdditionally, a spatial_ref variable provides spatial reference information."
+  },
+  {
+    "objectID": "posts/EDS220-eaton-palisades-fire/index.html#restoring-geospatial-information",
+    "href": "posts/EDS220-eaton-palisades-fire/index.html#restoring-geospatial-information",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "Restoring Geospatial Information",
+    "text": "Restoring Geospatial Information\nprint(netcdf.spatial_ref)\nnetcdf = xr.open_dataset('data/landsat8-2025-02-23-palisades-eaton.nc')\n\n#1B.get the crs info stored in spatial_ref\ncrs_wkt = netcdf.spatial_ref.attrs[\"crs_wkt\"]\n\nprint(crs_wkt)"
+  },
+  {
+    "objectID": "posts/EDS220-eaton-palisades-fire/index.html#true-color-image",
+    "href": "posts/EDS220-eaton-palisades-fire/index.html#true-color-image",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "True color image",
+    "text": "True color image\nNow that we have restored the Geospatial information, we can now make a plot of the true color image for the netCDF data."
+  },
+  {
+    "objectID": "posts/EDS220-eaton-palisades-fire/index.html#false-color-image-and-fire-perimeters",
+    "href": "posts/EDS220-eaton-palisades-fire/index.html#false-color-image-and-fire-perimeters",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "False color image and fire perimeters",
+    "text": "False color image and fire perimeters"
+  },
+  {
+    "objectID": "posts/EDS220-eaton-palisades-fire/index.html#conclusion",
+    "href": "posts/EDS220-eaton-palisades-fire/index.html#conclusion",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "Conclusion",
+    "text": "Conclusion"
+  },
+  {
+    "objectID": "posts/eaton-palisades-fire/index.html#analysis",
+    "href": "posts/eaton-palisades-fire/index.html#analysis",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "Analysis",
+    "text": "Analysis\n\nLibraries\n#Import Libraries\nimport os\nimport geopandas as gpd\nimport matplotlib.pyplot as plt\nimport numpy as np\nimport pandas as pd\nimport rioxarray as rio\nimport xarray as xr\n### Load the data\n#|message : False\n#\n#Import Eaton perimeter data\nedf = os.path.join(\"/Users/amapolagarcia/Amapolaa.github.io/posts/eaton-palisades-fire/data/Eaton_Perimeter_20250121/Eaton_Perimeter_20250121.shp\")\neaton = gpd.read_file(edf)\n\n\n#Import Palisadas perimeter data\npdf = os.path.join(\"/Users/amapolagarcia/Amapolaa.github.io/posts/eaton-palisades-fire/data/Palisades_Perimieter_20250121/Palisades_Perimieter_20250121.shp\")\npalisades = gpd.read_file(pdf)\n\n#Import Net CDF\n#use xr.open_dataset()\nnetcdf = xr.open_dataset(\n    \"posts/eaton-palisades-fire/data/landsat8-2025-02-23-palisades-eaton.nc\",\n    engine=\"netcdf4\",\n)\nnetcdf"
+  },
+  {
+    "objectID": "posts/eaton-palisades-fire/index.html#data-exploration",
+    "href": "posts/eaton-palisades-fire/index.html#data-exploration",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "Data Exploration",
+    "text": "Data Exploration\n\nFire perimeter data\nUsing .head() method, I am able to see a glimpse of the first few rows of the daraframe. Both fire perimeters have exactly one row and 24 columns.\n#checking the dataset 1\neaton.head() #one row & 24 cols\n\n#check dataset 2\npalisades.head() \nI examined the Eaton and Palisades fire perimeter layers above. Each layer contains one feature and 24 columns,including fire name, year, acreage, and geometry. Both layers use EPSG:4269(NAD83) a geographic coordinate reference system(CRS). So coordinates are expressed in degrees. Because the layers share columns and CRS, they can be combined for mapping while maintaining each fire as a separate feature.\n#checking both crs\nprint(eaton.crs)\nprint(palisades.crs)\n\n\nNetCDF data\n# Glimpse the Landsat dataset\nnetcdf.head()\n\n#checking CRS code\nprint(netcdf.rio.crs)\nThe Landsat dataset contains five image bands:(red,green,blue,near-infrared(nir08),and shortwave infrared(swir22). Each band is represented as two-dimensional array with (y(rows):1418, x(cols):2742). The dataset includes x and y coordinates for the grid and a single time coordinateAdditionally, a spatial_ref variable provides spatial reference information."
+  },
+  {
+    "objectID": "posts/eaton-palisades-fire/index.html#restoring-geospatial-information",
+    "href": "posts/eaton-palisades-fire/index.html#restoring-geospatial-information",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "Restoring Geospatial Information",
+    "text": "Restoring Geospatial Information\nprint(netcdf.spatial_ref)\n#1B.get the crs info stored in spatial_ref\ncrs_wkt = netcdf.spatial_ref.attrs[\"crs_wkt\"]\n\nprint(crs_wkt)"
+  },
+  {
+    "objectID": "posts/eaton-palisades-fire/index.html#true-color-image",
+    "href": "posts/eaton-palisades-fire/index.html#true-color-image",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "True color image",
+    "text": "True color image\nNow that we have restored the Geospatial information, we can now make a plot of the true color image for the netCDF data."
+  },
+  {
+    "objectID": "posts/eaton-palisades-fire/index.html#false-color-image-and-fire-perimeters",
+    "href": "posts/eaton-palisades-fire/index.html#false-color-image-and-fire-perimeters",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "False color image and fire perimeters",
+    "text": "False color image and fire perimeters"
+  },
+  {
+    "objectID": "posts/eaton-palisades-fire/index.html#conclusion",
+    "href": "posts/eaton-palisades-fire/index.html#conclusion",
+    "title": "Mapping the Eaton and Palisades Fires",
+    "section": "Conclusion",
+    "text": "Conclusion"
   }
 ]

@@ -6,10 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content="Amapola Garcia">
 <meta name="dcterms.date" content="2026-12-01">
 
-<title>My Python Analysis – Amapola Garcia</title>
+<title>Mapping the Eaton and Palisades Fires – Amapola Garcia</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -27,41 +26,6 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -157,23 +121,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <header id="title-block-header" class="quarto-title-block default page-columns page-full">
   <div class="quarto-title-banner page-columns page-full">
-    <div class="quarto-title column-page">
-      <h1 class="title">My Python Analysis</h1>
+    <div class="quarto-title column-page-left">
+      <h1 class="title">Mapping the Eaton and Palisades Fires</h1>
+            <p class="subtitle lead">How satilite imagery and census tract data reveal about the burn scars and surrounding communities</p>
                                 <div class="quarto-categories">
                 <div class="quarto-category">Python</div>
+                <div class="quarto-category">Geospatial Analysis</div>
+                <div class="quarto-category">MEDS</div>
               </div>
                   </div>
   </div>
     
   
-  <div class="quarto-title-meta column-page">
+  <div class="quarto-title-meta column-page-left">
 
-      <div>
-      <div class="quarto-title-meta-heading">Author</div>
-      <div class="quarto-title-meta-contents">
-               <p>Amapola Garcia </p>
-            </div>
-    </div>
       
       <div>
       <div class="quarto-title-meta-heading">Published</div>
@@ -189,22 +150,137 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#about" id="toc-about" class="nav-link active" data-scroll-target="#about">About</a>
+  <ul class="collapse">
+  <li><a href="#analysis-highlights" id="toc-analysis-highlights" class="nav-link" data-scroll-target="#analysis-highlights">Analysis highlights</a></li>
+  <li><a href="#about-the-data" id="toc-about-the-data" class="nav-link" data-scroll-target="#about-the-data">About the data</a></li>
+  <li><a href="#analysis" id="toc-analysis" class="nav-link" data-scroll-target="#analysis">Analysis</a>
+  <ul class="collapse">
+  <li><a href="#libraries" id="toc-libraries" class="nav-link" data-scroll-target="#libraries">Libraries</a></li>
+  </ul></li>
+  <li><a href="#data-exploration" id="toc-data-exploration" class="nav-link" data-scroll-target="#data-exploration">Data Exploration</a>
+  <ul class="collapse">
+  <li><a href="#fire-perimeter-data" id="toc-fire-perimeter-data" class="nav-link" data-scroll-target="#fire-perimeter-data">Fire perimeter data</a></li>
+  <li><a href="#netcdf-data" id="toc-netcdf-data" class="nav-link" data-scroll-target="#netcdf-data">NetCDF data</a></li>
+  </ul></li>
+  <li><a href="#restoring-geospatial-information" id="toc-restoring-geospatial-information" class="nav-link" data-scroll-target="#restoring-geospatial-information">Restoring Geospatial Information</a></li>
+  <li><a href="#true-color-image" id="toc-true-color-image" class="nav-link" data-scroll-target="#true-color-image">True color image</a></li>
+  <li><a href="#false-color-image-and-fire-perimeters" id="toc-false-color-image-and-fire-perimeters" class="nav-link" data-scroll-target="#false-color-image-and-fire-perimeters">False color image and fire perimeters</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
-<main class="content quarto-banner-title-block column-page" id="quarto-document-content">
+<main class="content quarto-banner-title-block column-page-left" id="quarto-document-content">
 
 
 
 
 
-<p>Testing out my Blog post submission</p>
-<div id="21c94bdf-7b59-4e2c-995e-f1efc58c346f" class="cell" data-editable="true" data-quarto-private-1="{&quot;key&quot;:&quot;slideshow&quot;,&quot;value&quot;:{&quot;slide_type&quot;:&quot;&quot;}}" data-tags="[]" data-execution_count="14">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<p><a href="https://github.com/Amapolaa/Eaton-Palisades-Fire">View the analysis notebooks on GitHub</a></p>
+<section id="about" class="level1">
+<h1>About</h1>
+<p>In January 2025, the Eaton and Palisades fires affected several regions within Los Angeles County, resulting in property damage and resident displacement. I aimed to assess the visibility of burn scars in satellite imagery and to better understand the characteristics of communities where census tracts intersected with the fire perimeters.</p>
+<p>To achieve this, I utilized Landsat imagery for mapping burn scars and applied the Environmental Justice Index (EJI) to examine community conditions. The initial analysis focuses on landscape changes, while the subsequent analysis provides context regarding the affected populations.</p>
+<section id="analysis-highlights" class="level2">
+<h2 class="anchored" data-anchor-id="analysis-highlights">Analysis highlights</h2>
+<p><em>False Color</em> - Restored the coordinate reference system (CRS) of the Landsat NetCDF data using <code>xarray</code> and <code>rioxarray</code>. - Created true-color and false-color Landsat images and overlaid the Eaton and Palisades fire perimeters to help identify burn scars.</p>
+<p><em>Enviromental Justice Analysis</em> - Used <code>gpd.sjoin()</code> to find census tracts that intersected each fire perimeter and <code>gpd.clip()</code> to show where the tracts overlapped the fire areas. - Used a shared color scale to compare the EJI estimate of the percentage of residents who identify with a racial or ethnic minority group across the two fire areas.</p>
+</section>
+<section id="about-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="about-the-data">About the data</h2>
+<ul>
+<li><p><strong>Landsat 8 surface reflectance.</strong> The February 23, 2025 image is from Landsat Collection 2 Level-2. The course provided a subset covering both fire areas. <a href="https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2">Microsoft Planetary Computer</a></p></li>
+<li><p><strong>Fire perimeters.</strong> The Eaton and Palisades perimeter layers show the fire boundaries used in the maps. <a href="https://egis-lacounty.hub.arcgis.com/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about">Los Angeles County Enterprise GIS</a></p></li>
+<li><p><strong>Environmental Justice Index.</strong> I used <code>E_MINRTY</code> from the 2024 California EJI geodatabase. It estimates the percentage of residents in each census tract who identify with a racial or ethnic minority group. <a href="https://www.atsdr.cdc.gov/place-health/php/eji/eji-data-download.html">CDC and ATSDR Environmental Justice Index</a></p></li>
+</ul>
+</section>
+<section id="analysis" class="level2">
+<h2 class="anchored" data-anchor-id="analysis">Analysis</h2>
+<section id="libraries" class="level3">
+<h3 class="anchored" data-anchor-id="libraries">Libraries</h3>
+<pre class="{python}"><code>#Import Libraries
+import os
+import geopandas as gpd
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import rioxarray as rio
+import xarray as xr</code></pre>
+<p>### Load the data</p>
+<pre class="{python}"><code>#|message : False
+#
+#Import Eaton perimeter data
+edf = os.path.join("/Users/amapolagarcia/Amapolaa.github.io/posts/eaton-palisades-fire/data/Eaton_Perimeter_20250121/Eaton_Perimeter_20250121.shp")
+eaton = gpd.read_file(edf)
 
 
+#Import Palisadas perimeter data
+pdf = os.path.join("/Users/amapolagarcia/Amapolaa.github.io/posts/eaton-palisades-fire/data/Palisades_Perimieter_20250121/Palisades_Perimieter_20250121.shp")
+palisades = gpd.read_file(pdf)
+
+#Import Net CDF
+#use xr.open_dataset()
+netcdf = xr.open_dataset(
+    "posts/eaton-palisades-fire/data/landsat8-2025-02-23-palisades-eaton.nc",
+    engine="netcdf4",
+)
+netcdf
+</code></pre>
+</section>
+</section>
+<section id="data-exploration" class="level2">
+<h2 class="anchored" data-anchor-id="data-exploration">Data Exploration</h2>
+<section id="fire-perimeter-data" class="level3">
+<h3 class="anchored" data-anchor-id="fire-perimeter-data">Fire perimeter data</h3>
+<p>Using .head() method, I am able to see a glimpse of the first few rows of the daraframe. Both fire perimeters have exactly one row and 24 columns.</p>
+<pre class="{python}"><code>#checking the dataset 1
+eaton.head() #one row &amp; 24 cols
+
+#check dataset 2
+palisades.head() </code></pre>
+<p>I examined the Eaton and Palisades fire perimeter layers above. Each layer contains one feature and 24 columns,including fire name, year, acreage, and geometry. Both layers use <code>EPSG:4269(NAD83)</code> a <strong>geographic coordinate reference system(CRS)</strong>. So coordinates are expressed in degrees. Because the layers share columns and CRS, they can be combined for mapping while maintaining each fire as a separate feature.</p>
+<pre class="{python}"><code>#checking both crs
+print(eaton.crs)
+print(palisades.crs)</code></pre>
+</section>
+<section id="netcdf-data" class="level3">
+<h3 class="anchored" data-anchor-id="netcdf-data">NetCDF data</h3>
+<pre class="{python}"><code># Glimpse the Landsat dataset
+netcdf.head()
+
+#checking CRS code
+print(netcdf.rio.crs)</code></pre>
+<p>The Landsat dataset contains five image bands:<code>(red,green,blue,near-infrared(nir08),and shortwave infrared(swir22)</code>. Each band is represented as two-dimensional array with <strong>(y(rows):1418, x(cols):2742)</strong>. The dataset includes x and y coordinates for the grid and a single time coordinateAdditionally, a <code>spatial_ref</code> variable provides spatial reference information.</p>
+</section>
+</section>
+<section id="restoring-geospatial-information" class="level2">
+<h2 class="anchored" data-anchor-id="restoring-geospatial-information">Restoring Geospatial Information</h2>
+<pre class="{python}"><code>print(netcdf.spatial_ref)</code></pre>
+<pre class="{python}"><code>#1B.get the crs info stored in spatial_ref
+crs_wkt = netcdf.spatial_ref.attrs["crs_wkt"]
+
+print(crs_wkt)</code></pre>
+</section>
+<section id="true-color-image" class="level2">
+<h2 class="anchored" data-anchor-id="true-color-image">True color image</h2>
+<p>Now that we have restored the Geospatial information, we can now make a plot of the true color image for the netCDF data.</p>
+</section>
+<section id="false-color-image-and-fire-perimeters" class="level2">
+<h2 class="anchored" data-anchor-id="false-color-image-and-fire-perimeters">False color image and fire perimeters</h2>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+
+
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
