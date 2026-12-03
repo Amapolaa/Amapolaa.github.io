@@ -27,6 +27,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -170,6 +205,7 @@ ul.task-list li input[type="checkbox"] {
   </ul></li>
   <li><a href="#restoring-geospatial-information" id="toc-restoring-geospatial-information" class="nav-link" data-scroll-target="#restoring-geospatial-information">Restoring Geospatial Information</a></li>
   <li><a href="#true-color-image" id="toc-true-color-image" class="nav-link" data-scroll-target="#true-color-image">True color image</a></li>
+  <li><a href="#false-true-color-image" id="toc-false-true-color-image" class="nav-link" data-scroll-target="#false-true-color-image">False True color image</a></li>
   <li><a href="#false-color-image-and-fire-perimeters" id="toc-false-color-image-and-fire-perimeters" class="nav-link" data-scroll-target="#false-color-image-and-fire-perimeters">False color image and fire perimeters</a></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
   </ul></li>
@@ -191,7 +227,11 @@ ul.task-list li input[type="checkbox"] {
 <section id="analysis-highlights" class="level2">
 <h2 class="anchored" data-anchor-id="analysis-highlights">Analysis highlights</h2>
 <p><em>False Color</em> - Restored the coordinate reference system (CRS) of the Landsat NetCDF data using <code>xarray</code> and <code>rioxarray</code>. - Created true-color and false-color Landsat images and overlaid the Eaton and Palisades fire perimeters to help identify burn scars.</p>
-<p><em>Enviromental Justice Analysis</em> - Used <code>gpd.sjoin()</code> to find census tracts that intersected each fire perimeter and <code>gpd.clip()</code> to show where the tracts overlapped the fire areas. - Used a shared color scale to compare the EJI estimate of the percentage of residents who identify with a racial or ethnic minority group across the two fire areas.</p>
+<p><em>Enviromental Justice Analysis</em></p>
+<ul>
+<li>Used <code>gpd.sjoin()</code> to find census tracts that intersected each fire perimeter and <code>gpd.clip()</code> to show where the tracts overlapped the fire areas.</li>
+<li>Used a shared color scale to compare the EJI estimate of the percentage of residents who identify with a racial or ethnic minority group across the two fire areas.</li>
+</ul>
 </section>
 <section id="about-the-data" class="level2">
 <h2 class="anchored" data-anchor-id="about-the-data">About the data</h2>
@@ -205,17 +245,29 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="analysis">Analysis</h2>
 <section id="libraries" class="level3">
 <h3 class="anchored" data-anchor-id="libraries">Libraries</h3>
-<pre class="{python}"><code>#Import Libraries
-import os
-import geopandas as gpd
-import matplotlib.pyplot as plt
-import numpy as np
-import pandas as pd
-import rioxarray as rio
-import xarray as xr</code></pre>
+<div id="1604f056" class="cell" data-execution_count="1">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Import Libraries</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> geopandas <span class="im">as</span> gpd</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> rioxarray <span class="im">as</span> rio</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> xarray <span class="im">as</span> xr</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
 <p>### Load the data</p>
-<pre class="{python}"><code>#|message : False
-#
+<p>from pathlib import Path</p>
+<p>data_dir = Path.home() / “Amapolaa.github.io” / “posts” / “eaton-palisades-fire” / “data”</p>
+<p>eaton = gpd.read_file( data_dir / “Eaton_Perimeter_20250121” / “Eaton_Perimeter_20250121.shp” ) palisades = gpd.read_file( data_dir / “Palisades_Perimieter_20250121” / “Palisades_Perimieter_20250121.shp” )</p>
+<p>landsat_files = sorted(data_dir.glob(“landsat8-2025-02-23-palisades-eaton*.nc”)) if len(landsat_files) != 1: raise ValueError(f”Expected one Landsat file in {data_dir}. Found: {landsat_files}“)</p>
+<p>netcdf = xr.open_dataset(landsat_files[0], engine=“netcdf4”) netcdf = netcdf.rio.write_crs(netcdf.spatial_ref.attrs[“crs_wkt”])</p>
+<pre><code>
+```{python}
 #Import Eaton perimeter data
 edf = os.path.join("/Users/amapolagarcia/Amapolaa.github.io/posts/eaton-palisades-fire/data/Eaton_Perimeter_20250121/Eaton_Perimeter_20250121.shp")
 eaton = gpd.read_file(edf)
@@ -228,10 +280,13 @@ palisades = gpd.read_file(pdf)
 #Import Net CDF
 #use xr.open_dataset()
 netcdf = xr.open_dataset(
-    "posts/eaton-palisades-fire/data/landsat8-2025-02-23-palisades-eaton.nc",
+    "/Users/amapolagarcia/Amapolaa.github.io/posts/eaton-palisades-fire/data/landsat8-2025-02-23-palisades-eaton.nc",
     engine="netcdf4",
 )
-netcdf
+
+# Restore the CRS before reprojecting the fire perimeters
+crs_wkt = netcdf.spatial_ref.attrs["crs_wkt"]
+netcdf = netcdf.rio.write_crs(crs_wkt)
 </code></pre>
 </section>
 </section>
@@ -246,7 +301,16 @@ eaton.head() #one row &amp; 24 cols
 #check dataset 2
 palisades.head() </code></pre>
 <p>I examined the Eaton and Palisades fire perimeter layers above. Each layer contains one feature and 24 columns,including fire name, year, acreage, and geometry. Both layers use <code>EPSG:4269(NAD83)</code> a <strong>geographic coordinate reference system(CRS)</strong>. So coordinates are expressed in degrees. Because the layers share columns and CRS, they can be combined for mapping while maintaining each fire as a separate feature.</p>
-<pre class="{python}"><code>#checking both crs
+<pre class="{python}"><code>
+# Restore the CRS stored in the Landsat file
+crs_wkt = netcdf.spatial_ref.attrs["crs_wkt"]
+netcdf = netcdf.rio.write_crs(crs_wkt)
+
+# Reproject both fire perimeters to match the imagery
+eaton_projected = eaton.to_crs(netcdf.rio.crs)
+palisades_projected = palisades.to_crs(netcdf.rio.crs)
+
+#checking both crs
 print(eaton.crs)
 print(palisades.crs)</code></pre>
 </section>
@@ -262,21 +326,86 @@ print(netcdf.rio.crs)</code></pre>
 </section>
 <section id="restoring-geospatial-information" class="level2">
 <h2 class="anchored" data-anchor-id="restoring-geospatial-information">Restoring Geospatial Information</h2>
-<pre class="{python}"><code>print(netcdf.spatial_ref)</code></pre>
-<pre class="{python}"><code>#1B.get the crs info stored in spatial_ref
+<pre class="{python}"><code>
+#checking to see if theres a geospatial object
+print(netcdf.spatial_ref)
+
+#get the crs info stored in spatial_ref
 crs_wkt = netcdf.spatial_ref.attrs["crs_wkt"]
 
 print(crs_wkt)</code></pre>
 </section>
 <section id="true-color-image" class="level2">
 <h2 class="anchored" data-anchor-id="true-color-image">True color image</h2>
+<pre class="{python}"><code>#select red,green, and blue variables(in that order)
+#convert using to_dataarray() method &amp; use .plot.imshow()to create RGB image
+netcdf[["red","green", "blue"]].to_dataarray().plot.imshow(rgb="variable")
+#robust must be True to set the display range, to improve the contrast
+netcdf[["red","green", "blue"]].to_dataarray().plot.imshow(rgb="variable",robust=True)
+
+
+#resolve the warning and identify which bands have nan value
+bands = netcdf[["red","green", "blue"]]
+
+for band in bands:
+    print(band,np.isnan(netcdf[band]).any().item())
+
+
+#Use .fillna() method for green and blue
+netcdf = netcdf.fillna(0)
+
+netcdf
+#create a new true color image that gets plotted without warning
+netcdf[["red","green", "blue"]].to_dataarray().plot.imshow(rgb="variable",robust=True)</code></pre>
+</section>
+<section id="false-true-color-image" class="level2">
+<h2 class="anchored" data-anchor-id="false-true-color-image">False True color image</h2>
 <p>Now that we have restored the Geospatial information, we can now make a plot of the true color image for the netCDF data.</p>
+<pre class="{python}"><code>#create a false color image by plotting:
+#the shortwave infrared(swir22),near-infrared,and red (in that order)
+false_image = netcdf[['swir22',"nir08","red"]].to_dataarray().plot.imshow(
+    rgb="variable",robust=True)</code></pre>
 </section>
 <section id="false-color-image-and-fire-perimeters" class="level2">
 <h2 class="anchored" data-anchor-id="false-color-image-and-fire-perimeters">False color image and fire perimeters</h2>
+<pre class="{python}"><code># print crs fire perimeters layers: eaton &amp; palisades
+eaton_projected = eaton.to_crs(netcdf.rio.crs)
+palisades_projected = palisades.to_crs(netcdf.rio.crs)       
+
+#Create a map with shortwave infrared/near-infrared/red &amp; fire perimeters
+
+#Plot
+#(swir22) appears as red,(nir08) as green,and (red) as blue
+fig, ax=plt.subplots(figsize=(10,8))
+netcdf[['swir22',"nir08","red"]].to_dataarray().plot.imshow(
+    rgb="variable",
+    robust=True,
+    ax=ax
+)
+#overlays each fire perimeters as colored outlines
+eaton_projected.boundary.plot(
+    ax=ax,
+    color='darkmagenta',
+    linewidth=2,
+    label="Eaton Fire"
+)
+palisades_projected.boundary.plot(
+    ax=ax,
+    color='aqua',
+    linewidth=2,
+    label="Palisades Fire"
+)
+#adding the map title and a legend
+ax.set_title("False-Color Landsat Image of Eaton and Palisades Fire Perimeters",
+            fontsize=14, weight='bold', pad=15)
+ax.legend(title="Fire Perimeter")
+
+
+plt.show()</code></pre>
 </section>
 <section id="conclusion" class="level2">
 <h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>This false-color Landsat 8 image from February 23, 2025, displays the Eaton and Palisades fire perimeters. The SWIR band appears in red, near-infrared in green, and red in blue. This combination distinguishes burned areas and vegetation from the surrounding landscape. The Eaton perimeter is outlined in dark magenta, and the Palisades perimeter in aqua.</p>
 
 
 </section>

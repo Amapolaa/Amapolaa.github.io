@@ -1,9 +1,11 @@
 ---
 title: "Mapping the Eaton and Palisades Fires"
-subtitle: "How satilite imagery and census tract data reveal about the burn scars and surrounding communities"
-Author: "Amapola Garcia"
-date: 12-01-2026
+description: "How satilite imagery and census tract data reveal about the burn scars and surrounding communities"
+date: 12-2-2026
 categories: [Python, Geospatial Analysis, MEDS,]
+bibliography: references.bib
+citation:
+    url: https://github.com/Amapolaa/Amapolaa.github.io/tree/main/posts/eaton-palisades-fire
 image: "figures/fire.png" 
 execute:
   freeze: true
@@ -12,6 +14,7 @@ execute:
   message: false
 code-fold: true
 ---
+
 
 [View the analysis notebooks on GitHub](https://github.com/Amapolaa/Eaton-Palisades-Fire)
 
