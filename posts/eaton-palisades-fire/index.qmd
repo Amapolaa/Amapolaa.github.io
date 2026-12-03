@@ -42,15 +42,19 @@ To achieve this, I utilized Landsat imagery for mapping burn scars and applied t
 
 ## Analysis
 ### Libraries
+
 ```{python}
 #Import Libraries
 import os
+
 import geopandas as gpd
 import matplotlib.pyplot as plt
+
 import numpy as np
 import pandas as pd
 import rioxarray as rio
 import xarray as xr
+
 ```
 
  ### Load the data
@@ -75,6 +79,7 @@ if len(landsat_files) != 1:
 netcdf = xr.open_dataset(landsat_files[0], engine="netcdf4")
 netcdf = netcdf.rio.write_crs(netcdf.spatial_ref.attrs["crs_wkt"])
 ```
+
 ```{python}
 #Import Eaton perimeter data
 edf = os.path.join("/Users/amapolagarcia/Amapolaa.github.io/posts/eaton-palisades-fire/data/Eaton_Perimeter_20250121/Eaton_Perimeter_20250121.shp")
@@ -88,7 +93,7 @@ palisades = gpd.read_file(pdf)
 #Import Net CDF
 #use xr.open_dataset()
 netcdf = xr.open_dataset(
-    "data/landsat8-2025-02-23-palisades-eaton.nc",
+    "/Users/amapolagarcia/Amapolaa.github.io/posts/eaton-palisades-fire/data/landsat8-2025-02-23-palisades-eaton.nc",
     engine="netcdf4",
 )
 
@@ -109,7 +114,9 @@ eaton.head() #one row & 24 cols
 palisades.head() 
 ```
 
+
 I examined the Eaton and Palisades fire perimeter layers above. Each layer contains one feature and 24 columns,including fire name, year, acreage, and geometry. Both layers use `EPSG:4269(NAD83)` a **geographic coordinate reference system(CRS)**. So coordinates are expressed in degrees. Because the layers share columns and CRS, they can be combined for mapping while maintaining each fire as a separate feature.
+
 ```{python}
 
 # Restore the CRS stored in the Landsat file
@@ -136,8 +143,8 @@ print(netcdf.rio.crs)
 
 The Landsat dataset contains five image bands:`(red,green,blue,near-infrared(nir08),and shortwave infrared(swir22)`. Each band is represented as two-dimensional array with **(y(rows):1418, x(cols):2742)**. The dataset includes x and y coordinates for the grid and a single time coordinateAdditionally, a `spatial_ref` variable provides spatial reference information.
 
-## Restoring Geospatial Information
 
+## Restoring Geospatial Information
 
 ```{python}
 
@@ -174,7 +181,6 @@ netcdf
 netcdf[["red","green", "blue"]].to_dataarray().plot.imshow(rgb="variable",robust=True)
 ```
 
-
 ## False True color image
 Now that we have restored the Geospatial information, we can now make a plot of the true color image for the netCDF data.
 ```{python}
@@ -184,8 +190,8 @@ false_image = netcdf[['swir22',"nir08","red"]].to_dataarray().plot.imshow(
     rgb="variable",robust=True)
 ```
 
-## False color image and fire perimeters
 
+## False color image and fire perimeters
 ```{python}
 # print crs fire perimeters layers: eaton & palisades
 eaton_projected = eaton.to_crs(netcdf.rio.crs)
