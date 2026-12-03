@@ -54,9 +54,28 @@ import xarray as xr
 ```
 
  ### Load the data
+
+ ```{python}
+#| echo: false
+from pathlib import Path
+
+data_dir = Path.home() / "Amapolaa.github.io" / "posts" / "eaton-palisades-fire" / "data"
+
+eaton = gpd.read_file(
+    data_dir / "Eaton_Perimeter_20250121" / "Eaton_Perimeter_20250121.shp"
+)
+palisades = gpd.read_file(
+    data_dir / "Palisades_Perimieter_20250121" / "Palisades_Perimieter_20250121.shp"
+)
+
+landsat_files = sorted(data_dir.glob("landsat8-2025-02-23-palisades-eaton*.nc"))
+if len(landsat_files) != 1:
+    raise ValueError(f"Expected one Landsat file in {data_dir}. Found: {landsat_files}")
+
+netcdf = xr.open_dataset(landsat_files[0], engine="netcdf4")
+netcdf = netcdf.rio.write_crs(netcdf.spatial_ref.attrs["crs_wkt"])
+```
 ```{python}
-#|message : False
-#
 #Import Eaton perimeter data
 edf = os.path.join("/Users/amapolagarcia/Amapolaa.github.io/posts/eaton-palisades-fire/data/Eaton_Perimeter_20250121/Eaton_Perimeter_20250121.shp")
 eaton = gpd.read_file(edf)
@@ -69,10 +88,13 @@ palisades = gpd.read_file(pdf)
 #Import Net CDF
 #use xr.open_dataset()
 netcdf = xr.open_dataset(
-    "posts/eaton-palisades-fire/data/landsat8-2025-02-23-palisades-eaton.nc",
+    "data/landsat8-2025-02-23-palisades-eaton.nc",
     engine="netcdf4",
 )
-netcdf
+
+# Restore the CRS before reprojecting the fire perimeters
+crs_wkt = netcdf.spatial_ref.attrs["crs_wkt"]
+netcdf = netcdf.rio.write_crs(crs_wkt)
 
 ```
 
