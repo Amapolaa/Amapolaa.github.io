@@ -3,9 +3,6 @@ title: "Mapping the Eaton and Palisades Fires"
 description: "How satilite imagery and census tract data reveal about the burn scars and surrounding communities"
 date: 12-2-2026
 categories: [Python, Geospatial Analysis, MEDS,]
-bibliography: references.bib
-citation:
-    url: https://github.com/Amapolaa/Amapolaa.github.io/tree/main/posts/eaton-palisades-fire
 image: "figures/fire.png" 
 execute:
   freeze: true
@@ -14,7 +11,6 @@ execute:
   message: false
 code-fold: true
 ---
-
 
 [View the analysis notebooks on GitHub](https://github.com/Amapolaa/Eaton-Palisades-Fire)
 
@@ -25,6 +21,7 @@ In January 2025, the Eaton and Palisades fires affected several regions within L
 To achieve this, I utilized Landsat imagery for mapping burn scars and applied the Environmental Justice Index (EJI) to examine community conditions. The initial analysis focuses on landscape changes, while the subsequent analysis provides context regarding the affected populations.
 
 ## Analysis highlights
+
 *False Color*
 - Restored the coordinate reference system (CRS) of the Landsat NetCDF data using `xarray` and `rioxarray`.
 - Created true-color and false-color Landsat images and overlaid the Eaton and Palisades fire perimeters to help identify burn scars.
@@ -45,7 +42,6 @@ To achieve this, I utilized Landsat imagery for mapping burn scars and applied t
 
 ## Analysis
 ### Libraries
-
 ```{python}
 #Import Libraries
 import os
@@ -62,26 +58,7 @@ import xarray as xr
 
  ### Load the data
 
- ```{python}
-#| echo: false
-from pathlib import Path
 
-data_dir = Path.home() / "Amapolaa.github.io" / "posts" / "eaton-palisades-fire" / "data"
-
-eaton = gpd.read_file(
-    data_dir / "Eaton_Perimeter_20250121" / "Eaton_Perimeter_20250121.shp"
-)
-palisades = gpd.read_file(
-    data_dir / "Palisades_Perimieter_20250121" / "Palisades_Perimieter_20250121.shp"
-)
-
-landsat_files = sorted(data_dir.glob("landsat8-2025-02-23-palisades-eaton*.nc"))
-if len(landsat_files) != 1:
-    raise ValueError(f"Expected one Landsat file in {data_dir}. Found: {landsat_files}")
-
-netcdf = xr.open_dataset(landsat_files[0], engine="netcdf4")
-netcdf = netcdf.rio.write_crs(netcdf.spatial_ref.attrs["crs_wkt"])
-```
 
 ```{python}
 #Import Eaton perimeter data

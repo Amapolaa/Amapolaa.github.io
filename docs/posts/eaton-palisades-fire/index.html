@@ -6,7 +6,8 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-12-01">
+<meta name="dcterms.date" content="2026-12-02">
+<meta name="description" content="How satilite imagery and census tract data reveal about the burn scars and surrounding communities">
 
 <title>Mapping the Eaton and Palisades Fires – Amapola Garcia</title>
 <style>
@@ -65,7 +66,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </style>
 
 
-<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -109,6 +110,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Search"
   }
 }</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
 
 </head>
@@ -158,8 +162,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="quarto-title-banner page-columns page-full">
     <div class="quarto-title column-page-left">
       <h1 class="title">Mapping the Eaton and Palisades Fires</h1>
-            <p class="subtitle lead">How satilite imagery and census tract data reveal about the burn scars and surrounding communities</p>
-                                <div class="quarto-categories">
+                  <div>
+        <div class="description">
+          How satilite imagery and census tract data reveal about the burn scars and surrounding communities
+        </div>
+      </div>
+                          <div class="quarto-categories">
                 <div class="quarto-category">Python</div>
                 <div class="quarto-category">Geospatial Analysis</div>
                 <div class="quarto-category">MEDS</div>
@@ -174,7 +182,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div>
       <div class="quarto-title-meta-heading">Published</div>
       <div class="quarto-title-meta-contents">
-        <p class="date">December 1, 2026</p>
+        <p class="date">December 2, 2026</p>
       </div>
     </div>
     
@@ -245,7 +253,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="analysis">Analysis</h2>
 <section id="libraries" class="level3">
 <h3 class="anchored" data-anchor-id="libraries">Libraries</h3>
-<div id="1604f056" class="cell" data-execution_count="1">
+<div id="b715aedd" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Import Libraries</span></span>
@@ -261,33 +269,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </details>
 </div>
 <p>### Load the data</p>
-<p>from pathlib import Path</p>
-<p>data_dir = Path.home() / “Amapolaa.github.io” / “posts” / “eaton-palisades-fire” / “data”</p>
-<p>eaton = gpd.read_file( data_dir / “Eaton_Perimeter_20250121” / “Eaton_Perimeter_20250121.shp” ) palisades = gpd.read_file( data_dir / “Palisades_Perimieter_20250121” / “Palisades_Perimieter_20250121.shp” )</p>
-<p>landsat_files = sorted(data_dir.glob(“landsat8-2025-02-23-palisades-eaton*.nc”)) if len(landsat_files) != 1: raise ValueError(f”Expected one Landsat file in {data_dir}. Found: {landsat_files}“)</p>
-<p>netcdf = xr.open_dataset(landsat_files[0], engine=“netcdf4”) netcdf = netcdf.rio.write_crs(netcdf.spatial_ref.attrs[“crs_wkt”])</p>
-<pre><code>
-```{python}
-#Import Eaton perimeter data
-edf = os.path.join("/Users/amapolagarcia/Amapolaa.github.io/posts/eaton-palisades-fire/data/Eaton_Perimeter_20250121/Eaton_Perimeter_20250121.shp")
-eaton = gpd.read_file(edf)
-
-
-#Import Palisadas perimeter data
-pdf = os.path.join("/Users/amapolagarcia/Amapolaa.github.io/posts/eaton-palisades-fire/data/Palisades_Perimieter_20250121/Palisades_Perimieter_20250121.shp")
-palisades = gpd.read_file(pdf)
-
-#Import Net CDF
-#use xr.open_dataset()
-netcdf = xr.open_dataset(
-    "/Users/amapolagarcia/Amapolaa.github.io/posts/eaton-palisades-fire/data/landsat8-2025-02-23-palisades-eaton.nc",
-    engine="netcdf4",
-)
-
-# Restore the CRS before reprojecting the fire perimeters
-crs_wkt = netcdf.spatial_ref.attrs["crs_wkt"]
-netcdf = netcdf.rio.write_crs(crs_wkt)
-</code></pre>
+<div id="e2748133" class="cell" data-execution_count="2">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Import Eaton perimeter data</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>edf <span class="op">=</span> os.path.join(<span class="st">"/Users/amapolagarcia/Amapolaa.github.io/posts/eaton-palisades-fire/data/Eaton_Perimeter_20250121/Eaton_Perimeter_20250121.shp"</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>eaton <span class="op">=</span> gpd.read_file(edf)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">#Import Palisadas perimeter data</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>pdf <span class="op">=</span> os.path.join(<span class="st">"/Users/amapolagarcia/Amapolaa.github.io/posts/eaton-palisades-fire/data/Palisades_Perimieter_20250121/Palisades_Perimieter_20250121.shp"</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>palisades <span class="op">=</span> gpd.read_file(pdf)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">#Import Net CDF</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">#use xr.open_dataset()</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>netcdf <span class="op">=</span> xr.open_dataset(</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"/Users/amapolagarcia/Amapolaa.github.io/posts/eaton-palisades-fire/data/landsat8-2025-02-23-palisades-eaton.nc"</span>,</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>    engine<span class="op">=</span><span class="st">"netcdf4"</span>,</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Restore the CRS before reprojecting the fire perimeters</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>crs_wkt <span class="op">=</span> netcdf.spatial_ref.attrs[<span class="st">"crs_wkt"</span>]</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>netcdf <span class="op">=</span> netcdf.rio.write_crs(crs_wkt)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
 </section>
 </section>
 <section id="data-exploration" class="level2">
@@ -295,113 +300,263 @@ netcdf = netcdf.rio.write_crs(crs_wkt)
 <section id="fire-perimeter-data" class="level3">
 <h3 class="anchored" data-anchor-id="fire-perimeter-data">Fire perimeter data</h3>
 <p>Using .head() method, I am able to see a glimpse of the first few rows of the daraframe. Both fire perimeters have exactly one row and 24 columns.</p>
-<pre class="{python}"><code>#checking the dataset 1
-eaton.head() #one row &amp; 24 cols
+<div id="a6c4412e" class="cell" data-execution_count="3">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#checking the dataset 1</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>eaton.head() <span class="co">#one row &amp; 24 cols</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co">#check dataset 2</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>palisades.head() </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div>
 
-#check dataset 2
-palisades.head() </code></pre>
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">OBJECTID</th>
+<th data-quarto-table-cell-role="th">YEAR_</th>
+<th data-quarto-table-cell-role="th">STATE</th>
+<th data-quarto-table-cell-role="th">AGENCY</th>
+<th data-quarto-table-cell-role="th">UNIT_ID</th>
+<th data-quarto-table-cell-role="th">FIRE_NAME</th>
+<th data-quarto-table-cell-role="th">type</th>
+<th data-quarto-table-cell-role="th">INC_NUM</th>
+<th data-quarto-table-cell-role="th">IRWINID</th>
+<th data-quarto-table-cell-role="th">ALARM_DATE</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">GIS_ACRES</th>
+<th data-quarto-table-cell-role="th">COMMENTS</th>
+<th data-quarto-table-cell-role="th">COMPLEX_NA</th>
+<th data-quarto-table-cell-role="th">COMPLEX_ID</th>
+<th data-quarto-table-cell-role="th">FIRE_NUM</th>
+<th data-quarto-table-cell-role="th">GlobalID</th>
+<th data-quarto-table-cell-role="th">DECADES</th>
+<th data-quarto-table-cell-role="th">Shape__Are</th>
+<th data-quarto-table-cell-role="th">Shape__Len</th>
+<th data-quarto-table-cell-role="th">geometry</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>1</td>
+<td>2025</td>
+<td>CA</td>
+<td>CDF</td>
+<td>LDF</td>
+<td>PALISADES</td>
+<td>Heat Perimeter</td>
+<td>00000738</td>
+<td>{A7EA5D21-F882-44B8-BF64-44AB11059DC1}</td>
+<td>2025-01-07T00:00:00Z</td>
+<td>...</td>
+<td>23448.88</td>
+<td>None</td>
+<td>None</td>
+<td>None</td>
+<td>None</td>
+<td>8aea8178-a9d8-4c10-a7fd-d1371091b114</td>
+<td>2020-2025</td>
+<td>0.009268</td>
+<td>1.157614</td>
+<td>MULTIPOLYGON (((-118.51974 34.02996, -118.5198...</td>
+</tr>
+</tbody>
+</table>
+
+<p>1 rows × 24 columns</p>
+</div>
+</div>
+</div>
 <p>I examined the Eaton and Palisades fire perimeter layers above. Each layer contains one feature and 24 columns,including fire name, year, acreage, and geometry. Both layers use <code>EPSG:4269(NAD83)</code> a <strong>geographic coordinate reference system(CRS)</strong>. So coordinates are expressed in degrees. Because the layers share columns and CRS, they can be combined for mapping while maintaining each fire as a separate feature.</p>
-<pre class="{python}"><code>
-# Restore the CRS stored in the Landsat file
-crs_wkt = netcdf.spatial_ref.attrs["crs_wkt"]
-netcdf = netcdf.rio.write_crs(crs_wkt)
-
-# Reproject both fire perimeters to match the imagery
-eaton_projected = eaton.to_crs(netcdf.rio.crs)
-palisades_projected = palisades.to_crs(netcdf.rio.crs)
-
-#checking both crs
-print(eaton.crs)
-print(palisades.crs)</code></pre>
+<div id="6f0c05a7" class="cell" data-execution_count="4">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Restore the CRS stored in the Landsat file</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>crs_wkt <span class="op">=</span> netcdf.spatial_ref.attrs[<span class="st">"crs_wkt"</span>]</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>netcdf <span class="op">=</span> netcdf.rio.write_crs(crs_wkt)</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Reproject both fire perimeters to match the imagery</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>eaton_projected <span class="op">=</span> eaton.to_crs(netcdf.rio.crs)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>palisades_projected <span class="op">=</span> palisades.to_crs(netcdf.rio.crs)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co">#checking both crs</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(eaton.crs)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(palisades.crs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>EPSG:4269
+EPSG:4269</code></pre>
+</div>
+</div>
 </section>
 <section id="netcdf-data" class="level3">
 <h3 class="anchored" data-anchor-id="netcdf-data">NetCDF data</h3>
-<pre class="{python}"><code># Glimpse the Landsat dataset
-netcdf.head()
-
-#checking CRS code
-print(netcdf.rio.crs)</code></pre>
+<div id="de54252d" class="cell" data-execution_count="5">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Glimpse the Landsat dataset</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>netcdf.head()</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co">#checking CRS code</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(netcdf.rio.crs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>EPSG:32611</code></pre>
+</div>
+</div>
 <p>The Landsat dataset contains five image bands:<code>(red,green,blue,near-infrared(nir08),and shortwave infrared(swir22)</code>. Each band is represented as two-dimensional array with <strong>(y(rows):1418, x(cols):2742)</strong>. The dataset includes x and y coordinates for the grid and a single time coordinateAdditionally, a <code>spatial_ref</code> variable provides spatial reference information.</p>
 </section>
 </section>
 <section id="restoring-geospatial-information" class="level2">
 <h2 class="anchored" data-anchor-id="restoring-geospatial-information">Restoring Geospatial Information</h2>
-<pre class="{python}"><code>
-#checking to see if theres a geospatial object
-print(netcdf.spatial_ref)
-
-#get the crs info stored in spatial_ref
-crs_wkt = netcdf.spatial_ref.attrs["crs_wkt"]
-
-print(crs_wkt)</code></pre>
+<div id="3a0270df" class="cell" data-execution_count="6">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">#checking to see if theres a geospatial object</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(netcdf.spatial_ref)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="co">#get the crs info stored in spatial_ref</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>crs_wkt <span class="op">=</span> netcdf.spatial_ref.attrs[<span class="st">"crs_wkt"</span>]</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(crs_wkt)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>&lt;xarray.DataArray 'spatial_ref' ()&gt; Size: 8B
+array(0)
+Coordinates:
+    time         datetime64[ns] 8B ...
+    spatial_ref  int64 8B 0
+Attributes: (12/17)
+    crs_wkt:                           PROJCS["WGS 84 / UTM zone 11N",GEOGCS[...
+    semi_major_axis:                   6378137.0
+    semi_minor_axis:                   6356752.314245179
+    inverse_flattening:                298.257223563
+    reference_ellipsoid_name:          WGS 84
+    longitude_of_prime_meridian:       0.0
+    ...                                ...
+    latitude_of_projection_origin:     0.0
+    longitude_of_central_meridian:     -117.0
+    false_easting:                     500000.0
+    false_northing:                    0.0
+    scale_factor_at_central_meridian:  0.9996
+    spatial_ref:                       PROJCS["WGS 84 / UTM zone 11N",GEOGCS[...
+PROJCS["WGS 84 / UTM zone 11N",GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS 84",6378137,298.257223563,AUTHORITY["EPSG","7030"]],AUTHORITY["EPSG","6326"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AUTHORITY["EPSG","4326"]],PROJECTION["Transverse_Mercator"],PARAMETER["latitude_of_origin",0],PARAMETER["central_meridian",-117],PARAMETER["scale_factor",0.9996],PARAMETER["false_easting",500000],PARAMETER["false_northing",0],UNIT["metre",1,AUTHORITY["EPSG","9001"]],AXIS["Easting",EAST],AXIS["Northing",NORTH],AUTHORITY["EPSG","32611"]]</code></pre>
+</div>
+</div>
 </section>
 <section id="true-color-image" class="level2">
 <h2 class="anchored" data-anchor-id="true-color-image">True color image</h2>
-<pre class="{python}"><code>#select red,green, and blue variables(in that order)
-#convert using to_dataarray() method &amp; use .plot.imshow()to create RGB image
-netcdf[["red","green", "blue"]].to_dataarray().plot.imshow(rgb="variable")
-#robust must be True to set the display range, to improve the contrast
-netcdf[["red","green", "blue"]].to_dataarray().plot.imshow(rgb="variable",robust=True)
-
-
-#resolve the warning and identify which bands have nan value
-bands = netcdf[["red","green", "blue"]]
-
-for band in bands:
-    print(band,np.isnan(netcdf[band]).any().item())
-
-
-#Use .fillna() method for green and blue
-netcdf = netcdf.fillna(0)
-
-netcdf
-#create a new true color image that gets plotted without warning
-netcdf[["red","green", "blue"]].to_dataarray().plot.imshow(rgb="variable",robust=True)</code></pre>
+<div id="a1027d18" class="cell" data-execution_count="7">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">#select red,green, and blue variables(in that order)</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co">#convert using to_dataarray() method &amp; use .plot.imshow()to create RGB image</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>netcdf[[<span class="st">"red"</span>,<span class="st">"green"</span>, <span class="st">"blue"</span>]].to_dataarray().plot.imshow(rgb<span class="op">=</span><span class="st">"variable"</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co">#robust must be True to set the display range, to improve the contrast</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>netcdf[[<span class="st">"red"</span>,<span class="st">"green"</span>, <span class="st">"blue"</span>]].to_dataarray().plot.imshow(rgb<span class="op">=</span><span class="st">"variable"</span>,robust<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="co">#resolve the warning and identify which bands have nan value</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>bands <span class="op">=</span> netcdf[[<span class="st">"red"</span>,<span class="st">"green"</span>, <span class="st">"blue"</span>]]</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> band <span class="kw">in</span> bands:</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(band,np.isnan(netcdf[band]).<span class="bu">any</span>().item())</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a><span class="co">#Use .fillna() method for green and blue</span></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>netcdf <span class="op">=</span> netcdf.fillna(<span class="dv">0</span>)</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>netcdf</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a><span class="co">#create a new true color image that gets plotted without warning</span></span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>netcdf[[<span class="st">"red"</span>,<span class="st">"green"</span>, <span class="st">"blue"</span>]].to_dataarray().plot.imshow(rgb<span class="op">=</span><span class="st">"variable"</span>,robust<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>red False
+green True
+blue True</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-8-output-2.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
 </section>
 <section id="false-true-color-image" class="level2">
 <h2 class="anchored" data-anchor-id="false-true-color-image">False True color image</h2>
 <p>Now that we have restored the Geospatial information, we can now make a plot of the true color image for the netCDF data.</p>
-<pre class="{python}"><code>#create a false color image by plotting:
-#the shortwave infrared(swir22),near-infrared,and red (in that order)
-false_image = netcdf[['swir22',"nir08","red"]].to_dataarray().plot.imshow(
-    rgb="variable",robust=True)</code></pre>
+<div id="61d8b87e" class="cell" data-execution_count="8">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">#create a false color image by plotting:</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co">#the shortwave infrared(swir22),near-infrared,and red (in that order)</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>false_image <span class="op">=</span> netcdf[[<span class="st">'swir22'</span>,<span class="st">"nir08"</span>,<span class="st">"red"</span>]].to_dataarray().plot.imshow(</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    rgb<span class="op">=</span><span class="st">"variable"</span>,robust<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-9-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
 </section>
 <section id="false-color-image-and-fire-perimeters" class="level2">
 <h2 class="anchored" data-anchor-id="false-color-image-and-fire-perimeters">False color image and fire perimeters</h2>
-<pre class="{python}"><code># print crs fire perimeters layers: eaton &amp; palisades
-eaton_projected = eaton.to_crs(netcdf.rio.crs)
-palisades_projected = palisades.to_crs(netcdf.rio.crs)       
-
-#Create a map with shortwave infrared/near-infrared/red &amp; fire perimeters
-
-#Plot
-#(swir22) appears as red,(nir08) as green,and (red) as blue
-fig, ax=plt.subplots(figsize=(10,8))
-netcdf[['swir22',"nir08","red"]].to_dataarray().plot.imshow(
-    rgb="variable",
-    robust=True,
-    ax=ax
-)
-#overlays each fire perimeters as colored outlines
-eaton_projected.boundary.plot(
-    ax=ax,
-    color='darkmagenta',
-    linewidth=2,
-    label="Eaton Fire"
-)
-palisades_projected.boundary.plot(
-    ax=ax,
-    color='aqua',
-    linewidth=2,
-    label="Palisades Fire"
-)
-#adding the map title and a legend
-ax.set_title("False-Color Landsat Image of Eaton and Palisades Fire Perimeters",
-            fontsize=14, weight='bold', pad=15)
-ax.legend(title="Fire Perimeter")
-
-
-plt.show()</code></pre>
+<div id="c4660822" class="cell" data-execution_count="9">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># print crs fire perimeters layers: eaton &amp; palisades</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>eaton_projected <span class="op">=</span> eaton.to_crs(netcdf.rio.crs)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>palisades_projected <span class="op">=</span> palisades.to_crs(netcdf.rio.crs)       </span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="co">#Create a map with shortwave infrared/near-infrared/red &amp; fire perimeters</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="co">#Plot</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="co">#(swir22) appears as red,(nir08) as green,and (red) as blue</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>fig, ax<span class="op">=</span>plt.subplots(figsize<span class="op">=</span>(<span class="dv">10</span>,<span class="dv">8</span>))</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>netcdf[[<span class="st">'swir22'</span>,<span class="st">"nir08"</span>,<span class="st">"red"</span>]].to_dataarray().plot.imshow(</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    rgb<span class="op">=</span><span class="st">"variable"</span>,</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    robust<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>    ax<span class="op">=</span>ax</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="co">#overlays each fire perimeters as colored outlines</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>eaton_projected.boundary.plot(</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>    ax<span class="op">=</span>ax,</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>    color<span class="op">=</span><span class="st">'darkmagenta'</span>,</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>    linewidth<span class="op">=</span><span class="dv">2</span>,</span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>    label<span class="op">=</span><span class="st">"Eaton Fire"</span></span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>palisades_projected.boundary.plot(</span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>    ax<span class="op">=</span>ax,</span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>    color<span class="op">=</span><span class="st">'aqua'</span>,</span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>    linewidth<span class="op">=</span><span class="dv">2</span>,</span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>    label<span class="op">=</span><span class="st">"Palisades Fire"</span></span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a><span class="co">#adding the map title and a legend</span></span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a>ax.set_title(<span class="st">"False-Color Landsat Image of Eaton and Palisades Fire Perimeters"</span>,</span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>            fontsize<span class="op">=</span><span class="dv">14</span>, weight<span class="op">=</span><span class="st">'bold'</span>, pad<span class="op">=</span><span class="dv">15</span>)</span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a>ax.legend(title<span class="op">=</span><span class="st">"Fire Perimeter"</span>)</span>
+<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="index_files/figure-html/cell-10-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
 </section>
 <section id="conclusion" class="level2">
 <h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
