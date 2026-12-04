@@ -12,7 +12,7 @@ h1, h2 {
 }
 
 // Colors
-$dark-green: #858E79;
+$grape: #441446;
 // ...
 // Colors (define your palette)
 $dark-green: #638475;
@@ -23,7 +23,7 @@ $purple: #9158A2;
 $orange: #ad7237;
 
 // Assign to Quarto Sass variables
-$navbar-bg: $cream;        // navbar background
+$navbar-bg: $dark-green;        // navbar background
 $navbar-fg: $dark-green;   // navbar text/icons
 $navbar-hl: $purple;       // navbar hover highlight
 $body-bg: $light-green;    // page background
