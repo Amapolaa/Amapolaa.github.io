@@ -6,8 +6,14 @@ author: "Amapola Garcia"
 date: "2026-11-30"
 categories: [Geospatial, Quarto, R, Remote Sensing]
 image: "figures/texas.png"
-draft: false
+execute:
+  freeze: true
+  eval: true
+  warning: false
+  message: false
+code-fold: true
 ---
+
 ## About
 In February 2021, severe winter weather impacted Texas, placing extraordinary strain on the state's power grid. An initial ice storm, followed by two subsequent winter storms, drove temperatures below freezing and led the Electric Reliability Council of Texas (ERCOT) to implement rolling blackouts. More than 4.8 million customers experienced prolonged electricity outages (Campbell, 2021). These outages disrupted water services, caused loss of life, and affecting both electricity and water infrastructure.
 
@@ -36,8 +42,10 @@ library(tmap)
 library(here)
 
 #Set the path to the folder containing the night-light raster files
-data_dir <- here::here("posts/2026-11-30-texas-winter-outage/data/VNP46A1")
-
+#ata_dir <- here::here("posts/2026-11-30-texas-winter-outage/data/VNP46A1")
+data_dir <- here::here(
+  "/Users/amapolagarcia/Amapolaa.github.io/posts/EDS-223-texas-winter-outage/data/VNP46A1"
+)
 #Find all TIFF files in that folder and save their file paths
 night_light_files <- list.files(
     data_dir,
@@ -67,7 +75,7 @@ night_20210216_h08v06 <- stars::read_stars(night_light_files[4])
 #| code-summary: "Shows the code for reading and preparing motorway data"
 #Reads the roads Geopackage only keeping highways
 highways <- sf::st_read(
-    here::here("posts/2026-11-30-texas-winter-outage/data/VNP46A1/gis_osm_roads_free_1.gpkg"
+    here::here("/Users/amapolagarcia/Amapolaa.github.io/posts/EDS-223-texas-winter-outage/data/VNP46A1/gis_osm_roads_free_1.gpkg"
     ),
     query = "SELECT * FROM gis_osm_roads_free_1 WHERE fclass='motorway'",
     quiet = TRUE
@@ -94,11 +102,12 @@ OR type IN ('residential', 'apartments', 'house','static_caravan', 'detached')
 "
 
 #reads the geopackage for building data from OpenStreetMap
+# Read the building data from OpenStreetMap
 houses <- sf::st_read(
-  here::here('posts/2026-11-30-texas-winter-outage/data/VNP46A1/gis_osm_buildings_a_free_1.gpkg.zip'),
-  query = house_query,
+  "/Users/amapolagarcia/Amapolaa.github.io/posts/EDS-223-texas-winter-outage/data/VNP46A1/gis_osm_buildings_a_free_1.gpkg.zip",
   quiet = TRUE
-  )
+)
+
 #matches the CRS
 houses_projected <- sf::st_transform(houses,crs = 3083)
 
