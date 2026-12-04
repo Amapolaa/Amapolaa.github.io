@@ -1,11 +1,11 @@
 ---
 title: "Amapola Garcia"
-image: "images/profile_pic.png"
+image: "images/profile.png"
 toc : false
 about: 
   template: jolla
   image-shape: round
-  image-width: 10em
+  image-width: 15em
   links:
     - text: LinkedIn
       href: https://www.linkedin.com/in/amapolagarcia/

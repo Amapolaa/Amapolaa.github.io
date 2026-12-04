@@ -15,7 +15,7 @@ website:
 
 format:
   html:
-    theme: styles.scss  # replaces `css: styles.css`
-    mainfont: Nunito
+    theme: styles.scss # replaces `css: styles.css`
+    mainfont: lobster
     toc: true
     page-layout: full

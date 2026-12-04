@@ -1,8 +1,29 @@
 /*-- scss:defaults --*/
 
-// Import Google fonts
 @import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Sen:wght@400..800&display=swap');
 
+$dark-green: #24382F;
+$parchment: #F8F3EA;
+$cream: #FDFBF7;
+$gray: #64605F;
+$plum: #321c2c;
+$gold: #E5C58A;
+$maroon:#3d0808;
+$black: #0a1711;
+
+$navbar-bg: $dark-green;
+$navbar-fg: $cream;
+$navbar-hl: $gold;
+
+$body-bg: $parchment;
+$body-color: $black;
+$headings-color: $maroon;
+$link-color: $maroon;
+$link-hover-color: #783B58; // Links in your page content on hover
+
+$footer-bg: $cream;
+$code-bg: $cream;
+$code-color: $maroon;
 
 /*-- scss:rules --*/
 
@@ -11,24 +32,12 @@ h1, h2 {
   font-weight: 800;
 }
 
-// Colors
-$grape: #441446;
-// ...
-// Colors (define your palette)
-$dark-green: #638475;
-$light-green: #D7CDCC;
-$cream: #FDFBF7;
-$gray: #64605f;
-$purple: #9158A2;
-$orange: #ad7237;
-
-// Assign to Quarto Sass variables
-$navbar-bg: $dark-green;        // navbar background
-$navbar-fg: $dark-green;   // navbar text/icons
-$navbar-hl: $purple;       // navbar hover highlight
-$body-bg: $light-green;    // page background
-$body-color: $gray;        // page text
-$footer-bg: $cream;        // footer background
-$link-color: $purple;      // hyperlinks
-$code-bg: $cream;          // inline code background
-$code-color: $purple;      // inline code text
+.quarto-about-jolla img.about-image[src$="images/profile_pic.png"] {
+  width: 272px !important;
+  max-width: 100%;
+  height: auto !important;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 6px !important;
+}
