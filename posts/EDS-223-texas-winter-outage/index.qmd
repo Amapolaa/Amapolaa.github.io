@@ -1,5 +1,5 @@
 ---
-title: "Houston Night Lights and Possible Power Outages During Winter Storm Uri"
+title: "Houston Night Lights and Power Outages During Winter Storm Uri"
 description: "A satellite-based screening of possible blackout areas in Houston during the 2021 winter storm."
 author: "Amapola Garcia"
 date: last-modified
@@ -17,7 +17,7 @@ code-fold: true
 In February 2021, Winter Storm Uri severely strained Texas’s power grid, leading the Electric Reliability Council of Texas (ERCOT) to implement rolling blackouts. Over 4.8 million customers lost power, disrupting electricity and water services statewide (Campbell, 2021). This figure highlights the crisis's scale and prompts examination of outage locations in the Houston area. Because outages reduce outdoor lighting, decreases in nighttime brightness may indicate areas that lost power.
 
 ## Purpose
-I compare VIIRS night-light images from February 7 and 16, 2021, to identify locations in the Houston area where nighttime brightness dropped. Then I count the mapped residential building footprints overlapping these potential outage areas.
+I compare the visible Infrared Imaging Radiometer Suite (VIIRS) night-light images from February 7 and 16, 2021, to identify locations in the Houston area where nighttime brightness dropped. Then I count the mapped residential building footprints overlapping these potential outage areas.
 
 **Research Question:** Where in the Houston area did VIIRS night-light data indicate possible blackout areas during Winter Storm Uri, and how many mapped residential building features overlapped with those areas?
 
@@ -312,53 +312,59 @@ tmap_arrange(feb_7_map,feb_16_map, ncol = 2, asp = NA)
 ```
 
 ```{r}
-#| fig-width: 7
+#| fig-width: 8
 #| fig-height: 9
 #| out-width: "100%"
 #| code-fold: true
 #| message: false
+#|fig-cap: "Blue dots mark buildings in possible outage areas. Basemap © OpenStreetMap contributors."
 
+#creates one point inside each building footprint
+building_points <- sf::st_as_sf(
+  sf::st_point_on_surface(sf::st_geometry(houses_affected))
+)
 # Map the filtered building over the blackout areas,with a legend, scale bar and compass
 tm_shape(blackout_no_highways) +
   tm_polygons(
     fill = "#D55E00",
-    fill_alpha = 0.4
+    fill_alpha = 1,
+    col = "#D55E00",
+    lwd = 0.3
   ) +
-  tm_shape(houses_affected) +
-  tm_polygons(
-    fill = "#0072B2",
-    fill_alpha = 0.8,
-    col_alpha = 0
+  tm_shape(building_points
+  )+
+  tm_dots(
+    fill ="#0072B2", 
+    size = 0.05,
+    fill_alpha = 0.65
+  )+
+
+  tm_basemap("OpenStreetMap", alpha = 0.25
+  )+
+  tm_add_legend(
+    type = "symbols",
+    title = "Map key",
+    labels = c("Blackout areas", "Affected buildings"),
+    fill = c("#D55E00", "#0072B2"),
+    fill_alpha = c(1, 0.65)
   ) +
-tm_add_legend(
-  type = "polygons",
-  title = "Affected areas and Building",
-  labels = c("Blackout areas", "Affected buildings"),
-  fill = c("#D55E00", "#0072B2")) +
   tm_title("Houston buildings in potential blackout areas") +
-  tm_scalebar() +
-  tm_compass()
+  tm_scalebar()
+
 ```
 
 
 ## Limitations
 The comparison utilizes images from only two dates. A decrease in nighttime brightness may indicate a power outage, but it cannot confirm power loss at an individual building. The results also depend on the selected brightness threshold and roads buffer. OpenStreetMap building data may be incomplete or inconsistently classified, and the building query includes some unclassified records. Demographic data were not used, so it is not possible to determine whether some communities were affected more than others.
 
-## Takeaway
-The VIIRS comparison identified locations in Houston where nighttime brightness decreased between February 7 and February 16, 2021. The spatial join identified selected mapped building features within the possible outage areas, but this is an estimate rather than a verified count of homes without power. Comparing these results with utility outage records and community-level data could further evaluate the screening.
+## Key Findings
+The VIIRS comparison revealed pockets in Houston where nighttime brightness faded between February 7 and February 16, 2021. By overlaying building maps on these dimmed zones, we pinpointed specific structures that may have been affected. While a drop in brightness hints at possible outages, these locations remain unconfirmed and should be viewed as potential, not definite, outage sites.
 
 ## Future Implications
+I would cross-check the satellite-based map with utility outage records to find areas of overlap. To investigate whether lower-income neighborhoods experienced more outages, I would measure the proportion of mapped buildings in each census tract that fell within possible outage zones and compare those proportions by median household income. If utility records provide outage start and end times, I could also examine how long each community endured without power.
+
+## Github Repository
+Explore the R code I used to compare Houston's night lights and map possible outage areas in the project repository [here](https://github.com/Amapolaa/Texas-Winter-Outage).
 
 ## References
 Campbell, J. (2021). 2021 Texas power crisis. EBSCO. https://www.ebsco.com/research-starters/power-and-energy/2021-texas-power-crisis/
-
-## Citation
-Citation
-BibTeX citation:
-@online{sienko2026,
-  author = {Sienko, Karolina},
-  title = {Mapping the {West} {Coast’s} {Aquaculture} {Potential}},
-  date = {2026-11-26},
-  url = {https://karolinasienko.github.io/posts/eds223-final/},
-  langid = {en}
-}
