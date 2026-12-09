@@ -1,9 +1,8 @@
 ---
-title: "What Houston's Night Lights Can Show About Possible Outages During Winter Storm Uri"
-subtitle: "A satellite-based screening of possible blackout areas during the 2021 winter storm"
-description: "Comparing satellite night-light images from February 7 and 16, 2021, to map possible outage areas in Houston and estimate how many mapped residential buildings overlapped them."
+title: "Houston Night Lights and Possible Power Outages During Winter Storm Uri"
+description: "A satellite-based screening of possible blackout areas in Houston during the 2021 winter storm."
 author: "Amapola Garcia"
-date: "2026-11-30"
+date: last-modified
 categories: [Geospatial, Quarto, R, Remote Sensing]
 image: "figures/texas.png"
 execute:
@@ -14,17 +13,17 @@ execute:
 code-fold: true
 ---
 
-## About
-In February 2021, severe winter weather impacted Texas, placing extraordinary strain on the state's power grid. An initial ice storm, followed by two subsequent winter storms, drove temperatures below freezing and led the Electric Reliability Council of Texas (ERCOT) to implement rolling blackouts. More than 4.8 million customers experienced prolonged electricity outages (Campbell, 2021). These outages disrupted water services, caused loss of life, and affecting both electricity and water infrastructure.
+## Introduction
+In February 2021, Winter Storm Uri severely strained Texas’s power grid, leading the Electric Reliability Council of Texas (ERCOT) to implement rolling blackouts. Over 4.8 million customers lost power, disrupting electricity and water services statewide (Campbell, 2021). This figure highlights the crisis's scale and prompts examination of outage locations in the Houston area. Because outages reduce outdoor lighting, decreases in nighttime brightness may indicate areas that lost power.
 
 ## Purpose
-In this post, I compare VIIRS night-light images from February 7 and 16, 2021, to identify locations in the Houston area where nighttime brightness decreased. I then quantify mapped residential building features that overlap with these potential outage areas. Because satellite data and building footprints cannot confirm power loss at individual residences, these results are estimates. I do not assess whether impacts varied across different communities.
+I compare VIIRS night-light images from February 7 and 16, 2021, to identify locations in the Houston area where nighttime brightness dropped. Then I count the mapped residential building footprints overlapping these potential outage areas.
 
 **Research Question:** Where in the Houston area did VIIRS night-light data indicate possible blackout areas during Winter Storm Uri, and how many mapped residential building features overlapped with those areas?
 
 ## Data and Approach
 
-## Night-light imagery
+### Night-light imagery
 This analysis combines nighttime-light data from NASA's [LAADS DAAC](https://ladsweb.modaps.eosdis.nasa.gov/). *The visible Infrared Imaging Radiometer Suite (VIIRS)*, an instrument aboard the Suomi NPP satellite, with road and residential building data from OpenStreetMap. Images from February 7 and 16, 2021, were compared to identify locations where nighttime brightness decreased, and mapped features overlapping those possible outage areas were examined.
 
 - The two tiles that cover the Houston area on each date:
@@ -66,13 +65,13 @@ night_20210216_h08v06 <- stars::read_stars(night_light_files[4])
 ```
 
 ## Road & Building Data
- The Road and building data were both obtained from the [OpenStreetMap project](https://planet.openstreetmap.org/), and were prepared for the Houston metropolitan area. I selected motorway features from the road layer and transformed them to `EPSG:3083` which serves as the projected coordinate system used for the analysis. 
+Road and building data were obtained from the [OpenStreetMap project](https://planet.openstreetmap.org/) and prepared for the Houston metropolitan area. The road layer consists of vector lines, while the building layer consists of vector polygons representing building footprints. I selected road features from the road layer and reprojected them to `EPSG:3083`, the projected coordinate system used for the analysis.
 
 ## Road Data
 ```{r}
 #| code-fold: true
 #| message: false
-#| code-summary: "Shows the code for reading and preparing motorway data"
+#| code-summary: "Shows the code for importingand preparing road data"
 #Reads the roads Geopackage only keeping highways
 highways <- sf::st_read(
     here::here("/Users/amapolagarcia/Amapolaa.github.io/posts/EDS-223-texas-winter-outage/data/VNP46A1/gis_osm_roads_free_1.gpkg"
@@ -114,9 +113,8 @@ houses_projected <- sf::st_transform(houses,crs = 3083)
 ```
 
 ## Analysis
-### Comparing the Night-Light Images
-For my analysis, I combined the two VIIRS tiles for each date into one raster for February 7 and another for February 16, 2021. I then subtracted the February 7 brightness values from the February 16 values. I classified pixels with brightness decreases greater than 200 nW cm⁻² sr⁻¹ as possible outage areas.
 
+### Comparing the Night-Light Images
 ```{r}
 #| message: false
 #| code-fold: true
@@ -135,7 +133,10 @@ feb_16_combined <- stars::st_mosaic(
 
 ```
 
-## Calculate the change and create mask
+### Calculate the change and create mask
+
+For my analysis, I combined the two VIIRS tiles for each date into one raster for February 7 and another for February 16, 2021. I then subtracted the February 7 brightness values from the February 16 values. I classified pixels with brightness decreases greater than 200 nW cm⁻² sr⁻¹ as possible outage areas.
+
 ```{r}
 #| message: false
 #| code-fold: true
@@ -145,7 +146,7 @@ night_light_change <- feb_16_combined - feb_7_combined
 # Flags pixels where brightness decreased by more than 200
 pixels_below_threshold <- sum(
     night_light_change[[1]] < -200,
-na.rm = TRUE
+    na.rm = TRUE
 )
 
 # Set cells without a decrease greater than 200 to NA
@@ -161,10 +162,6 @@ blackout_values[!is.na(blackout_values)] <- 1
 blackout_mask <- night_light_change
 blackout_mask[[1]] <- blackout_values
 
-# Compare qualifying cells with cells kept in the mask
-sum(night_light_change[[1]] < -200, na.rm = TRUE)
-sum(!is.na(blackout_mask[[1]]))
-
 # Convert the non-NA mask cells to polygons
 blackout_polygons <- sf::st_as_sf(
   blackout_mask,
@@ -172,13 +169,12 @@ blackout_polygons <- sf::st_as_sf(
   merge = TRUE,
   na.rm = TRUE
 )
-
-sf::st_make_valid(blackout_polygons) # Repair any invalid polygon geometries
+blackout_polygons <- sf::st_make_valid(blackout_polygons) # Repair any invalid polygon geometries
 
 ```
 
 ## Crop the candidate areas to Houston
-I cropped the candidate polygons to a bounding box around the Houston area, then transformed them to EPSG:3083 to align with the motorway data.
+I cropped the candidate polygons to a bounding box around the Houston area, then transformed them to EPSG:3083 to align with the roads data.
 ```{r}
 #| message: false
 #| code-fold: true
@@ -245,7 +241,7 @@ if (nrow(houses_affected) == 0) {
 ```
 
 ## Results
-The spatial analysis identified **157,409 selected OpenStreetMap building features** that overlapped the possible outage areas after the motorway buffer was removed. This is an estimate based on mapped building features, not a confirmed count of homes or households that lost power.
+The spatial analysis identified **157,409 selected OpenStreetMap building features** that overlapped the possible outage areas after the roads buffer was removed. This is an estimate based on mapped building features, not a confirmed count of homes or households that lost power.
 ```{r}
 #| fig-width: 10
 #| fig-height: 8
@@ -263,7 +259,7 @@ night_light_min <- min(
 night_light_max <- max(
   quantile(feb_7_houston[[1]], probs = 0.99, na.rm = TRUE),
   quantile(feb_16_houston[[1]], probs = 0.99, na.rm = TRUE)
-)#combine both min and date to find the limit
+)#combines both min and date to find the limit
 night_lights_limits <- c(night_light_min, night_light_max)
 
 ```
@@ -271,8 +267,13 @@ night_lights_limits <- c(night_light_min, night_light_max)
 ```{r}
 #| code-fold: true
 #| message: false
+#| fig-align: center
+#| out-width: "100%"
+#| fig-width: 8
+#| fig-height: 4.5
+#| fig-cap: "Houston night lights before and during Winter Storm Uri."
 
-# FEB 7 Map
+# Map for Feb 7, 2026
 feb_7_map <- tm_shape(feb_7_houston) +
   tm_raster(
     col.scale = tm_scale_continuous(
@@ -280,33 +281,40 @@ feb_7_map <- tm_shape(feb_7_houston) +
       limits = night_lights_limits
     ),
     col.legend = tm_legend(
-      title = "Night-light intensity \n(nW cm^-2 sr^-1)"
-    )
-  ) +
-  tm_title("Pre-storm: February 7, 2021") 
+      title = "Night-light intensity",
+      orientation = "landscape",
+      position = tm_pos_out("center","bottom"),
+      title.size = 1.2,
+      text.size = 0.8
+    )) +
+      tm_title("Before the storm · Feb. 7")
 
-# FEB 16 map
-feb_16_map <- tm_shape(feb_16_houston) + 
+# Map for Feb 16, 2026
+feb_16_map <- tm_shape(feb_16_houston) +
   tm_raster(
     col.scale = tm_scale_continuous(
       values = "inferno",
       limits = night_lights_limits
     ),
     col.legend = tm_legend(
-      title = "Night-light intensity\n(nW cm^-2 sr^-1)"
-    )
-  ) +
-  tm_title("During storm: February 16, 2021")
+      title = "Night-light intensity",
+      orientation = "landscape",
+      position = tm_pos_out("center", "bottom"),
+      title.size = 1.2,
+      text.size = 0.8
+      )) +
+    tm_title("During the storm · Feb. 16")
  
 
 # Display the maps side by side
-tmap_arrange(feb_7_map,feb_16_map, ncol = 2)
+tmap_arrange(feb_7_map,feb_16_map, ncol = 2, asp = NA)
 
 ```
 
 ```{r}
-#| fig-width: 10
-#| fig-height: 8
+#| fig-width: 7
+#| fig-height: 9
+#| out-width: "100%"
 #| code-fold: true
 #| message: false
 
@@ -319,25 +327,38 @@ tm_shape(blackout_no_highways) +
   tm_shape(houses_affected) +
   tm_polygons(
     fill = "#0072B2",
-    fill_alpha = 0.8
+    fill_alpha = 0.8,
+    col_alpha = 0
   ) +
-  tm_add_legend(
-    type = "polygons",
-    title = "Affected areas and Building",
-    labels = c("Blackout areas", "Affected buildings"),
-    fill = c("#D55E00", "#0072B2")
-  ) +
+tm_add_legend(
+  type = "polygons",
+  title = "Affected areas and Building",
+  labels = c("Blackout areas", "Affected buildings"),
+  fill = c("#D55E00", "#0072B2")) +
   tm_title("Houston buildings in potential blackout areas") +
   tm_scalebar() +
   tm_compass()
 ```
 
+
 ## Limitations
-The comparison utilizes images from only two dates. A decrease in nighttime brightness may indicate a power outage, but it cannot confirm power loss at an individual building. The results also depend on the selected brightness threshold and motorway buffer. OpenStreetMap building data may be incomplete or inconsistently classified, and the building query includes some unclassified records. Demographic data were not used, so it is not possible to determine whether some communities were affected more than others.
+The comparison utilizes images from only two dates. A decrease in nighttime brightness may indicate a power outage, but it cannot confirm power loss at an individual building. The results also depend on the selected brightness threshold and roads buffer. OpenStreetMap building data may be incomplete or inconsistently classified, and the building query includes some unclassified records. Demographic data were not used, so it is not possible to determine whether some communities were affected more than others.
 
 ## Takeaway
 The VIIRS comparison identified locations in Houston where nighttime brightness decreased between February 7 and February 16, 2021. The spatial join identified selected mapped building features within the possible outage areas, but this is an estimate rather than a verified count of homes without power. Comparing these results with utility outage records and community-level data could further evaluate the screening.
 
+## Future Implications
+
 ## References
 Campbell, J. (2021). 2021 Texas power crisis. EBSCO. https://www.ebsco.com/research-starters/power-and-energy/2021-texas-power-crisis/
 
+## Citation
+Citation
+BibTeX citation:
+@online{sienko2026,
+  author = {Sienko, Karolina},
+  title = {Mapping the {West} {Coast’s} {Aquaculture} {Potential}},
+  date = {2026-11-26},
+  url = {https://karolinasienko.github.io/posts/eds223-final/},
+  langid = {en}
+}
