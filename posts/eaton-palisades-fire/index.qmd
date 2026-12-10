@@ -260,7 +260,7 @@ palisades_projected.boundary.plot(
 eaton_bounds = eaton_projected.total_bounds
 palisades_bounds = palisades_projected.total_bounds
 
-#Adding the ma
+# Add a title and legend
 ax.set_title("False-Color Landsat Image of Eaton and Palisades Fire Perimeters",
              fontsize=14, weight="bold", pad=15)
 ax.legend(title="Fire Perimeter")
@@ -276,8 +276,14 @@ Compared to the true-color image, burn scars are much more visible in false colo
 
 # Part 2. Comparing Nearby Communities
 
+## About
+Burn scars indicate where fires occurred, but not who was affected. The two fires impacted distinct areas. The Palisades is a coastal, predominantly wealthy neighborhood. Altadena, at the western edge of the Eaton fire, has a longstanding history as a racially diverse community, including many Black families who purchased homes there when redlining excluded them from other parts of Los Angeles.
 
+## Highlights
 
+## Data
+
+## Analysis
 
 
 
