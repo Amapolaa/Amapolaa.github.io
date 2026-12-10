@@ -1,49 +1,61 @@
 ---
 title: "Mapping the Eaton and Palisades Fires"
-description: "How satilite imagery and census tract data reveal about the burn scars and surrounding communities"
-date: 12-2-2026
+author: "Amapola Garcia"
+description: "What satilite imagery and census tract data reveal about the burn scars and surrounding communities"
+date-modified: last-modified
 categories: [Python, Geospatial Analysis, MEDS]
-image: "figures/fire.png" 
+image: "figures/fire2.png"
 execute:
   freeze: true
   eval: true
   warning: false
   message: false
-code-fold: true
 ---
 
-[View the analysis notebooks on GitHub](https://github.com/Amapolaa/Eaton-Palisades-Fire)
+![The Palisades Fire on January 7, 2025. [Photo by Ethan Swope/AP][palisades-photo]](figures/fire2.png){fig-calt="Flames and windblown embers surround palm trees." width="100%"}
 
+::: {style="font-size: 1.12em; line-height: 1.8;"}
 # Introduction
-In January 2025, the Eaton and Palisades fires affected several regions within Los Angeles County, resulting in property damage and resident displacement. I aimed to assess the visibility of burn scars in satellite imagery and to better understand the characteristics of communities where census tracts intersected with the fire perimeters.
 
-To achieve this, I utilized Landsat imagery for mapping burn scars and applied the Environmental Justice Index (EJI) to examine community conditions. The initial analysis focuses on landscape changes, while the subsequent analysis provides context regarding the affected populations.
+This analysis addresses the 2025 Eaton and Palisades fires in two parts:
 
-## Analysis highlights
+**Part 1. Visualizing fire scars through false color.** I compare true-color and false-color Landsat 8 images to see how clearly the burn scars appear within each fire perimeter.
 
-*False Color*
-- Restored the coordinate reference system (CRS) of the Landsat NetCDF data using `xarray` and `rioxarray`.
-- Created true-color and false-color Landsat images and overlaid the Eaton and Palisades fire perimeters to help identify burn scars.
+**Part 2. Comparing nearby communities.** I use census tract data from the Environmental Justice Index to compare the demographics of the neighborhoods inside the Eaton and Palisades fire perimeters.
 
-*Enviromental Justice Analysis*
-
-- Used `gpd.sjoin()` to find census tracts that intersected each fire perimeter and `gpd.clip()` to show where the tracts overlapped the fire areas.
-- Used a shared color scale to compare the EJI estimate of the percentage of residents who identify with a racial or ethnic minority group across the two fire areas.
+More content, including the full step-by-step notebooks for both analyses, is available in my GitHub repository: [Eaton-Palisades-Fire](https://github.com/Amapolaa/Eaton-Palisades-Fire).
+:::
 
 
-## About the data
-- **Landsat 8 surface reflectance.** The February 23, 2025 image is from Landsat Collection 2 Level-2. The course provided a subset covering both fire areas. [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2)
+## Part 1.Visualizing Fire Scars Through False Color
+## About
+On the evening of January 7, 2025, a fire began in Eaton Canyon in the San Gabriel Mountains; a powerful Santa Ana wind fueled what became a fatal, destructive wildfire in Los Angeles. The Eaton fire burned in Altadena and nearby foothill neighborhoods. The Palisades fire, which had started that morning, spread through Pacific Palisades and into parts of Malibu and Topanga Canyon. Together, the fires destroyed more than 16,000 structures across Southern California communities (California Governor's Office of Emergency Services, 2026).
 
-- **Fire perimeters.** The Eaton and Palisades perimeter layers show the fire boundaries used in the maps. [Los Angeles County Enterprise GIS](https://egis-lacounty.hub.arcgis.com/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about)
+False-color imagery assigns visible colors to wavelengths our eyes can't see, such as near-infrared and short-wave infrared. Healthy vegetation and burned ground reflect these wavelengths very differently, so burn scars that blend into the landscape in a normal photo stand out clearly (NASA Earth Observatory, 2014).
 
-- **Environmental Justice Index.** I used `E_MINRTY` from the 2024 California EJI geodatabase. It estimates the percentage of residents in each census tract who identify with a racial or ethnic minority group. [CDC and ATSDR Environmental Justice Index](https://www.atsdr.cdc.gov/place-health/php/eji/eji-data-download.html)
+In Part 1, I compare a true-color and a false-color Landsat 8 image taken about six weeks after the fires. Then I overlay the official fire perimeters to see how well the visible burn scars match each fire's mapped extent.
 
+## Highlights
+- Explored the fire perimeter vector data with `geopandas`, checking their size and coordinate reference system (CRS).
+- Restored the missing CRS of the Landsat NetCDF file using `rioxarray` and the `spatial_ref` variable stored in the dataset.
+- Found missing values in the Landsat bands and replaced them with `xarray`'s `.fillna()` so the images plot without warnings.
+- Built a true-color image and a short-wave infrared / near-infrared / red false-color image with `.to_dataarray()` and `.plot.imshow()`, then overlaid the reprojected fire perimeters with `matplotlib`.
+
+## Data
+- **Landsat 8 surface reflectance.** A Landsat Collection 2 Level-2 image collected on February 23, 2025, Level-2 data has been atmospherically corrected, so pixel values represent surface reflectance. The course provided a subset (a NetCDF file) clipped to the area around both fires.
+    * It has five bands (red, green, blue, near-infrared `nir08`, and short-wave infrared `swir22`) at 30 m resolution. The full dataset is available from the [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2).
+
+- **Fire perimeters.** Shapefiles of the dissolved Eaton and Palisades fire perimeters, dated January 21, 2025, published by [Los Angeles County Enterprise GIS](https://egis-lacounty.hub.arcgis.com/datasets/lacounty::palisades-and-eaton-dissolved-fire-perimeters-2025). Each fire is stored as a separate shapefile.
+
+*The data files are not stored in the GitHub repository. The fire perimeters can be downloaded from the link above, and the Landsat subset was provided through the EDS 220 course.*
 
 ## Analysis
 ### Libraries
 ```{python}
-#Import Libraries
-import os
+# Install the Libraries
+import os           # Constructs file path
+import numpy as np  #
+
 
 import geopandas as gpd
 import matplotlib.pyplot as plt
@@ -210,3 +222,10 @@ plt.show()
 
 ## Conclusion
 This false-color Landsat 8 image from February 23, 2025, displays the Eaton and Palisades fire perimeters. The SWIR band appears in red, near-infrared in green, and red in blue. This combination distinguishes burned areas and vegetation from the surrounding landscape. The Eaton perimeter is outlined in dark magenta, and the Palisades perimeter in aqua.
+
+## References
+
+California Governor’s Office of Emergency Services. 2026. “A Year After the LA Fires: Pacific Palisades and Altadena Communities Recover.” January 7. https://www.news.caloes.ca.gov/a-year-after-the-la-fires-pacific-palisades-and-altadena-communities-recover/.
+
+## Citations
+[palisades-photo]: https://thenationaldesk.com/news/americas-news-now/palisades-and-eaton-fire-have-been-fully-contained-as-la-begins-road-to-recovery-mayor-karen-bass-calfire-gavin-newsom-los-angeles-california-santa-ana-winds-altadena
