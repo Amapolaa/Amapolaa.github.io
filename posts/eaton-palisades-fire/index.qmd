@@ -277,13 +277,38 @@ Compared to the true-color image, burn scars are much more visible in false colo
 # Part 2. Comparing Nearby Communities
 
 ## About
-Burn scars indicate where fires occurred, but not who was affected. The two fires impacted distinct areas. The Palisades is a coastal, predominantly wealthy neighborhood. Altadena, at the western edge of the Eaton fire, has a longstanding history as a racially diverse community, including many Black families who purchased homes there when redlining excluded them from other parts of Los Angeles.
+Burn scars show where fires occurred, but the map marks say little about who lived in the homes there. The two fires impacted different areas. The Palisades is a coastal, predominantly wealthy neighborhood. Altadena, at the western edge of the Eaton fire, has a long history as a racially diverse community. Many Black families purchased homes there when redlining excluded them from other parts of Los Angeles.
+
+These differences affect recovery. Income, race, and housing conditions influence a community’s ability to prepare for disasters, secure insurance payouts and aid, and rebuild. In this section, I use the Environmental Justice Index to compare the communities within each fire perimeter.
 
 ## Highlights
 
+- Explored the EJI data dictionary using `pandas` and selected a variable relevant to wildfire response (`E_MINRTY`).
+- Used `gpd.sjoin()` to spatially join census tracts and fire perimeters, identifying tracts intersecting each fire.
+- Applied `gpd.clip()` to census tracts to isolate areas within each fire perimeter.
+- Mapped both fires side by side using a shared color scale and a `contextily` basemap to compare demographic differences.
+- Analyzed EJI metrics to better understand the affected communities.
+
 ## Data
+- **Environmental Justice Index (EJI)** The [2024 EJI](https://www.atsdr.cdc.gov/place-health/php/eji/eji-data-download.html), produced by the Centers for Disease Control and Prevention (CDC) and the Agency for Toxic Substances and Disease Registry (ATSDR), ranks every U.S. census tract by the combined environmental, social, and health burdens its residents face. I used the California geodatabase, which contains one row per census tract, with social variables sourced from American Community Survey (ACS) 5-year estimates. A data dictionary (CSV) describes each variable.
+
+
+- **Fire perimeters.** The same Eaton and Palisades perimeters used in Part 1.
+
+*The EJI data is not stored in the GitHub repository. It can be downloaded from the link above.*
 
 ## Analysis
+
+```{python}
+
+```
+
+
+
+
+
+
+
 
 
 
