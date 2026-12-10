@@ -20,7 +20,9 @@ format:
     toc-title: "On this page"
 ---
 
-![The Palisades Fire on January 7, 2025. [Photo by Ethan Swope/AP][palisades-photo]](figures/fire2.png){fig-calt="Flames and windblown embers surround palm trees." width="100%"}
+![Firefighters battle the Palisades Fire as it burns multiple structures in the Pacific Palisades neighborhood. [Photo by Ethan Swope/AP][palisades-photo]](figures/fire2.png){fig-alt="Flames and windblown embers surround palm trees." fig-align="center" width="100%"}
+
+[palisades-photo]: https://thenationaldesk.com/news/americas-news-now/palisades-and-eaton-fire-have-been-fully-contained-as-la-begins-road-to-recovery-mayor-karen-bass-calfire-gavin-newsom-los-angeles-california-santa-ana-winds-altadena
 
 ::: {style="font-size: 1.12em; line-height: 1.8;"}
 # Introduction
@@ -231,6 +233,8 @@ print("Eaton matches:", eaton_projected.crs == landsat.rio.crs)
 print("Palisades matches:", palisades_projected.crs == landsat.rio.crs)
 ```
 
+Now that the CRSs match, I plot the false-color image and outline both fire perimeters on top.
+
 ```{python}
 # Plot the false-color image: SWIR as red, NIR as green, red as blue
 fig, ax = plt.subplots(figsize=(12, 7))
@@ -264,17 +268,23 @@ ax.legend(title="Fire Perimeter")
 plt.show()
 ```
 
-
-
-
-
-
-
-
-## False color image and fire perimeters
+ This false-color Landsat 8 image shows the Los Angeles area about six weeks after the fires. Short-wave infrared is shown in red, near-infrared in green, and red light in blue. Healthy vegetation appears bright green. The reddish-brown areas inside the aqua outline (Palisades, west) and the dark magenta outline (Eaton, northeast) are burn scars, where vegetation was destroyed and bare, charred ground is exposed.
 
 ## Conclusion
-This false-color Landsat 8 image from February 23, 2025, displays the Eaton and Palisades fire perimeters. The SWIR band appears in red, near-infrared in green, and red in blue. This combination distinguishes burned areas and vegetation from the surrounding landscape. The Eaton perimeter is outlined in dark magenta, and the Palisades perimeter in aqua.
+
+Compared to the true-color image, burn scars are much more visible in false color and closely align with the official fire perimeters. This demonstrates how false-color imagery can map the extent of wildfire damage from space.
+
+# Part 2. Comparing Nearby Communities
+
+
+
+
+
+
+
+# Acknowledgments
+
+The code in this post is adapted from exercises by Carmen Galaz García for EDS 220: Working with Environmental Datasets at the Bren School, UC Santa Barbara (Galaz García, 2025).
 
 ## References
 
@@ -290,4 +300,4 @@ Microsoft Planetary Computer. (n.d.). *Landsat Collection 2 Level-2* [Data set].
 
 NASA Earth Observatory. (2014). *How to interpret a false-color satellite image*. TODO: confirm URL, e.g. <https://earthobservatory.nasa.gov/features/FalseColor>
 
-Swope, E. (2025, January 7). *The Palisades fire burns through a neighborhood amid high winds* [Photograph]. Associated Press, via The National Desk. <https://thenationaldesk.com/news/americas-news-now/palisades-and-eaton-fire-have-been-fully-contained-as-la-begins-road-to-recovery-mayor-karen-bass-calfire-gavin-newsom-los-angeles-california-santa-ana-winds-altadena>
+Swope, E. (2025, January 7). *Firefighters battle the Palisades Fire as it burns multiple structures in the Pacific Palisades neighborhood* [Photograph]. Associated Press, via The National Desk. <https://thenationaldesk.com/news/americas-news-now/palisades-and-eaton-fire-have-been-fully-contained-as-la-begins-road-to-recovery-mayor-karen-bass-calfire-gavin-newsom-los-angeles-california-santa-ana-winds-altadena>
