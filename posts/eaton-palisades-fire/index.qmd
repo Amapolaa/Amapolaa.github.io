@@ -53,10 +53,11 @@ In Part 1, I compare a true-color and a false-color Landsat 8 image taken about 
 
 ## Data
 
-- **Landsat 8 surface reflectance.** A Landsat Collection 2 Level-2 image collected on February 23, 2025, about six weeks after the fires. Level-2 data has been atmospherically corrected, so pixel values represent surface reflectance. The course provided a subset (a NetCDF file) clipped to the area around both fires.
+*  **Landsat 8 surface reflectance.** A Landsat Collection 2 Level-2 image collected on February 23, 2025, about six weeks after the fires. Level-2 data has been atmospherically corrected, so pixel values represent surface reflectance. The course provided a subset (a NetCDF file) clipped to the area around both fires.
     * It has five bands (red, green, blue, near-infrared `nir08`, and short-wave infrared `swir22`) at 30 m resolution. The full dataset is available from the [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2).
+    
 
-- **Fire perimeters.** Shapefiles of the dissolved Eaton and Palisades fire perimeters, dated January 21, 2025, published by [Los Angeles County Enterprise GIS](https://egis-lacounty.hub.arcgis.com/datasets/lacounty::palisades-and-eaton-dissolved-fire-perimeters-2025). Each fire is stored as a separate shapefile.
+*  **Fire perimeters.** Shapefiles of the dissolved Eaton and Palisades fire perimeters, dated January 21, 2025, published by [Los Angeles County Enterprise GIS](https://egis-lacounty.hub.arcgis.com/datasets/lacounty::palisades-and-eaton-dissolved-fire-perimeters-2025). Each fire is stored as a separate shapefile.
 
 *The data files are not stored in the GitHub repository. The fire perimeters can be downloaded from the link above, and the Landsat subset was provided through the EDS 220 course.*
 
@@ -88,6 +89,7 @@ All files live in a `data/` folder next to this post. `os.path.join()` glues eac
 eaton = gpd.read_file(os.path.join("data",
                                    "Eaton_Perimeter_20250121",
                                    "Eaton_Perimeter_20250121.shp"))
+
 palisades = gpd.read_file(os.path.join("data",
                                        "Palisades_Perimieter_20250121",
                                        "Palisades_Perimieter_20250121.shp"))
@@ -160,8 +162,12 @@ The CRS is saved as text, well-known text (WKT), in the crs_wkt attribute of spa
 # Restore the CRS using the WKT text stored in spatial_ref
 landsat = landsat.rio.write_crs(landsat.spatial_ref.attrs["crs_wkt"])
 
-# Check that the CRS is no longer None
+# Print and check that the CRS is no longer None
 print("Restored CRS:", landsat.rio.crs)
+
+# Show the CRS name (crs_wkt) and its units
+print("CRS name:", landsat.spatial_ref.attrs["crs_wkt"][:30])
+print("Units:", landsat.rio.crs.linear_units)
 ```
 
 The Landsat data now uses **EPSG: 32611 (WGS 84 / UTM zone 11N)**, which is a projected CRS in meters. Because this does not match the fire perimeters (EPSG:4269). I will project the perimeters before overlaying them.
@@ -213,11 +219,50 @@ To highlight burn scars, I create a false-color image showing:
 * **near-infrared (`nir08`) as green.** Healthy vegetation reflects near-infrared strongly, appearing bright green.
 *  **red as blue.**
 
+Before adding the fire perimeters, I reproject them to the Landsat coordinate reference system using `.to_crs()`.
 
 ```{python}
+# Reproject the perimeters to match the Landsat CRS
+eaton_projected = eaton.to_crs(landsat.rio.crs)
+palisades_projected = palisades.to_crs(landsat.rio.crs)
 
+# Checks that both perimeters now match the Landsat CRS (should print True)
+print("Eaton matches:", eaton_projected.crs == landsat.rio.crs)
+print("Palisades matches:", palisades_projected.crs == landsat.rio.crs)
 ```
 
+```{python}
+# Plot the false-color image: SWIR as red, NIR as green, red as blue
+fig, ax = plt.subplots(figsize=(12, 7))
+landsat[["swir22", "nir08", "red"]].to_dataarray().plot.imshow(
+    rgb="variable",
+    robust=True, ax=ax)
+
+# Outline each fire perimeter on top of the image
+eaton_projected.boundary.plot(
+    ax=ax,
+    color="darkmagenta",
+    linewidth=2.5,
+    label="Eaton fire"
+)
+
+palisades_projected.boundary.plot(
+    ax=ax,
+    color="aqua",
+    linewidth=2.5,
+    label="Palisades fire"
+)
+# Get the edges of each perimeter: [xmin, ymin, xmax, ymax]
+eaton_bounds = eaton_projected.total_bounds
+palisades_bounds = palisades_projected.total_bounds
+
+#Adding the ma
+ax.set_title("False-Color Landsat Image of Eaton and Palisades Fire Perimeters",
+             fontsize=14, weight="bold", pad=15)
+ax.legend(title="Fire Perimeter")
+
+plt.show()
+```
 
 
 
