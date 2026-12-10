@@ -2,7 +2,7 @@
 title: "Mapping the Eaton and Palisades Fires"
 description: "How satilite imagery and census tract data reveal about the burn scars and surrounding communities"
 date: 12-2-2026
-categories: [Python, Geospatial Analysis, MEDS,]
+categories: [Python, Geospatial Analysis, MEDS]
 image: "figures/fire.png" 
 execute:
   freeze: true
@@ -14,8 +14,7 @@ code-fold: true
 
 [View the analysis notebooks on GitHub](https://github.com/Amapolaa/Eaton-Palisades-Fire)
 
-# About
-
+# Introduction
 In January 2025, the Eaton and Palisades fires affected several regions within Los Angeles County, resulting in property damage and resident displacement. I aimed to assess the visibility of burn scars in satellite imagery and to better understand the characteristics of communities where census tracts intersected with the fire perimeters.
 
 To achieve this, I utilized Landsat imagery for mapping burn scars and applied the Environmental Justice Index (EJI) to examine community conditions. The initial analysis focuses on landscape changes, while the subsequent analysis provides context regarding the affected populations.

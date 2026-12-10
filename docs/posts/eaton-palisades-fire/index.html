@@ -82,7 +82,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-7445dd3fe5c2ef99c2bb73b8c501c3bc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-d11bf059790ea543db055e7fa1560143.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -198,7 +198,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#about" id="toc-about" class="nav-link active" data-scroll-target="#about">About</a>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a>
   <ul class="collapse">
   <li><a href="#analysis-highlights" id="toc-analysis-highlights" class="nav-link" data-scroll-target="#analysis-highlights">Analysis highlights</a></li>
   <li><a href="#about-the-data" id="toc-about-the-data" class="nav-link" data-scroll-target="#about-the-data">About the data</a></li>
@@ -228,8 +228,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p><a href="https://github.com/Amapolaa/Eaton-Palisades-Fire">View the analysis notebooks on GitHub</a></p>
-<section id="about" class="level1">
-<h1>About</h1>
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
 <p>In January 2025, the Eaton and Palisades fires affected several regions within Los Angeles County, resulting in property damage and resident displacement. I aimed to assess the visibility of burn scars in satellite imagery and to better understand the characteristics of communities where census tracts intersected with the fire perimeters.</p>
 <p>To achieve this, I utilized Landsat imagery for mapping burn scars and applied the Environmental Justice Index (EJI) to examine community conditions. The initial analysis focuses on landscape changes, while the subsequent analysis provides context regarding the affected populations.</p>
 <section id="analysis-highlights" class="level2">
@@ -253,7 +253,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="analysis">Analysis</h2>
 <section id="libraries" class="level3">
 <h3 class="anchored" data-anchor-id="libraries">Libraries</h3>
-<div id="f2b8f395" class="cell" data-execution_count="1">
+<div id="aa0545c7" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Import Libraries</span></span>
@@ -269,7 +269,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </details>
 </div>
 <p>### Load the data</p>
-<div id="79363bcb" class="cell" data-execution_count="2">
+<div id="42999e8b" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Import Eaton perimeter data</span></span>
@@ -300,7 +300,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="fire-perimeter-data" class="level3">
 <h3 class="anchored" data-anchor-id="fire-perimeter-data">Fire perimeter data</h3>
 <p>Using .head() method, I am able to see a glimpse of the first few rows of the daraframe. Both fire perimeters have exactly one row and 24 columns.</p>
-<div id="2e1b9406" class="cell" data-execution_count="3">
+<div id="be2709ae" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">#checking the dataset 1</span></span>
@@ -373,7 +373,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>I examined the Eaton and Palisades fire perimeter layers above. Each layer contains one feature and 24 columns,including fire name, year, acreage, and geometry. Both layers use <code>EPSG:4269(NAD83)</code> a <strong>geographic coordinate reference system(CRS)</strong>. So coordinates are expressed in degrees. Because the layers share columns and CRS, they can be combined for mapping while maintaining each fire as a separate feature.</p>
-<div id="5d2047c7" class="cell" data-execution_count="4">
+<div id="cc8395ef" class="cell" data-execution_count="4">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Restore the CRS stored in the Landsat file</span></span>
@@ -396,7 +396,7 @@ EPSG:4269</code></pre>
 </section>
 <section id="netcdf-data" class="level3">
 <h3 class="anchored" data-anchor-id="netcdf-data">NetCDF data</h3>
-<div id="d7e26f8c" class="cell" data-execution_count="5">
+<div id="17a98dbb" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Glimpse the Landsat dataset</span></span>
@@ -414,7 +414,7 @@ EPSG:4269</code></pre>
 </section>
 <section id="restoring-geospatial-information" class="level2">
 <h2 class="anchored" data-anchor-id="restoring-geospatial-information">Restoring Geospatial Information</h2>
-<div id="18666b69" class="cell" data-execution_count="6">
+<div id="b0018b86" class="cell" data-execution_count="6">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">#checking to see if theres a geospatial object</span></span>
@@ -451,7 +451,7 @@ PROJCS["WGS 84 / UTM zone 11N",GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS 84
 </section>
 <section id="true-color-image" class="level2">
 <h2 class="anchored" data-anchor-id="true-color-image">True color image</h2>
-<div id="8d6295f2" class="cell" data-execution_count="7">
+<div id="df61bb7a" class="cell" data-execution_count="7">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co">#select red,green, and blue variables(in that order)</span></span>
@@ -483,7 +483,7 @@ blue True</code></pre>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/cell-8-output-2.png" class="img-fluid figure-img"></p>
+<p><img src="index_files/figure-html/cell-8-output-2.png" width="626" height="470" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -492,7 +492,7 @@ blue True</code></pre>
 <section id="false-true-color-image" class="level2">
 <h2 class="anchored" data-anchor-id="false-true-color-image">False True color image</h2>
 <p>Now that we have restored the Geospatial information, we can now make a plot of the true color image for the netCDF data.</p>
-<div id="7ae4ab1e" class="cell" data-execution_count="8">
+<div id="09e3b684" class="cell" data-execution_count="8">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">#create a false color image by plotting:</span></span>
@@ -503,7 +503,7 @@ blue True</code></pre>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/cell-9-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="index_files/figure-html/cell-9-output-1.png" width="626" height="470" class="figure-img"></p>
 </figure>
 </div>
 </div>
@@ -511,7 +511,7 @@ blue True</code></pre>
 </section>
 <section id="false-color-image-and-fire-perimeters" class="level2">
 <h2 class="anchored" data-anchor-id="false-color-image-and-fire-perimeters">False color image and fire perimeters</h2>
-<div id="f2099b38" class="cell" data-execution_count="9">
+<div id="eb0d3c12" class="cell" data-execution_count="9">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># print crs fire perimeters layers: eaton &amp; palisades</span></span>
@@ -552,7 +552,7 @@ blue True</code></pre>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="index_files/figure-html/cell-10-output-1.png" class="img-fluid figure-img"></p>
+<p><img src="index_files/figure-html/cell-10-output-1.png" width="849" height="499" class="figure-img"></p>
 </figure>
 </div>
 </div>
