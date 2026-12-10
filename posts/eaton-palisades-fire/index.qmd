@@ -1,7 +1,7 @@
 ---
 title: "Mapping the Eaton and Palisades Fires"
 author: "Amapola Garcia"
-description: "What satilite imagery and census tract data reveal about the burn scars and surrounding communities"
+description: "What satellite imagery and census tract data reveal about the burn scars and surrounding communities"
 date-modified: last-modified
 categories: [Python, Geospatial Analysis, MEDS]
 image: "figures/fire2.png"
@@ -10,6 +10,14 @@ execute:
   eval: true
   warning: false
   message: false
+format:
+  html:
+    code-fold: true
+    code-summary: "Show code"
+    toc: true
+    toc-depth: 4          # Show headers down to #### (Fire perimeter data, Landsat data)
+    toc-expand: true      # Show every section at once instead of collapsing them
+    toc-title: "On this page"
 ---
 
 ![The Palisades Fire on January 7, 2025. [Photo by Ethan Swope/AP][palisades-photo]](figures/fire2.png){fig-calt="Flames and windblown embers surround palm trees." width="100%"}
@@ -27,8 +35,9 @@ More content, including the full step-by-step notebooks for both analyses, is av
 :::
 
 
-## Part 1.Visualizing Fire Scars Through False Color
+# Part 1. Visualizing Fire Scars Through False Color
 ## About
+
 On the evening of January 7, 2025, a fire began in Eaton Canyon in the San Gabriel Mountains; a powerful Santa Ana wind fueled what became a fatal, destructive wildfire in Los Angeles. The Eaton fire burned in Altadena and nearby foothill neighborhoods. The Palisades fire, which had started that morning, spread through Pacific Palisades and into parts of Malibu and Topanga Canyon. Together, the fires destroyed more than 16,000 structures across Southern California communities (California Governor's Office of Emergency Services, 2026).
 
 False-color imagery assigns visible colors to wavelengths our eyes can't see, such as near-infrared and short-wave infrared. Healthy vegetation and burned ground reflect these wavelengths very differently, so burn scars that blend into the landscape in a normal photo stand out clearly (NASA Earth Observatory, 2014).
@@ -36,13 +45,15 @@ False-color imagery assigns visible colors to wavelengths our eyes can't see, su
 In Part 1, I compare a true-color and a false-color Landsat 8 image taken about six weeks after the fires. Then I overlay the official fire perimeters to see how well the visible burn scars match each fire's mapped extent.
 
 ## Highlights
-- Explored the fire perimeter vector data with `geopandas`, checking their size and coordinate reference system (CRS).
-- Restored the missing CRS of the Landsat NetCDF file using `rioxarray` and the `spatial_ref` variable stored in the dataset.
+
+- Explored the fire perimeter vector data with `geopandas`, checking their size and coordinate reference system (CRS)
+- Restored the missing CRS of the Landsat NetCDF file using `rioxarray` and the `spatial_ref` variable stored in the dataset
 - Found missing values in the Landsat bands and replaced them with `xarray`'s `.fillna()` so the images plot without warnings.
-- Built a true-color image and a short-wave infrared / near-infrared / red false-color image with `.to_dataarray()` and `.plot.imshow()`, then overlaid the reprojected fire perimeters with `matplotlib`.
+- Built a true-color image and a short-wave infrared / near-infrared / red false-color image with `.to_dataarray()` and `.plot.imshow()`, then overlaid the reprojected fire perimeters with `matplotlib`
 
 ## Data
-- **Landsat 8 surface reflectance.** A Landsat Collection 2 Level-2 image collected on February 23, 2025, Level-2 data has been atmospherically corrected, so pixel values represent surface reflectance. The course provided a subset (a NetCDF file) clipped to the area around both fires.
+
+- **Landsat 8 surface reflectance.** A Landsat Collection 2 Level-2 image collected on February 23, 2025, about six weeks after the fires. Level-2 data has been atmospherically corrected, so pixel values represent surface reflectance. The course provided a subset (a NetCDF file) clipped to the area around both fires.
     * It has five bands (red, green, blue, near-infrared `nir08`, and short-wave infrared `swir22`) at 30 m resolution. The full dataset is available from the [Microsoft Planetary Computer](https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2).
 
 - **Fire perimeters.** Shapefiles of the dissolved Eaton and Palisades fire perimeters, dated January 21, 2025, published by [Los Angeles County Enterprise GIS](https://egis-lacounty.hub.arcgis.com/datasets/lacounty::palisades-and-eaton-dissolved-fire-perimeters-2025). Each fire is stored as a separate shapefile.
@@ -50,182 +61,188 @@ In Part 1, I compare a true-color and a false-color Landsat 8 image taken about 
 *The data files are not stored in the GitHub repository. The fire perimeters can be downloaded from the link above, and the Landsat subset was provided through the EDS 220 course.*
 
 ## Analysis
+
+The code presented in this post is adapted from *EDS 220 course materials* (Galaz García, 2025).
+
 ### Libraries
+
+Before starting the analysis, I import the packages used in both parts of the blog. `contextily` and `Patch` are used for the maps in Part 2.
 ```{python}
-# Install the Libraries
-import os           # Constructs file path
-import numpy as np  #
-
-
-import geopandas as gpd
-import matplotlib.pyplot as plt
-
-import numpy as np
-import pandas as pd
-import rioxarray as rio
-import xarray as xr
-
+# Import libraries
+import os                             # Build file paths that work on any computer
+import pandas as pd                   # Read the EJI data dictionary (CSV)
+import geopandas as gpd               # Work with vector data (fire perimeters, census tracts)
+import xarray as xr                   # Open and work with the Landsat NetCDF file
+import rioxarray                      # Add the .rio accessor to restore the Landsat CRS
+import matplotlib.pyplot as plt       # Make plots and maps
+from matplotlib.patches import Patch  # Build custom legend symbols
+import contextily as ctx              # Add basemaps to maps
 ```
 
  ### Load the data
 
-
+All files live in a `data/` folder next to this post. `os.path.join()` glues each folder and file name together, so the paths work on any computer.
 
 ```{python}
-#Import Eaton perimeter data
-edf = os.path.join("/Users/amapolagarcia/Amapolaa.github.io/posts/eaton-palisades-fire/data/Eaton_Perimeter_20250121/Eaton_Perimeter_20250121.shp")
-eaton = gpd.read_file(edf)
+# Load the fire perimeters (one shapefile per fire)
+eaton = gpd.read_file(os.path.join("data",
+                                   "Eaton_Perimeter_20250121",
+                                   "Eaton_Perimeter_20250121.shp"))
+palisades = gpd.read_file(os.path.join("data",
+                                       "Palisades_Perimieter_20250121",
+                                       "Palisades_Perimieter_20250121.shp"))
 
-
-#Import Palisadas perimeter data
-pdf = os.path.join("/Users/amapolagarcia/Amapolaa.github.io/posts/eaton-palisades-fire/data/Palisades_Perimieter_20250121/Palisades_Perimieter_20250121.shp")
-palisades = gpd.read_file(pdf)
-
-#Import Net CDF
-#use xr.open_dataset()
-netcdf = xr.open_dataset(
-    "/Users/amapolagarcia/Amapolaa.github.io/posts/eaton-palisades-fire/data/landsat8-2025-02-23-palisades-eaton.nc",
-    engine="netcdf4",
-)
-
-# Restore the CRS before reprojecting the fire perimeters
-crs_wkt = netcdf.spatial_ref.attrs["crs_wkt"]
-netcdf = netcdf.rio.write_crs(crs_wkt)
-
-```
-
-## Data Exploration
-### Fire perimeter data
-Using .head() method, I am able to see a glimpse of the first few rows of the daraframe. Both fire perimeters have exactly one row and 24 columns.
-```{python}
-#checking the dataset 1
-eaton.head() #one row & 24 cols
-
-#check dataset 2
-palisades.head() 
+# Load the Landsat 8 image from February 23, 2025
+landsat = xr.open_dataset(os.path.join("data",
+                                       "landsat8-2025-02-23-palisades-eaton.nc"),
+                          engine="netcdf4")
 ```
 
 
-I examined the Eaton and Palisades fire perimeter layers above. Each layer contains one feature and 24 columns,including fire name, year, acreage, and geometry. Both layers use `EPSG:4269(NAD83)` a **geographic coordinate reference system(CRS)**. So coordinates are expressed in degrees. Because the layers share columns and CRS, they can be combined for mapping while maintaining each fire as a separate feature.
+## Data exploration
+
+#### Fire perimeter data
+
+First, I use `.head()` to view the first five rows of each fire perimeter dataset.
+```{python}
+# Preview the Eaton perimeter
+eaton.head()
+```
 
 ```{python}
+# Preview the Palisades perimeter
+palisades.head()
+```
 
-# Restore the CRS stored in the Landsat file
-crs_wkt = netcdf.spatial_ref.attrs["crs_wkt"]
-netcdf = netcdf.rio.write_crs(crs_wkt)
+Next, I check the number of features and the coordinate reference system (CRS) of each fire perimeter.
+```{python}
+# Check the number of rows and columns of the Eaton perimeter
+print(eaton.shape)
 
-# Reproject both fire perimeters to match the imagery
-eaton_projected = eaton.to_crs(netcdf.rio.crs)
-palisades_projected = palisades.to_crs(netcdf.rio.crs)
-
-#checking both crs
+# Check the CRS 
 print(eaton.crs)
+```
+
+```{python}
+# Check the number of rows and columns of Palisades perimeter
+print(palisades.shape)
+
+# Check the CRS 
 print(palisades.crs)
 ```
 
-### NetCDF data
-```{python}
-# Glimpse the Landsat dataset
-netcdf.head()
+The `.shape` output shows that both fire perimeter layers have one row and 24 columns. Each row stands for a single fire perimeter, and the columns list details like the fire name, year, acreage, and geometry. The `.crs` output shows both layers use NAD83 (EPSG:4269), which is a geographic coordinate system that uses degrees for latitude and longitude. Since both layers use the same CRS, I can plot them together. Before overlaying them on the satellite image, I'll check which CRS the Landsat data uses.
 
-#checking CRS code
-print(netcdf.rio.crs)
+### Landsat data
+
+Next, I preview the Landsat dataset with `.head()`.
+```{python}
+# Preview the Landsat dataset to see its dimensions, coordinates, and variables
+landsat.head()
 ```
 
-The Landsat dataset contains five image bands:`(red,green,blue,near-infrared(nir08),and shortwave infrared(swir22)`. Each band is represented as two-dimensional array with **(y(rows):1418, x(cols):2742)**. The dataset includes x and y coordinates for the grid and a single time coordinateAdditionally, a `spatial_ref` variable provides spatial reference information.
-
-
-## Restoring Geospatial Information
+Then I check its size, bands, and CRS.
 
 ```{python}
-
-#checking to see if theres a geospatial object
-print(netcdf.spatial_ref)
-
-#get the crs info stored in spatial_ref
-crs_wkt = netcdf.spatial_ref.attrs["crs_wkt"]
-
-print(crs_wkt)
+# Check the dimensions, variables, and CRS of the Landsat data
+print(landsat.sizes)
+print(list(landsat.data_vars))
+print(landsat.rio.crs)
 ```
 
-## True color image
+The Landsat dataset includes five bands: `red`, `green`, `blue`, `nir08`, and `swir22`. Each band is a two-dimensional grid with 1,418 rows (`y`) and 2,742 columns (`x`). There is also a `spatial_ref` variable. Note that `rio.crs` returns `None` because, although the file has CRS information, `rioxarray` does not recognize it yet, so the data is not georeferenced.
+
+### Restoring geospatial information
+
+The CRS is saved as text, well-known text (WKT), in the crs_wkt attribute of spatial_ref. I use that text with `rio.write_crs()` to make the dataset a geospatial object again.
+
 ```{python}
-#select red,green, and blue variables(in that order)
-#convert using to_dataarray() method & use .plot.imshow()to create RGB image
-netcdf[["red","green", "blue"]].to_dataarray().plot.imshow(rgb="variable")
-#robust must be True to set the display range, to improve the contrast
-netcdf[["red","green", "blue"]].to_dataarray().plot.imshow(rgb="variable",robust=True)
+# Restore the CRS using the WKT text stored in spatial_ref
+landsat = landsat.rio.write_crs(landsat.spatial_ref.attrs["crs_wkt"])
 
+# Check that the CRS is no longer None
+print("Restored CRS:", landsat.rio.crs)
+```
 
-#resolve the warning and identify which bands have nan value
-bands = netcdf[["red","green", "blue"]]
+The Landsat data now uses **EPSG: 32611 (WGS 84 / UTM zone 11N)**, which is a projected CRS in meters. Because this does not match the fire perimeters (EPSG:4269). I will project the perimeters before overlaying them.
 
+### Handling missing values
+
+Plotting bands with 'NaN' values triggers a warning and can distort the colors. I check each band, replace missing values with 0, and then check again to confirm they are gone.
+
+```{python}
+# List the bands to check
+bands = ["red", "green", "blue", "nir08", "swir22"]
+
+# Find which bands contain NaN values (True = has NaN values)
 for band in bands:
-    print(band,np.isnan(netcdf[band]).any().item())
+    print(band, landsat[band].isnull().any().item())
 
+# Fill NaN pixels with 0 so the images plot without warnings
+landsat = landsat.fillna(0)
 
-#Use .fillna() method for green and blue
-netcdf = netcdf.fillna(0)
-
-netcdf
-#create a new true color image that gets plotted without warning
-netcdf[["red","green", "blue"]].to_dataarray().plot.imshow(rgb="variable",robust=True)
+# Check that no NaN values remain (all should be False)
+for band in bands:
+    print(band, landsat[band].isnull().any().item())
 ```
 
-## False True color image
-Now that we have restored the Geospatial information, we can now make a plot of the true color image for the netCDF data.
+### True-color image
+
+A true-color image combines the red, green, and blue bands to resemble a standard photograph. Landsat values are large, but `imshow` requires values between 0 and 1. Without rescaling, the image appears washed out. Using `robust=True` rescales the colors based on the 2nd to 98th percentiles of the data.
+
 ```{python}
-#create a false color image by plotting:
-#the shortwave infrared(swir22),near-infrared,and red (in that order)
-false_image = netcdf[['swir22',"nir08","red"]].to_dataarray().plot.imshow(
-    rgb="variable",robust=True)
+# Plot the red, green, and blue bands as a true-color image
+fig, ax = plt.subplots(figsize=(10, 6))
+landsat[["red", "green", "blue"]].to_dataarray().plot.imshow(
+    rgb="variable", robust=True, ax=ax)
+
+# Add a title and hide the coordinate axes
+ax.set_title("True-Color Landsat 8 Image of Los Angeles, February 23, 2025",
+             fontsize=14, fontweight="bold")
+ax.set_axis_off()
+plt.show()
 ```
+
+In true color, burn scars appear as dull brown patches that are difficult to distinguish from dry hillsides and bare soil.
+
+### False-color image and fire perimeters
+
+To highlight burn scars, I create a false-color image showing:
+
+* **short-wave infrared (`swir22`) as red.** Burned ground and bare soil reflect SWIR strongly.
+* **near-infrared (`nir08`) as green.** Healthy vegetation reflects near-infrared strongly, appearing bright green.
+*  **red as blue.**
+
+
+```{python}
+
+```
+
+
+
+
+
+
+
 
 
 ## False color image and fire perimeters
-```{python}
-# print crs fire perimeters layers: eaton & palisades
-eaton_projected = eaton.to_crs(netcdf.rio.crs)
-palisades_projected = palisades.to_crs(netcdf.rio.crs)       
-
-#Create a map with shortwave infrared/near-infrared/red & fire perimeters
-
-#Plot
-#(swir22) appears as red,(nir08) as green,and (red) as blue
-fig, ax=plt.subplots(figsize=(10,8))
-netcdf[['swir22',"nir08","red"]].to_dataarray().plot.imshow(
-    rgb="variable",
-    robust=True,
-    ax=ax
-)
-#overlays each fire perimeters as colored outlines
-eaton_projected.boundary.plot(
-    ax=ax,
-    color='darkmagenta',
-    linewidth=2,
-    label="Eaton Fire"
-)
-palisades_projected.boundary.plot(
-    ax=ax,
-    color='aqua',
-    linewidth=2,
-    label="Palisades Fire"
-)
-#adding the map title and a legend
-ax.set_title("False-Color Landsat Image of Eaton and Palisades Fire Perimeters",
-            fontsize=14, weight='bold', pad=15)
-ax.legend(title="Fire Perimeter")
-
-
-plt.show()
-```
 
 ## Conclusion
 This false-color Landsat 8 image from February 23, 2025, displays the Eaton and Palisades fire perimeters. The SWIR band appears in red, near-infrared in green, and red in blue. This combination distinguishes burned areas and vegetation from the surrounding landscape. The Eaton perimeter is outlined in dark magenta, and the Palisades perimeter in aqua.
 
 ## References
 
-California Governor’s Office of Emergency Services. 2026. “A Year After the LA Fires: Pacific Palisades and Altadena Communities Recover.” January 7. https://www.news.caloes.ca.gov/a-year-after-the-la-fires-pacific-palisades-and-altadena-communities-recover/.
+California Governor's Office of Emergency Services. (2026, January 7). *A year after the LA fires: Pacific Palisades and Altadena communities recover*. <https://www.news.caloes.ca.gov/a-year-after-the-la-fires-pacific-palisades-and-altadena-communities-recover/>
 
-## Citations
-[palisades-photo]: https://thenationaldesk.com/news/americas-news-now/palisades-and-eaton-fire-have-been-fully-contained-as-la-begins-road-to-recovery-mayor-karen-bass-calfire-gavin-newsom-los-angeles-california-santa-ana-winds-altadena
+Centers for Disease Control and Prevention & Agency for Toxic Substances and Disease Registry. (2024). *Environmental Justice Index 2024* [Data set]. <https://www.atsdr.cdc.gov/place-health/php/eji/eji-data-download.html>
+
+Galaz García, C. (2025). *EDS 220: Working with environmental datasets* [Course materials]. Master of Environmental Data Science, Bren School of Environmental Science & Management, University of California, Santa Barbara. <https://meds-eds-220.github.io/MEDS-eds-220-course/>
+
+Los Angeles County Enterprise GIS. (2025). *Palisades and Eaton dissolved fire perimeters (2025)* [Data set]. <https://egis-lacounty.hub.arcgis.com/datasets/lacounty::palisades-and-eaton-dissolved-fire-perimeters-2025>
+
+Microsoft Planetary Computer. (n.d.). *Landsat Collection 2 Level-2* [Data set]. <https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2>
+
+NASA Earth Observatory. (2014). *How to interpret a false-color satellite image*. TODO: confirm URL, e.g. <https://earthobservatory.nasa.gov/features/FalseColor>
+
+Swope, E. (2025, January 7). *The Palisades fire burns through a neighborhood amid high winds* [Photograph]. Associated Press, via The National Desk. <https://thenationaldesk.com/news/americas-news-now/palisades-and-eaton-fire-have-been-fully-contained-as-la-begins-road-to-recovery-mayor-karen-bass-calfire-gavin-newsom-los-angeles-california-santa-ana-winds-altadena>
