@@ -32,8 +32,6 @@ This analysis addresses the 2025 Eaton and Palisades fires in two parts:
 **Part 1. Visualizing fire scars through false color.** I compare true-color and false-color Landsat 8 images to see how clearly the burn scars appear within each fire perimeter.
 
 **Part 2. Comparing nearby communities.** I use census tract data from the Environmental Justice Index to compare the demographics of the neighborhoods inside the Eaton and Palisades fire perimeters.
-
-More content, including the full step-by-step notebooks for both analyses, is available in my GitHub repository: [Eaton-Palisades-Fire](https://github.com/Amapolaa/Eaton-Palisades-Fire).
 :::
 
 
@@ -82,7 +80,7 @@ from matplotlib.patches import Patch  # Build custom legend symbols
 import contextily as ctx              # Add basemaps to maps
 ```
 
- ### Load the data
+### Load the data
 
 All files live in a `data/` folder next to this post. `os.path.join()` glues each folder and file name together, so the paths work on any computer.
 
@@ -290,7 +288,8 @@ These differences affect recovery. Income, race, and housing conditions influenc
 - Analyzed EJI metrics to better understand the affected communities.
 
 ## Data
-- **Environmental Justice Index (EJI)** The [2024 EJI](https://www.atsdr.cdc.gov/place-health/php/eji/eji-data-download.html), produced by the Centers for Disease Control and Prevention (CDC) and the Agency for Toxic Substances and Disease Registry (ATSDR), ranks every U.S. census tract by the combined environmental, social, and health burdens its residents face. I used the California geodatabase, which contains one row per census tract, with social variables sourced from American Community Survey (ACS) 5-year estimates. A data dictionary (CSV) describes each variable.
+- **Environmental Justice Index (EJI)** The [2024 EJI](https://www.atsdr.cdc.gov/place-health/php/eji/eji-data-download.html), produced by the Centers for Disease Control and Prevention (CDC) and the Agency for Toxic Substances and Disease Registry (ATSDR), ranks every U.S. census tract by the combined environmental, social, and health burdens its residents face. 
+    * I used the California geodatabase, which contains one row per census tract, with social variables sourced from American Community Survey (ACS) 5-year estimates. A data dictionary (CSV) describes each variable.
 
 
 - **Fire perimeters.** The same Eaton and Palisades perimeters used in Part 1.
@@ -299,19 +298,201 @@ These differences affect recovery. Income, race, and housing conditions influenc
 
 ## Analysis
 
+The code presented in this post is adapted from *EDS 220 course materials* (Galaz García, 2025).
+
+### Data
+
 ```{python}
+# Load the California EJI census tracts and data dictionary
+eji = gpd.read_file(os.path.join("data",
+                                 "EJI_2024_California",
+                                 "EJI_2024_California.gdb"))
+                                 
+eji_dictionary = pd.read_csv(os.path.join("data",
+                                          "EJI_2024_California",
+                                          "EJI_DATADICTIONARY_2024.csv"),
+                             skiprows=1,
+                             encoding="cp1252")
+```
+
+### Data exploration
+First, I use `.head()` to preview the EJI census tract data.
+
+```{python}
+# Preview the EJI census tract data
+eji.head()
+```
+
+```{python}
+eji_dictionary.head()
+```
+
+Next, I check the size of the EJI data and its CRS (name, code, projection status, and units), as it must match the fire perimeters before combining them.
+
+```{python}
+# Check the number of rows (census tracts) and columns of the EJI data
+print(eji.shape)
+
+# Check the CRS of the EJI data (name only, since the full description is very long)
+print(eji.crs.name)
+
+# Checks the CRS code
+print(eji.crs.to_authority())
+
+# Check whether the CRS is projected (True = projected)
+print(eji.crs.is_projected)
+
+# Check the units of the coordinates
+print(eji.crs.axis_info[0].unit_name) 
+```
+
+The `.shape` output displays the number of census tracts (rows) and variables (columns). Each row represents a California census tract, and columns contain EJI variables and tract geometry. The EJI data uses the USA Contiguous Albers Equal Area Conic projection (ESRI:102003), which is in meters. The projection does not match the fire perimeters, which use EPSG:4269 (see the fire perimeter CRS check in Part 1), so I will reproject the layers before combining them.
+
+### Choosing an EJI variable
+
+The EJI data dictionary describes every variable in the dataset. First, I check how many variables it includes, clean the variable names, and then review the Social Vulnerability Module (SVM) variables, which describe residents characteristics in each census tract.
+
+```{python}
+# Check how many variables the data dictionary describes
+print(eji_dictionary.shape)
+```
+```{python}
+# Remove extra spaces so variable names match exactly
+eji_dictionary["2024 VARIABLE NAME"] = eji_dictionary["2024 VARIABLE NAME"].str.strip()
+
+# Show full variable descriptions instead of cutting them off
+pd.set_option("display.max_colwidth", 120)
+
+# List the Social Vulnerability Module variables
+eji_dictionary.loc[eji_dictionary["MODULE"] == "SVM",
+                   ["2024 VARIABLE NAME", "2024 VARIABLE DESCRIPTION", "DOMAIN"]]
+```
+
+From these, I selected `E_MINRTY`, the estimated **percentage of residents in a census tract who identify as a racial or ethnic minority**. In the EJI, this includes everyone except those who identify as non-Hispanic white: Hispanic or Latino residents of any race, and Black, Asian, American Indian and Alaska Native, Native Hawaiian and Pacific Islander, multiracial, and other non-Hispanic residents. Minority communities in the U.S. have historically faced more barriers to disaster aid, insurance, and recovery resources, making this variable important for understanding wildfire recovery.
+
+### Matching CRSs
+
+The EJI data and the fire perimeters use different CRSs, so I reproject both to **EPSG:3857 (Web Mercator)**. This is the projected CRS that `contextily` basemap tiles use.
+
+```{python}
+# Reproject all layers to Web Mercator to match the basemap tiles
+eji = eji.to_crs("EPSG:3857")
+eaton_3857 = eaton.to_crs("EPSG:3857")
+palisades_3857 = palisades.to_crs("EPSG:3857")
+
+# Check that all three layers share the same CRS
+assert eji.crs == eaton_3857.crs == palisades_3857.crs
+```
+
+### Finding the census tracts inside each fire
+
+A **spatial join** (`gpd.sjoin()`) keeps every census tract that touches a fire perimeter. Then **clipping** (`gpd.clip()`) trims those tracts so only the part inside the burn area remains.
+
+```{python}
+# Keep the census tracts that intersect each fire perimeter
+eji_palisades = gpd.sjoin(eji, palisades_3857)
+eji_eaton = gpd.sjoin(eji, eaton_3857)
+
+# Trim the tracts to the exact fire boundary
+eji_palisades_clip = gpd.clip(eji_palisades, palisades_3857)
+eji_eaton_clip = gpd.clip(eji_eaton, eaton_3857)
+
+# Count the census tracts inside each fire
+print("Palisades tracts:", len(eji_palisades_clip))
+print("Eaton tracts:", len(eji_eaton_clip))
 
 ```
 
+The tract counts above confirm that the spatial join and clip worked, since each fire has census tracts inside its perimeter.
+
+The map below compares the two steps for each fire.
+
+### Comparing the spatial join and the clip
+
+The map below illustrates both steps for each fire: full census tracts from the spatial join (light blue) and clipped tracts within each fire perimeter (dark blue).
+
+```{python}
+# Visualize census tracts and fire perimeters side by side
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 7))
+
+# Palisades: add census tracts of the burn area
+eji_palisades.plot(ax=ax1,
+                   color="lightblue",
+                   edgecolor="darkblue",
+                   linewidth=0.5,
+                   alpha=0.6,
+                   label="Census tracts"
+                   )
+# Palisades: add fire perimeter
+palisades_3857.plot(ax=ax1,
+                    color="red",
+                    alpha=0.4,
+                    edgecolor="darkred",
+                    linewidth=2,
+                    label="Palisades perimeter"
+                    )
+# Palisades: add legend
+plot_scale = [Patch(facecolor="lightblue",
+                    edgecolor="darkblue",
+                    label="Census tracts"),
+              Patch(facecolor="red",
+                    edgecolor="darkred",
+                    label="Palisades perimeter"
+                    )]
+ax1.legend(handles=plot_scale, loc="lower left")
+
+# Palisades: add title and hide the axes
+ax1.set_title("Palisades fire", fontsize=14, fontweight="bold")
+ax1.axis("off")
+
+# Eaton: add census tracts of the burn area
+eji_eaton.plot(ax=ax2,
+               color="lightblue",
+               edgecolor="darkblue",
+               linewidth=0.5,
+               alpha=0.6,
+               label="Census tracts"
+               )
+# Eaton: add fire perimeter
+eaton_3857.plot(ax=ax2,
+                color="red",
+                alpha=0.4,
+                edgecolor="darkred",
+                linewidth=2,
+                label="Eaton perimeter"
+                )
+# Eaton: add legend
+plot_scale = [Patch(facecolor="lightblue",
+                    edgecolor="darkblue",
+                    label="Census tracts"),
+              Patch(facecolor="red",
+                    edgecolor="darkred",
+                    label="Eaton perimeter")]
+ax2.legend(handles=plot_scale, 
+loc="lower right"
+)
+# Eaton: add title and hide the axes
+ax2.set_title("Eaton fire", fontsize=14, fontweight="bold")
+ax2.axis("off")
+
+# Add overall title
+fig.suptitle("Census Tracts Intersecting the Palisades and Eaton Fire Perimeters",
+             fontsize=16, fontweight="bold")
+
+# Display
+plt.tight_layout()
+plt.show()
+
+```
+
+Both fires are small relative to the census tracts they affect. The Palisades fire covers most of several coastal and mountain tracts, while the Eaton fire overlaps a single large tract that includes the Angeles National Forest, therefore only a small portion was burned. Clipping retains only the section of each tract within the red fire area. However, EJI values still represent the population of the entire tract, not just those within the fire perimeter.
+
+### Fire perimeters on a basemap
 
 
+# Github Repository
 
-
-
-
-
-
-
+More content, including the full step-by-step notebooks for both analyses, is available in my GitHub repository: [Eaton-Palisades-Fire](https://github.com/Amapolaa/Eaton-Palisades-Fire).
 
 # Acknowledgments
 
