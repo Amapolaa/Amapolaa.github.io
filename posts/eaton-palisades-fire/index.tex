@@ -1,0 +1,1499 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Mapping the Eaton and Palisades Fires},
+  pdfauthor={Amapola Garcia},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Mapping the Eaton and Palisades Fires}
+\author{Amapola Garcia}
+\date{2026-12-10}
+\begin{document}
+\maketitle
+
+
+\begin{figure}[H]
+
+{\centering \includegraphics[width=1\linewidth,height=\textheight,keepaspectratio,alt={Firefighters battle flames burning homes in Pacific Palisades}]{figures/fire2.png}
+
+}
+
+\caption{Firefighters battle the Palisades Fire as it burns multiple
+structures in the Pacific Palisades neighborhood.
+\href{https://thenationaldesk.com/news/americas-news-now/palisades-and-eaton-fire-have-been-fully-contained-as-la-begins-road-to-recovery-mayor-karen-bass-calfire-gavin-newsom-los-angeles-california-santa-ana-winds-altadena}{Photo
+by Ethan Swope/AP}}
+
+\end{figure}%
+
+\section{Introduction}\label{introduction}
+
+This analysis addresses the 2025 Eaton and Palisades fires in two parts:
+
+\textbf{Part 1. Visualizing fire scars through false color.} I compare
+true-color and false-color Landsat 8 images to see how clearly the burn
+scars appear within each fire perimeter.
+
+\textbf{Part 2. Comparing nearby communities.} I use census tract data
+from the Environmental Justice Index to compare the demographics of the
+neighborhoods inside the Eaton and Palisades fire perimeters.
+
+\section{Part 1. Visualizing Fire Scars Through False
+Color}\label{part-1.-visualizing-fire-scars-through-false-color}
+
+\subsection{About}\label{about}
+
+On the evening of January 7, 2025, a fire began in Eaton Canyon in the
+San Gabriel Mountains; a powerful Santa Ana wind fueled what became a
+fatal, destructive wildfire in Los Angeles. The Eaton fire burned in
+Altadena and nearby foothill neighborhoods. The Palisades fire, which
+had started that morning, spread through Pacific Palisades and into
+parts of Malibu and Topanga Canyon. Together, the fires destroyed more
+than 16,000 structures across Southern California communities
+(California Governor's Office of Emergency Services, 2026).
+
+False-color imagery assigns visible colors to wavelengths our eyes can't
+see, such as near-infrared and short-wave infrared. Healthy vegetation
+and burned ground reflect these wavelengths very differently, so burn
+scars that blend into the landscape in a normal photo stand out clearly
+(Riebeek, 2014).
+
+In Part 1, I compare a true-color and a false-color Landsat 8 image
+taken about six weeks after the fires. Then I overlay the official fire
+perimeters to see how well the visible burn scars match each fire's
+mapped extent.
+
+\subsection{Highlights}\label{highlights}
+
+\begin{itemize}
+\tightlist
+\item
+  Explored the fire perimeter vector data with \texttt{geopandas},
+  checking their size and coordinate reference system (CRS)
+\item
+  Restored the missing CRS of the Landsat NetCDF file using
+  \texttt{rioxarray} and the \texttt{spatial\_ref} variable stored in
+  the dataset
+\item
+  Found missing values in the Landsat bands and replaced them with
+  \texttt{xarray}'s \texttt{.fillna()} so the images plot without
+  warnings.
+\item
+  Built a true-color image and a short-wave infrared / near-infrared /
+  red false-color image with \texttt{.to\_dataarray()} and
+  \texttt{.plot.imshow()}, then overlaid the reprojected fire perimeters
+  with \texttt{matplotlib}
+\end{itemize}
+
+\subsection{Data}\label{data}
+
+\begin{itemize}
+\item
+  \textbf{Landsat 8 surface reflectance.} A Landsat Collection 2 Level-2
+  image collected on February 23, 2025, about six weeks after the fires.
+  Level-2 data has been atmospherically corrected, so pixel values
+  represent surface reflectance. The course provided a subset (a NetCDF
+  file) clipped to the area around both fires. It has five bands (red,
+  green, blue, near-infrared \texttt{nir08}, and short-wave infrared
+  \texttt{swir22}) at 30 m resolution. The full dataset is available
+  from the
+  \href{https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2}{Microsoft
+  Planetary Computer}.
+\item
+  \textbf{Fire perimeters.} Shapefiles of the dissolved Eaton and
+  Palisades fire perimeters, dated January 21, 2025, published by
+  \href{https://egis-lacounty.hub.arcgis.com/datasets/lacounty::palisades-and-eaton-dissolved-fire-perimeters-2025}{Los
+  Angeles County Enterprise GIS}. Each fire is stored as a separate
+  shapefile.
+\end{itemize}
+
+\emph{The data files are not stored in the GitHub repository. The fire
+perimeters can be downloaded from the link above, and the Landsat subset
+was provided through the EDS 220 course.}
+
+\subsection{Analysis}\label{analysis}
+
+The code presented in this post is adapted from \emph{EDS 220 course
+materials} (Galaz García, 2026).
+
+\subsubsection{Libraries}\label{libraries}
+
+Before starting the analysis, I import the packages used in both parts
+of the blog. \texttt{contextily} and \texttt{Patch} are used for the
+maps in Part 2.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Import libraries}
+\ImportTok{import}\NormalTok{ os                             }\CommentTok{\# Build file paths that work on any computer}
+\ImportTok{import}\NormalTok{ pandas }\ImportTok{as}\NormalTok{ pd                   }\CommentTok{\# Read the EJI data dictionary (CSV)}
+\ImportTok{import}\NormalTok{ geopandas }\ImportTok{as}\NormalTok{ gpd               }\CommentTok{\# Work with vector data (fire perimeters, census tracts)}
+\ImportTok{import}\NormalTok{ xarray }\ImportTok{as}\NormalTok{ xr                   }\CommentTok{\# Open and work with the Landsat NetCDF file}
+\ImportTok{import}\NormalTok{ rioxarray                      }\CommentTok{\# Add the .rio accessor to restore the Landsat CRS}
+\ImportTok{import}\NormalTok{ matplotlib.pyplot }\ImportTok{as}\NormalTok{ plt       }\CommentTok{\# Make plots and maps}
+\ImportTok{from}\NormalTok{ matplotlib.patches }\ImportTok{import}\NormalTok{ Patch  }\CommentTok{\# Build custom legend symbols}
+\ImportTok{import}\NormalTok{ contextily }\ImportTok{as}\NormalTok{ ctx              }\CommentTok{\# Add basemaps to maps}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Load the data}\label{load-the-data}
+
+All files live in a \texttt{data/} folder next to this post.
+\texttt{os.path.join()} glues each folder and file name together, so the
+paths work on any computer.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Load the fire perimeters (one shapefile per fire)}
+\NormalTok{eaton }\OperatorTok{=}\NormalTok{ gpd.read\_file(os.path.join(}\StringTok{"data"}\NormalTok{,}
+                                   \StringTok{"Eaton\_Perimeter\_20250121"}\NormalTok{,}
+                                   \StringTok{"Eaton\_Perimeter\_20250121.shp"}\NormalTok{))}
+
+\NormalTok{palisades }\OperatorTok{=}\NormalTok{ gpd.read\_file(os.path.join(}\StringTok{"data"}\NormalTok{,}
+                                       \StringTok{"Palisades\_Perimieter\_20250121"}\NormalTok{,}
+                                       \StringTok{"Palisades\_Perimieter\_20250121.shp"}\NormalTok{))}
+
+\CommentTok{\# Load the Landsat 8 image from February 23, 2025}
+\NormalTok{landsat }\OperatorTok{=}\NormalTok{ xr.open\_dataset(os.path.join(}\StringTok{"data"}\NormalTok{,}
+                                       \StringTok{"landsat8{-}2025{-}02{-}23{-}palisades{-}eaton.nc"}\NormalTok{),}
+\NormalTok{                          engine}\OperatorTok{=}\StringTok{"netcdf4"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Data exploration}\label{data-exploration}
+
+\paragraph{Fire perimeter data}\label{fire-perimeter-data}
+
+First, I use \texttt{.head()} to view the first five rows of each fire
+perimeter dataset.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Preview the Eaton perimeter}
+\NormalTok{eaton.head()}
+\end{Highlighting}
+\end{Shaded}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llllllllllllllllllllll@{}}
+\toprule\noalign{}
+& OBJECTID & YEAR\_ & STATE & AGENCY & UNIT\_ID & FIRE\_NAME & type &
+INC\_NUM & IRWINID & ALARM\_DATE & ... & GIS\_ACRES & COMMENTS &
+COMPLEX\_NA & COMPLEX\_ID & FIRE\_NUM & GlobalID & DECADES &
+Shape\_\_Are & Shape\_\_Len & geometry \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 1 & 2025 & CA & CDF & LAC & EATON & Heat Perimeter & 00009087 &
+\{72660ADC-B5EF-4D96-A33F-B4EA3740A4E3\} & 2025-01-08T00:00:00Z & ... &
+14056.26 & None & None & None & None &
+000a99c2-0fef-4960-a3c4-f2342a0cd291 & 2020-2025 & 0.005564 & 0.859026 &
+MULTIPOLYGON (((-118.10093 34.1668, -118.10089 34.16679, -118.10086
+34.16679, -118.10085 34.16677, -118.10083 34.166... \\
+\end{longtable}
+}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Preview the Palisades perimeter}
+\NormalTok{palisades.head()}
+\end{Highlighting}
+\end{Shaded}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llllllllllllllllllllll@{}}
+\toprule\noalign{}
+& OBJECTID & YEAR\_ & STATE & AGENCY & UNIT\_ID & FIRE\_NAME & type &
+INC\_NUM & IRWINID & ALARM\_DATE & ... & GIS\_ACRES & COMMENTS &
+COMPLEX\_NA & COMPLEX\_ID & FIRE\_NUM & GlobalID & DECADES &
+Shape\_\_Are & Shape\_\_Len & geometry \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 1 & 2025 & CA & CDF & LDF & PALISADES & Heat Perimeter & 00000738 &
+\{A7EA5D21-F882-44B8-BF64-44AB11059DC1\} & 2025-01-07T00:00:00Z & ... &
+23448.88 & None & None & None & None &
+8aea8178-a9d8-4c10-a7fd-d1371091b114 & 2020-2025 & 0.009268 & 1.157614 &
+MULTIPOLYGON (((-118.51974 34.02996, -118.51987 34.02991, -118.52001
+34.02989, -118.52013 34.02993, -118.52024 34.03... \\
+\end{longtable}
+}
+
+Next, I check the number of features and the coordinate reference system
+(CRS) of each fire perimeter.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Check the number of rows and columns of the Eaton perimeter}
+\BuiltInTok{print}\NormalTok{(eaton.shape)}
+
+\CommentTok{\# Check the CRS of the Eaton perimeter}
+\BuiltInTok{print}\NormalTok{(eaton.crs)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+(1, 24)
+EPSG:4269
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Check the number of rows and columns of the Palisades perimeter}
+\BuiltInTok{print}\NormalTok{(palisades.shape)}
+
+\CommentTok{\# Check the CRS of the Palisades perimeter}
+\BuiltInTok{print}\NormalTok{(palisades.crs)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+(1, 24)
+EPSG:4269
+\end{verbatim}
+
+The \texttt{.shape} output shows that both fire perimeter layers have
+one row and 24 columns. Each row stands for a single fire perimeter, and
+the columns list details like the fire name, year, acreage, and
+geometry. The \texttt{.crs} output shows both layers use NAD83
+(EPSG:4269), which is a geographic coordinate system that uses degrees
+for latitude and longitude. Since both layers use the same CRS, I can
+plot them together. Before overlaying them on the satellite image, I'll
+check which CRS the Landsat data uses.
+
+\paragraph{Landsat data}\label{landsat-data}
+
+Next, I preview the Landsat dataset with \texttt{.head()}.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Preview the Landsat dataset to see its dimensions, coordinates, and variables}
+\NormalTok{landsat.head()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+<xarray.Dataset> Size: 596B
+Dimensions:      (y: 5, x: 5)
+Coordinates:
+  * y            (y) float64 40B 3.799e+06 3.799e+06 ... 3.799e+06 3.799e+06
+  * x            (x) float64 40B 3.344e+05 3.344e+05 ... 3.345e+05 3.345e+05
+    time         datetime64[ns] 8B ...
+Data variables:
+    red          (y, x) float32 100B ...
+    green        (y, x) float32 100B ...
+    blue         (y, x) float32 100B ...
+    nir08        (y, x) float32 100B ...
+    swir22       (y, x) float32 100B ...
+    spatial_ref  int64 8B ...
+\end{verbatim}
+
+Then I check its size, bands, and CRS.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Check the dimensions, variables, and CRS of the Landsat data}
+\BuiltInTok{print}\NormalTok{(landsat.sizes)}
+\BuiltInTok{print}\NormalTok{(}\BuiltInTok{list}\NormalTok{(landsat.data\_vars))}
+\BuiltInTok{print}\NormalTok{(landsat.rio.crs)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Frozen({'y': 1418, 'x': 2742})
+['red', 'green', 'blue', 'nir08', 'swir22', 'spatial_ref']
+None
+\end{verbatim}
+
+The Landsat dataset includes five bands: \texttt{red}, \texttt{green},
+\texttt{blue}, \texttt{nir08}, and \texttt{swir22}. Each band is a
+two-dimensional grid with 1,418 rows (\texttt{y}) and 2,742 columns
+(\texttt{x}). There is also a \texttt{spatial\_ref} variable. Note that
+\texttt{rio.crs} returns \texttt{None} because, although the file has
+CRS information, \texttt{rioxarray} does not recognize it yet, so the
+data is not georeferenced.
+
+\subsubsection{Restoring geospatial
+information}\label{restoring-geospatial-information}
+
+The CRS is saved as text, well-known text (WKT), in the
+\texttt{crs\_wkt} attribute of \texttt{spatial\_ref}. I use that text
+with \texttt{rio.write\_crs()} to make the dataset a geospatial object
+again.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Restore the CRS using the WKT text stored in spatial\_ref}
+\NormalTok{landsat }\OperatorTok{=}\NormalTok{ landsat.rio.write\_crs(landsat.spatial\_ref.attrs[}\StringTok{"crs\_wkt"}\NormalTok{])}
+
+\CommentTok{\# Print and check that the CRS is no longer None}
+\BuiltInTok{print}\NormalTok{(}\StringTok{"Restored CRS:"}\NormalTok{, landsat.rio.crs)}
+
+\CommentTok{\# Show the CRS name (crs\_wkt) and its units}
+\BuiltInTok{print}\NormalTok{(}\StringTok{"CRS name:"}\NormalTok{, landsat.spatial\_ref.attrs[}\StringTok{"crs\_wkt"}\NormalTok{][:}\DecValTok{30}\NormalTok{])}
+\BuiltInTok{print}\NormalTok{(}\StringTok{"Units:"}\NormalTok{, landsat.rio.crs.linear\_units)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Restored CRS: EPSG:32611
+CRS name: PROJCS["WGS 84 / UTM zone 11N"
+Units: metre
+\end{verbatim}
+
+The Landsat data now uses \textbf{EPSG:32611 (WGS 84 / UTM zone 11N)},
+which is a projected CRS in meters. Because this does not match the fire
+perimeters (EPSG:4269), I will reproject the perimeters before
+overlaying them.
+
+\subsubsection{Handling missing values}\label{handling-missing-values}
+
+Plotting bands with \texttt{NaN} values triggers a warning and can
+distort the colors. I check each band, replace missing values with 0,
+and then check again to confirm they are gone.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# List the bands to check}
+\NormalTok{bands }\OperatorTok{=}\NormalTok{ [}\StringTok{"red"}\NormalTok{, }\StringTok{"green"}\NormalTok{, }\StringTok{"blue"}\NormalTok{, }\StringTok{"nir08"}\NormalTok{, }\StringTok{"swir22"}\NormalTok{]}
+
+\CommentTok{\# Find which bands contain NaN values (True = has NaN values)}
+\ControlFlowTok{for}\NormalTok{ band }\KeywordTok{in}\NormalTok{ bands:}
+    \BuiltInTok{print}\NormalTok{(band, landsat[band].isnull().}\BuiltInTok{any}\NormalTok{().item())}
+
+\CommentTok{\# Fill NaN pixels with 0 so the images plot without warnings}
+\NormalTok{landsat }\OperatorTok{=}\NormalTok{ landsat.fillna(}\DecValTok{0}\NormalTok{)}
+
+\CommentTok{\# Check that no NaN values remain (all should be False)}
+\ControlFlowTok{for}\NormalTok{ band }\KeywordTok{in}\NormalTok{ bands:}
+    \BuiltInTok{print}\NormalTok{(band, landsat[band].isnull().}\BuiltInTok{any}\NormalTok{().item())}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+red False
+green True
+blue True
+nir08 False
+swir22 False
+red False
+green False
+blue False
+nir08 False
+swir22 False
+\end{verbatim}
+
+\subsubsection{True-color image}\label{true-color-image}
+
+A true-color image combines the red, green, and blue bands to resemble a
+standard photograph. Landsat values are large, but \texttt{imshow}
+requires values between 0 and 1. Without rescaling, the image appears
+washed out. Using \texttt{robust=True} rescales the colors based on the
+2nd to 98th percentiles of the data.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Plot the red, green, and blue bands as a true{-}color image}
+\NormalTok{fig, ax }\OperatorTok{=}\NormalTok{ plt.subplots(figsize}\OperatorTok{=}\NormalTok{(}\DecValTok{10}\NormalTok{, }\DecValTok{6}\NormalTok{))}
+\NormalTok{landsat[[}\StringTok{"red"}\NormalTok{, }\StringTok{"green"}\NormalTok{, }\StringTok{"blue"}\NormalTok{]].to\_dataarray().plot.imshow(}
+\NormalTok{    rgb}\OperatorTok{=}\StringTok{"variable"}\NormalTok{, robust}\OperatorTok{=}\VariableTok{True}\NormalTok{, ax}\OperatorTok{=}\NormalTok{ax)}
+
+\CommentTok{\# Add a title and hide the coordinate axes}
+\NormalTok{ax.set\_title(}\StringTok{"True{-}Color Landsat 8 Image of Los Angeles, February 23, 2025"}\NormalTok{,}
+\NormalTok{             fontsize}\OperatorTok{=}\DecValTok{14}\NormalTok{, fontweight}\OperatorTok{=}\StringTok{"bold"}\NormalTok{)}
+\NormalTok{ax.set\_axis\_off()}
+\NormalTok{plt.show()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/cell-12-output-1.pdf}}
+
+In true color, burn scars appear as dull brown patches that are
+difficult to distinguish from dry hillsides and bare soil.
+
+\subsubsection{False-color image and fire
+perimeters}\label{false-color-image-and-fire-perimeters}
+
+To highlight burn scars, I create a false-color image showing:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{short-wave infrared (\texttt{swir22}) as red.} Burned ground
+  and bare soil reflect SWIR strongly.
+\item
+  \textbf{near-infrared (\texttt{nir08}) as green.} Healthy vegetation
+  reflects near-infrared strongly, appearing bright green.
+\item
+  \textbf{red as blue.}
+\end{itemize}
+
+Before adding the fire perimeters, I reproject them to the Landsat
+coordinate reference system using \texttt{.to\_crs()}.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Reproject the perimeters to match the Landsat CRS}
+\NormalTok{eaton\_projected }\OperatorTok{=}\NormalTok{ eaton.to\_crs(landsat.rio.crs)}
+\NormalTok{palisades\_projected }\OperatorTok{=}\NormalTok{ palisades.to\_crs(landsat.rio.crs)}
+
+\CommentTok{\# Checks that both perimeters now match the Landsat CRS (should print True)}
+\BuiltInTok{print}\NormalTok{(}\StringTok{"Eaton matches:"}\NormalTok{, eaton\_projected.crs }\OperatorTok{==}\NormalTok{ landsat.rio.crs)}
+\BuiltInTok{print}\NormalTok{(}\StringTok{"Palisades matches:"}\NormalTok{, palisades\_projected.crs }\OperatorTok{==}\NormalTok{ landsat.rio.crs)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Eaton matches: True
+Palisades matches: True
+\end{verbatim}
+
+Now that the CRSs match, I plot the false-color image and outline both
+fire perimeters on top.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Plot the false{-}color image: SWIR as red, NIR as green, red as blue}
+\NormalTok{fig, ax }\OperatorTok{=}\NormalTok{ plt.subplots(figsize}\OperatorTok{=}\NormalTok{(}\DecValTok{12}\NormalTok{, }\DecValTok{7}\NormalTok{))}
+\NormalTok{landsat[[}\StringTok{"swir22"}\NormalTok{, }\StringTok{"nir08"}\NormalTok{, }\StringTok{"red"}\NormalTok{]].to\_dataarray().plot.imshow(}
+\NormalTok{    rgb}\OperatorTok{=}\StringTok{"variable"}\NormalTok{,}
+\NormalTok{    robust}\OperatorTok{=}\VariableTok{True}\NormalTok{, ax}\OperatorTok{=}\NormalTok{ax)}
+
+\CommentTok{\# Outline each fire perimeter on top of the image}
+\NormalTok{eaton\_projected.boundary.plot(}
+\NormalTok{    ax}\OperatorTok{=}\NormalTok{ax,}
+\NormalTok{    color}\OperatorTok{=}\StringTok{"darkmagenta"}\NormalTok{,}
+\NormalTok{    linewidth}\OperatorTok{=}\FloatTok{2.5}\NormalTok{,}
+\NormalTok{    label}\OperatorTok{=}\StringTok{"Eaton fire"}
+\NormalTok{)}
+
+\NormalTok{palisades\_projected.boundary.plot(}
+\NormalTok{    ax}\OperatorTok{=}\NormalTok{ax,}
+\NormalTok{    color}\OperatorTok{=}\StringTok{"aqua"}\NormalTok{,}
+\NormalTok{    linewidth}\OperatorTok{=}\FloatTok{2.5}\NormalTok{,}
+\NormalTok{    label}\OperatorTok{=}\StringTok{"Palisades fire"}
+\NormalTok{    )}
+\CommentTok{\# Add a title and legend}
+\NormalTok{ax.set\_title(}\StringTok{"False{-}Color Landsat Image of Eaton and Palisades Fire Perimeters"}\NormalTok{,}
+\NormalTok{             fontsize}\OperatorTok{=}\DecValTok{14}\NormalTok{, weight}\OperatorTok{=}\StringTok{"bold"}\NormalTok{, pad}\OperatorTok{=}\DecValTok{15}\NormalTok{)}
+\NormalTok{ax.legend(title}\OperatorTok{=}\StringTok{"Fire Perimeter"}\NormalTok{)}
+
+\NormalTok{plt.show()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/cell-14-output-1.pdf}}
+
+This false-color Landsat 8 image shows the Los Angeles area about six
+weeks after the fires. Short-wave infrared is shown in red,
+near-infrared in green, and red light in blue. Healthy vegetation
+appears bright green. The reddish-brown areas inside the aqua outline
+(Palisades, west) and the dark magenta outline (Eaton, northeast) are
+burn scars, where vegetation was destroyed and bare, charred ground is
+exposed.
+
+\subsection{Conclusion}\label{conclusion}
+
+Compared to the true-color image, burn scars are much more visible in
+false color and closely align with the official fire perimeters. This
+demonstrates how false-color imagery can map the extent of wildfire
+damage from space.
+
+\section{Part 2. Comparing Nearby
+Communities}\label{part-2.-comparing-nearby-communities}
+
+\subsection{About}\label{about-1}
+
+Burn scars show where fires occurred, but the map marks say little about
+who lived in the homes there. The two fires impacted different areas.
+The Palisades is a coastal, predominantly wealthy neighborhood.
+Altadena, at the western edge of the Eaton fire, has a long history as a
+racially diverse community. Many Black families purchased homes there
+when redlining excluded them from other parts of Los Angeles.
+
+These differences affect recovery. Income, race, and housing conditions
+influence a community's ability to prepare for disasters, secure
+insurance payouts and aid, and rebuild. In this section, I use the
+Environmental Justice Index to compare the communities within each fire
+perimeter.
+
+\subsection{Highlights}\label{highlights-1}
+
+\begin{itemize}
+\tightlist
+\item
+  Explored the EJI data dictionary using \texttt{pandas} and selected a
+  variable relevant to wildfire response (\texttt{E\_MINRTY}).
+\item
+  Used \texttt{gpd.sjoin()} to spatially join census tracts and fire
+  perimeters, identifying tracts intersecting each fire.
+\item
+  Applied \texttt{gpd.clip()} to census tracts to isolate areas within
+  each fire perimeter.
+\item
+  Mapped both fires side by side using a shared color scale and a
+  \texttt{contextily} basemap to compare demographic differences.
+\item
+  Analyzed EJI metrics to better understand the affected communities.
+\end{itemize}
+
+\subsection{Data}\label{data-1}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Environmental Justice Index (EJI)} The
+  \href{https://www.atsdr.cdc.gov/place-health/php/eji/eji-data-download.html}{2024
+  EJI}, produced by the Centers for Disease Control and Prevention (CDC)
+  and the Agency for Toxic Substances and Disease Registry (ATSDR),
+  ranks every U.S. census tract by the combined environmental, social,
+  and health burdens its residents face.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    I used the California geodatabase, which contains one row per census
+    tract, with social variables sourced from American Community Survey
+    (ACS) 5-year estimates. A data dictionary (CSV) describes each
+    variable.
+  \end{itemize}
+\item
+  \textbf{Fire perimeters.} The same Eaton and Palisades perimeters used
+  in Part 1.
+\end{itemize}
+
+\emph{The EJI data is not stored in the GitHub repository. It can be
+downloaded from the link above.}
+
+\subsection{Analysis}\label{analysis-1}
+
+The code presented in this post is adapted from \emph{EDS 220 course
+materials} (Galaz García, 2026).
+
+\subsubsection{Load data}\label{load-data}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Load the California EJI census tracts and data dictionary}
+\NormalTok{eji }\OperatorTok{=}\NormalTok{ gpd.read\_file(os.path.join(}\StringTok{"data"}\NormalTok{,}
+                                 \StringTok{"EJI\_2024\_California"}\NormalTok{,}
+                                 \StringTok{"EJI\_2024\_California.gdb"}\NormalTok{))}
+                                 
+\NormalTok{eji\_dictionary }\OperatorTok{=}\NormalTok{ pd.read\_csv(os.path.join(}\StringTok{"data"}\NormalTok{,}
+                                          \StringTok{"EJI\_2024\_California"}\NormalTok{,}
+                                          \StringTok{"EJI\_DATADICTIONARY\_2024.csv"}\NormalTok{),}
+\NormalTok{                             skiprows}\OperatorTok{=}\DecValTok{1}\NormalTok{,}
+\NormalTok{                             encoding}\OperatorTok{=}\StringTok{"cp1252"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Data exploration}\label{data-exploration-1}
+
+First, I use \texttt{.head()} to preview the EJI census tract data.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Preview the EJI census tract data}
+\NormalTok{eji.head()}
+\end{Highlighting}
+\end{Shaded}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llllllllllllllllllllll@{}}
+\toprule\noalign{}
+& OBJECTID & STATEFP & COUNTYFP & TRACTCE & AFFGEOID & GEOID &
+GEOID\_2020 & COUNTY & StateDesc & STATEABBR & ... & TWOMORE &
+E\_TWOMORE & OTHERRACE & E\_OTHERRACE & Tribe\_PCT\_Tract & Tribe\_Names
+& Tribe\_Flag & Shape\_Length & Shape\_Area & geometry \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & 11620 & 06 & 077 & 005127 & 140000US06077005127 & 06077005127 &
+06077005127 & San Joaquin County & California & CA & ... & 408.0 & 5.4 &
+0.0 & 0.0 & 0.0 & -999 & -999 & 5909.703135 & 1.962577e+06 &
+MULTIPOLYGON (((-2178538.439 328974.247, -2178100.259 329888.484,
+-2178066.54 329878.946, -2177239.654 329656.32, -2... \\
+1 & 11557 & 06 & 077 & 003406 & 140000US06077003406 & 06077003406 &
+06077003406 & San Joaquin County & California & CA & ... & 203.0 & 5.4 &
+0.0 & 0.0 & 0.0 & -999 & -999 & 3805.322542 & 8.541741e+05 &
+MULTIPOLYGON (((-2174646.947 350500.6, -2174279.097 350397.704,
+-2173939.796 350302.148, -2173469.218 350174.416, -2... \\
+2 & 11594 & 06 & 077 & 004402 & 140000US06077004402 & 06077004402 &
+06077004402 & San Joaquin County & California & CA & ... & 132.0 & 2.2 &
+0.0 & 0.0 & 0.0 & -999 & -999 & 8576.416378 & 4.345421e+06 &
+MULTIPOLYGON (((-2169306.156 358323.611, -2169040.83 359125.504,
+-2168763.149 359066.367, -2168369.321 358991.18, -2... \\
+3 & 11617 & 06 & 077 & 005124 & 140000US06077005124 & 06077005124 &
+06077005124 & San Joaquin County & California & CA & ... & 161.0 & 4.8 &
+0.0 & 0.0 & 0.0 & -999 & -999 & 4842.265671 & 1.085207e+06 &
+MULTIPOLYGON (((-2174819.146 325432.172, -2174486.131 325333.481,
+-2174056.137 325216.222, -2174247.646 324429.009, ... \\
+4 & 11509 & 06 & 077 & 001700 & 140000US06077001700 & 06077001700 &
+06077001700 & San Joaquin County & California & CA & ... & 160.0 & 3.8 &
+0.0 & 0.0 & 0.0 & -999 & -999 & 5087.384776 & 1.686400e+06 &
+MULTIPOLYGON (((-2172633.856 343802.277, -2172398.811 344038.556,
+-2171679.233 344748.707, -2171238.789 344321.345, ... \\
+\end{longtable}
+}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Preview the EJI data dictionary}
+\NormalTok{eji\_dictionary.head()}
+\end{Highlighting}
+\end{Shaded}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllllllll@{}}
+\toprule\noalign{}
+& 2024 VARIABLE NAME & 2022 VARIABLE NAME & 2024 VARIABLE DESCRIPTION &
+MODULE & DOMAIN & DATA SOURCE & 2024 TABLE FIELD CALCULATION & NOTES \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0 & STATEFP & STATEFP & State Federal Information Processing Series
+(FIPS) code & No Value & No Value & No Value & No Value & No Value \\
+1 & COUNTYFP & COUNTYFP & County FIPS code & No Value & No Value & No
+Value & No Value & No Value \\
+2 & TRACTCE & TRACTCE & Census tract geographic code & No Value & No
+Value & The U.S. Census Bureau 2020 Cartographic Boundary
+files\textbackslash n\textbackslash nhttps://www.census.gov/geographies/
+\textbackslash nmapping-files/time-... & No Value & No Value \\
+3 & AFFGEOID & AFFGEOID & Census tract identifier; a concatenation of
+current state Federal Information Processing Series (FIPS) code, county
+... & No Value & No Value & No Value & No Value & No Value \\
+4 & GEOID & GEOID & 11-digit census tract identifier, which is a
+concatenation of the 2-digit state FIPS code, 3-digit county FIPS
+code,... & No Value & No Value & No Value & 2020 State FIPS + 2020
+County FIPS + 2020 Census Tract Code (All States, except
+Connecticut)\textbackslash nFor Connecticut tracts... & Connecticut
+tracts are using updated 2022 County FIPS codes. All other tracts are
+using 2020 FIPS codes. \\
+\end{longtable}
+}
+
+Next, I check the size of the EJI data and its CRS (name, code,
+projection status, and units), as it must match the fire perimeters
+before combining them.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Check the number of rows (census tracts) and columns of the EJI data}
+\BuiltInTok{print}\NormalTok{(eji.shape)}
+
+\CommentTok{\# Check the CRS of the EJI data (name only, since the full description is very long)}
+\BuiltInTok{print}\NormalTok{(eji.crs.name)}
+
+\CommentTok{\# Checks the CRS code}
+\BuiltInTok{print}\NormalTok{(eji.crs.to\_authority())}
+
+\CommentTok{\# Check whether the CRS is projected (True = projected)}
+\BuiltInTok{print}\NormalTok{(eji.crs.is\_projected)}
+
+\CommentTok{\# Check the units of the coordinates}
+\BuiltInTok{print}\NormalTok{(eji.crs.axis\_info[}\DecValTok{0}\NormalTok{].unit\_name) }
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+(9109, 174)
+USA_Contiguous_Albers_Equal_Area_Conic
+('ESRI', '102003')
+True
+metre
+\end{verbatim}
+
+The \texttt{.shape} output displays the number of census tracts (rows)
+and variables (columns). Each row represents a California census tract,
+and columns contain EJI variables and tract geometry. The EJI data uses
+the USA Contiguous Albers Equal Area Conic projection (ESRI:102003),
+which is in meters. The projection does not match the fire perimeters,
+which use EPSG:4269 (see the fire perimeter CRS check in Part 1), so I
+will reproject the layers before combining them.
+
+\subsubsection{Choosing an EJI variable}\label{choosing-an-eji-variable}
+
+The EJI data dictionary describes every variable in the dataset. First,
+I check how many variables it includes, clean the variable names, and
+then review the Social Vulnerability Module (SVM) variables, which
+describe residents characteristics in each census tract.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Check how many variables the data dictionary describes}
+\BuiltInTok{print}\NormalTok{(eji\_dictionary.shape)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+(170, 8)
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Remove extra spaces so variable names match exactly}
+\NormalTok{eji\_dictionary[}\StringTok{"2024 VARIABLE NAME"}\NormalTok{] }\OperatorTok{=}\NormalTok{ eji\_dictionary[}\StringTok{"2024 VARIABLE NAME"}\NormalTok{].}\BuiltInTok{str}\NormalTok{.strip()}
+
+\CommentTok{\# Show full variable descriptions instead of cutting them off}
+\NormalTok{pd.set\_option(}\StringTok{"display.max\_colwidth"}\NormalTok{, }\DecValTok{120}\NormalTok{)}
+
+\CommentTok{\# List the Social Vulnerability Module variables}
+\NormalTok{eji\_dictionary.loc[eji\_dictionary[}\StringTok{"MODULE"}\NormalTok{] }\OperatorTok{==} \StringTok{"SVM"}\NormalTok{,}
+\NormalTok{                   [}\StringTok{"2024 VARIABLE NAME"}\NormalTok{, }\StringTok{"2024 VARIABLE DESCRIPTION"}\NormalTok{, }\StringTok{"DOMAIN"}\NormalTok{]]}
+\end{Highlighting}
+\end{Shaded}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+& 2024 VARIABLE NAME & 2024 VARIABLE DESCRIPTION & DOMAIN \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+19 & E\_MINRTY & Percentage of persons who identify as Hispanic or
+Latino (of any race); Black and African American, Not Hispanic or ... &
+SVM DOM1 \\
+20 & EPL\_MINRTY & Percentile rank of percentage of persons who identify
+as Hispanic or Latino (of any race); Black and African America... & SVM
+DOM1 \\
+21 & SPL\_SVM\_DOM1 & Domain consisting of the percentage of persons who
+identify as Hispanic or Latino (of any race); Black and African A... &
+SVM DOM1 \\
+22 & RPL\_SVM\_DOM1 & Percentile rank of domain consisting of the
+percentage of persons who identify as Hispanic or Latino (of any race);
+... & SVM DOM1 \\
+23 & E\_POV200 & Percentage of persons with income below 200\% of the
+federal poverty level & SVM DOM2 \\
+24 & EPL\_POV200 & Percentile rank of the percentage of persons with
+income below 200\% of federal poverty level & SVM DOM2 \\
+25 & E\_NOHSDP & Percentage of persons with no high school diploma (age
+25+) & SVM DOM2 \\
+26 & EPL\_NOHSDP & Percentile rank of percentage of persons with no high
+school diploma (age 25+) & SVM DOM2 \\
+27 & E\_UNEMP & Percentage of persons who are unemployed & SVM DOM2 \\
+28 & EPL\_UNEMP & Percentile rank of the percentage of persons who are
+unemployed & SVM DOM2 \\
+29 & E\_RENTER & Percentage of housing units that are renter occupied &
+SVM DOM2 \\
+30 & EPL\_RENTER & Percentile rank of the percentage of housing units
+that are renter occupied & SVM DOM2 \\
+31 & E\_HOUBDN & Percentage of households that make less than 75,000 who
+are considered burdened by housing costs (i.e., pay greater ... & SVM
+DOM2 \\
+32 & EPL\_HOUBDN & Percentile rank of the percentage of households that
+make less than 75,000 who are considered burdened by housing co... & SVM
+DOM2 \\
+33 & E\_UNINSUR & Percentage of persons who are uninsured (i.e., have no
+health insurance) & SVM DOM2 \\
+34 & EPL\_UNINSUR & Percentile rank of the percentage of persons who are
+uninsured & SVM DOM2 \\
+35 & E\_NOINT & Percentage of persons without internet & SVM DOM2 \\
+36 & EPL\_NOINT & Percentile rank of the percentage of persons without
+internet & SVM DOM2 \\
+37 & SPL\_SVM\_DOM2 & Domain consisting of persons below 200\% of the
+federal poverty level, with no high school diploma, unemployed, rente...
+& SVM DOM2 \\
+38 & RPL\_SVM\_DOM2 & Percentile rank of the domain consisting of
+persons below 200\% of the federal poverty level, with no high school
+dip... & SVM DOM2 \\
+39 & E\_AGE65 & Persons aged 65 and older & SVM DOM3 \\
+40 & EPL\_AGE65 & Percentile rank of the percentage of persons aged 65
+and older & SVM DOM3 \\
+41 & E\_AGE17 & Persons aged 17 and younger & SVM DOM3 \\
+42 & EPL\_AGE17 & Percentile rank of the percentage of persons aged 17
+and younger estimate & SVM DOM3 \\
+43 & E\_DISABL & Percentage of civilian noninstitutionalized persons
+with a disability & SVM DOM3 \\
+44 & EPL\_DISABL & Percentile rank of the percentage of civilian
+noninstitutionalized population with a disability & SVM DOM3 \\
+45 & E\_LIMENG & Percentage of persons (age 5+) who speak English "less
+than well" & SVM DOM3 \\
+46 & EPL\_LIMENG & Percentile rank of the percentage of persons (age 5+)
+who speak English "less than well" & SVM DOM3 \\
+47 & SPL\_SVM\_DOM3 & Domain consisting of English language proficiency,
+aged 65 or older, aged 17 or younger, and civilian with a disability &
+SVM DOM3 \\
+48 & RPL\_SVM\_DOM3 & Percentile rank of the domain consisting of
+English language proficiency, aged 65 or older, aged 17 or younger, and
+... & SVM DOM3 \\
+49 & E\_MOBILE & Percentage of housing units designated as mobile homes
+& SVM DOM4 \\
+50 & EPL\_MOBILE & Percentile rank of the percentage of housing units
+designated as mobile homes estimate & SVM DOM4 \\
+51 & E\_GROUPQ & Percentage of persons living in group quarters & SVM
+DOM4 \\
+52 & EPL\_GROUPQ & Percentile rank of the percentage of persons living
+in group quarters & SVM DOM4 \\
+53 & SPL\_SVM\_DOM4 & Domain consisting of mobile homes and housing with
+group quarters & SVM DOM4 \\
+54 & RPL\_SVM\_DOM4 & Percentile rank of the domain consisting of mobile
+homes and housing with group quarters & SVM DOM4 \\
+55 & SPL\_SVM & Summation of the Social Vulnerability Module percentile
+ranks & No Value \\
+56 & RPL\_SVM & Percentile ranks of Social Vulnerability Module & No
+Value \\
+\end{longtable}
+}
+
+From these, I selected \texttt{E\_MINRTY}, the estimated
+\textbf{percentage of residents in a census tract who identify as a
+racial or ethnic minority}. In the EJI, this includes everyone except
+those who identify as non-Hispanic white: Hispanic or Latino residents
+of any race, and Black, Asian, American Indian and Alaska Native, Native
+Hawaiian and Pacific Islander, multiracial, and other non-Hispanic
+residents. Minority communities in the U.S. have historically faced more
+barriers to disaster aid, insurance, and recovery resources, making this
+variable important for understanding wildfire recovery.
+
+\subsubsection{Matching CRSs}\label{matching-crss}
+
+The EJI data and the fire perimeters use different CRSs, so I reproject
+both to \textbf{EPSG:3857 (Web Mercator)}. This is the projected CRS
+that \texttt{contextily} basemap tiles use.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Reproject all layers to Web Mercator to match the basemap tiles}
+\NormalTok{eji }\OperatorTok{=}\NormalTok{ eji.to\_crs(}\StringTok{"EPSG:3857"}\NormalTok{)}
+\NormalTok{eaton\_3857 }\OperatorTok{=}\NormalTok{ eaton.to\_crs(}\StringTok{"EPSG:3857"}\NormalTok{)}
+\NormalTok{palisades\_3857 }\OperatorTok{=}\NormalTok{ palisades.to\_crs(}\StringTok{"EPSG:3857"}\NormalTok{)}
+
+\CommentTok{\# Check that all three layers share the same CRS}
+\ControlFlowTok{assert}\NormalTok{ eji.crs }\OperatorTok{==}\NormalTok{ eaton\_3857.crs }\OperatorTok{==}\NormalTok{ palisades\_3857.crs}
+\end{Highlighting}
+\end{Shaded}
+
+\subsubsection{Finding the census tracts inside each
+fire}\label{finding-the-census-tracts-inside-each-fire}
+
+A \textbf{spatial join} (\texttt{gpd.sjoin()}) keeps every census tract
+that touches a fire perimeter. Then \textbf{clipping}
+(\texttt{gpd.clip()}) trims those tracts so only the part inside the
+burn area remains.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Keep the census tracts that intersect each fire perimeter}
+\NormalTok{eji\_palisades }\OperatorTok{=}\NormalTok{ gpd.sjoin(eji, palisades\_3857)}
+\NormalTok{eji\_eaton }\OperatorTok{=}\NormalTok{ gpd.sjoin(eji, eaton\_3857)}
+
+\CommentTok{\# Trim the tracts to the exact fire boundary}
+\NormalTok{eji\_palisades\_clip }\OperatorTok{=}\NormalTok{ gpd.clip(eji\_palisades, palisades\_3857)}
+\NormalTok{eji\_eaton\_clip }\OperatorTok{=}\NormalTok{ gpd.clip(eji\_eaton, eaton\_3857)}
+
+\CommentTok{\# Count the census tracts inside each fire}
+\BuiltInTok{print}\NormalTok{(}\StringTok{"Palisades tracts:"}\NormalTok{, }\BuiltInTok{len}\NormalTok{(eji\_palisades\_clip))}
+\BuiltInTok{print}\NormalTok{(}\StringTok{"Eaton tracts:"}\NormalTok{, }\BuiltInTok{len}\NormalTok{(eji\_eaton\_clip))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Palisades tracts: 15
+Eaton tracts: 18
+\end{verbatim}
+
+The tract counts above confirm that the spatial join and clip worked,
+since each fire has census tracts inside its perimeter.
+
+\subsubsection{Comparing the spatial join and the
+clip}\label{comparing-the-spatial-join-and-the-clip}
+
+The map below shows the census tracts from the spatial join (light blue)
+and each fire perimeter (red) for both fires.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Visualize census tracts and fire perimeters side by side}
+\NormalTok{fig, (ax1, ax2) }\OperatorTok{=}\NormalTok{ plt.subplots(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{, figsize}\OperatorTok{=}\NormalTok{(}\DecValTok{14}\NormalTok{, }\DecValTok{7}\NormalTok{))}
+
+\CommentTok{\# Palisades: add census tracts of the burn area}
+\NormalTok{eji\_palisades.plot(ax}\OperatorTok{=}\NormalTok{ax1,}
+\NormalTok{                   color}\OperatorTok{=}\StringTok{"lightblue"}\NormalTok{,}
+\NormalTok{                   edgecolor}\OperatorTok{=}\StringTok{"darkblue"}\NormalTok{,}
+\NormalTok{                   linewidth}\OperatorTok{=}\FloatTok{0.5}\NormalTok{,}
+\NormalTok{                   alpha}\OperatorTok{=}\FloatTok{0.6}\NormalTok{,}
+\NormalTok{                   label}\OperatorTok{=}\StringTok{"Census tracts"}
+\NormalTok{                   )}
+\CommentTok{\# Palisades: add fire perimeter}
+\NormalTok{palisades\_3857.plot(ax}\OperatorTok{=}\NormalTok{ax1,}
+\NormalTok{                    color}\OperatorTok{=}\StringTok{"red"}\NormalTok{,}
+\NormalTok{                    alpha}\OperatorTok{=}\FloatTok{0.4}\NormalTok{,}
+\NormalTok{                    edgecolor}\OperatorTok{=}\StringTok{"darkred"}\NormalTok{,}
+\NormalTok{                    linewidth}\OperatorTok{=}\DecValTok{2}\NormalTok{,}
+\NormalTok{                    label}\OperatorTok{=}\StringTok{"Palisades perimeter"}
+\NormalTok{                    )}
+\CommentTok{\# Palisades: add legend}
+\NormalTok{plot\_scale }\OperatorTok{=}\NormalTok{ [Patch(facecolor}\OperatorTok{=}\StringTok{"lightblue"}\NormalTok{,}
+\NormalTok{                    edgecolor}\OperatorTok{=}\StringTok{"darkblue"}\NormalTok{,}
+\NormalTok{                    label}\OperatorTok{=}\StringTok{"Census tracts"}\NormalTok{),}
+\NormalTok{              Patch(facecolor}\OperatorTok{=}\StringTok{"red"}\NormalTok{,}
+\NormalTok{                    edgecolor}\OperatorTok{=}\StringTok{"darkred"}\NormalTok{,}
+\NormalTok{                    label}\OperatorTok{=}\StringTok{"Palisades perimeter"}
+\NormalTok{                    )]}
+\NormalTok{ax1.legend(handles}\OperatorTok{=}\NormalTok{plot\_scale, loc}\OperatorTok{=}\StringTok{"lower left"}\NormalTok{)}
+
+\CommentTok{\# Palisades: add title and hide the axes}
+\NormalTok{ax1.set\_title(}\StringTok{"Palisades fire"}\NormalTok{, fontsize}\OperatorTok{=}\DecValTok{14}\NormalTok{, fontweight}\OperatorTok{=}\StringTok{"bold"}\NormalTok{)}
+\NormalTok{ax1.axis(}\StringTok{"off"}\NormalTok{)}
+
+\CommentTok{\# Eaton: add census tracts of the burn area}
+\NormalTok{eji\_eaton.plot(ax}\OperatorTok{=}\NormalTok{ax2,}
+\NormalTok{               color}\OperatorTok{=}\StringTok{"lightblue"}\NormalTok{,}
+\NormalTok{               edgecolor}\OperatorTok{=}\StringTok{"darkblue"}\NormalTok{,}
+\NormalTok{               linewidth}\OperatorTok{=}\FloatTok{0.5}\NormalTok{,}
+\NormalTok{               alpha}\OperatorTok{=}\FloatTok{0.6}\NormalTok{,}
+\NormalTok{               label}\OperatorTok{=}\StringTok{"Census tracts"}
+\NormalTok{               )}
+\CommentTok{\# Eaton: add fire perimeter}
+\NormalTok{eaton\_3857.plot(ax}\OperatorTok{=}\NormalTok{ax2,}
+\NormalTok{                color}\OperatorTok{=}\StringTok{"red"}\NormalTok{,}
+\NormalTok{                alpha}\OperatorTok{=}\FloatTok{0.4}\NormalTok{,}
+\NormalTok{                edgecolor}\OperatorTok{=}\StringTok{"darkred"}\NormalTok{,}
+\NormalTok{                linewidth}\OperatorTok{=}\DecValTok{2}\NormalTok{,}
+\NormalTok{                label}\OperatorTok{=}\StringTok{"Eaton perimeter"}
+\NormalTok{                )}
+\CommentTok{\# Eaton: add legend}
+\NormalTok{plot\_scale }\OperatorTok{=}\NormalTok{ [Patch(facecolor}\OperatorTok{=}\StringTok{"lightblue"}\NormalTok{,}
+\NormalTok{                    edgecolor}\OperatorTok{=}\StringTok{"darkblue"}\NormalTok{,}
+\NormalTok{                    label}\OperatorTok{=}\StringTok{"Census tracts"}\NormalTok{),}
+\NormalTok{              Patch(facecolor}\OperatorTok{=}\StringTok{"red"}\NormalTok{,}
+\NormalTok{                    edgecolor}\OperatorTok{=}\StringTok{"darkred"}\NormalTok{,}
+\NormalTok{                    label}\OperatorTok{=}\StringTok{"Eaton perimeter"}\NormalTok{)]}
+\NormalTok{ax2.legend(handles}\OperatorTok{=}\NormalTok{plot\_scale, }
+\NormalTok{loc}\OperatorTok{=}\StringTok{"lower right"}
+\NormalTok{)}
+\CommentTok{\# Eaton: add title and hide the axes}
+\NormalTok{ax2.set\_title(}\StringTok{"Eaton fire"}\NormalTok{, fontsize}\OperatorTok{=}\DecValTok{14}\NormalTok{, fontweight}\OperatorTok{=}\StringTok{"bold"}\NormalTok{)}
+\NormalTok{ax2.axis(}\StringTok{"off"}\NormalTok{)}
+
+\CommentTok{\# Add overall title}
+\NormalTok{fig.suptitle(}\StringTok{"Census Tracts Intersecting the Palisades and Eaton Fire Perimeters"}\NormalTok{,}
+\NormalTok{             fontsize}\OperatorTok{=}\DecValTok{16}\NormalTok{, fontweight}\OperatorTok{=}\StringTok{"bold"}\NormalTok{)}
+
+\CommentTok{\# Display}
+\NormalTok{plt.tight\_layout()}
+\NormalTok{plt.show()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/cell-23-output-1.pdf}}
+
+Both fires are small relative to the census tracts they affect. The
+Palisades fire covers most of several coastal and mountain tracts, while
+the Eaton fire overlaps a single large tract that includes the Angeles
+National Forest, therefore only a small portion was burned. Clipping
+retains only the section of each tract within the red fire area.
+However, EJI values still represent the population of the entire tract,
+not just those within the fire perimeter.
+
+\subsubsection{Polygon clipping}\label{polygon-clipping}
+
+The spatial join included all census tracts that intersected a fire,
+although not all areas within those tracts burned. I use
+\texttt{gpd.clip()} to extract the portions of each tract that fall
+within the fire perimeter.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Visualize the clipped census tracts side by side}
+\NormalTok{fig, (ax1, ax2) }\OperatorTok{=}\NormalTok{ plt.subplots(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{, figsize}\OperatorTok{=}\NormalTok{(}\DecValTok{14}\NormalTok{, }\DecValTok{7}\NormalTok{))}
+
+\CommentTok{\# Palisades: add clipped census tracts}
+\NormalTok{eji\_palisades\_clip.plot(ax}\OperatorTok{=}\NormalTok{ax1,}
+\NormalTok{                        color}\OperatorTok{=}\StringTok{"lightblue"}\NormalTok{,}
+\NormalTok{                        edgecolor}\OperatorTok{=}\StringTok{"darkblue"}\NormalTok{,}
+\NormalTok{                        linewidth}\OperatorTok{=}\FloatTok{0.5}\NormalTok{,}
+\NormalTok{                        alpha}\OperatorTok{=}\FloatTok{0.6}
+\NormalTok{                        )}
+\CommentTok{\# Palisades: add fire perimeter}
+\NormalTok{palisades\_3857.plot(ax}\OperatorTok{=}\NormalTok{ax1,}
+\NormalTok{                    color}\OperatorTok{=}\StringTok{"red"}\NormalTok{,}
+\NormalTok{                    alpha}\OperatorTok{=}\FloatTok{0.4}\NormalTok{,}
+\NormalTok{                    edgecolor}\OperatorTok{=}\StringTok{"darkred"}\NormalTok{,}
+\NormalTok{                    linewidth}\OperatorTok{=}\DecValTok{2}
+\NormalTok{                    )}
+\CommentTok{\# Palisades: add legend}
+\NormalTok{plot\_scale }\OperatorTok{=}\NormalTok{ [Patch(facecolor}\OperatorTok{=}\StringTok{"red"}\NormalTok{,}
+\NormalTok{                    edgecolor}\OperatorTok{=}\StringTok{"darkred"}\NormalTok{,}
+\NormalTok{                    alpha}\OperatorTok{=}\FloatTok{0.4}\NormalTok{,}
+\NormalTok{                    label}\OperatorTok{=}\StringTok{"Clipped census tracts (Palisades)"}\NormalTok{)]}
+
+\NormalTok{ax1.legend(handles}\OperatorTok{=}\NormalTok{plot\_scale, loc}\OperatorTok{=}\StringTok{"lower left"}\NormalTok{)}
+
+\CommentTok{\# Palisades: add title and hide the axes}
+\NormalTok{ax1.set\_title(}\StringTok{"Palisades fire"}\NormalTok{, fontsize}\OperatorTok{=}\DecValTok{14}\NormalTok{, fontweight}\OperatorTok{=}\StringTok{"bold"}\NormalTok{)}
+\NormalTok{ax1.axis(}\StringTok{"off"}\NormalTok{)}
+
+\CommentTok{\# Eaton: add clipped census tracts}
+\NormalTok{eji\_eaton\_clip.plot(ax}\OperatorTok{=}\NormalTok{ax2,}
+\NormalTok{                    color}\OperatorTok{=}\StringTok{"lightblue"}\NormalTok{,}
+\NormalTok{                    edgecolor}\OperatorTok{=}\StringTok{"darkblue"}\NormalTok{,}
+\NormalTok{                    linewidth}\OperatorTok{=}\FloatTok{0.5}\NormalTok{,}
+\NormalTok{                    alpha}\OperatorTok{=}\FloatTok{0.6}
+\NormalTok{                    )}
+\CommentTok{\# Eaton: add fire perimeter}
+\NormalTok{eaton\_3857.plot(ax}\OperatorTok{=}\NormalTok{ax2,}
+\NormalTok{                color}\OperatorTok{=}\StringTok{"red"}\NormalTok{,}
+\NormalTok{                alpha}\OperatorTok{=}\FloatTok{0.4}\NormalTok{,}
+\NormalTok{                edgecolor}\OperatorTok{=}\StringTok{"darkred"}\NormalTok{,}
+\NormalTok{                linewidth}\OperatorTok{=}\DecValTok{2}
+\NormalTok{                )}
+\CommentTok{\# Eaton: add legend}
+\NormalTok{plot\_scale }\OperatorTok{=}\NormalTok{ [Patch(facecolor}\OperatorTok{=}\StringTok{"red"}\NormalTok{,}
+\NormalTok{                    edgecolor}\OperatorTok{=}\StringTok{"darkred"}\NormalTok{,}
+\NormalTok{                    alpha}\OperatorTok{=}\FloatTok{0.4}\NormalTok{,}
+\NormalTok{                    label}\OperatorTok{=}\StringTok{"Clipped census tracts (Eaton)"}\NormalTok{)]}
+
+\NormalTok{ax2.legend(handles}\OperatorTok{=}\NormalTok{plot\_scale, loc}\OperatorTok{=}\StringTok{"lower right"}\NormalTok{)}
+
+\CommentTok{\# Eaton: add title and hide the axes}
+\NormalTok{ax2.set\_title(}\StringTok{"Eaton fire"}\NormalTok{, fontsize}\OperatorTok{=}\DecValTok{14}\NormalTok{, fontweight}\OperatorTok{=}\StringTok{"bold"}\NormalTok{)}
+\NormalTok{ax2.axis(}\StringTok{"off"}\NormalTok{)}
+
+\CommentTok{\# Add overall title}
+\NormalTok{fig.suptitle(}\StringTok{"Census Tracts Clipped to the Palisades and Eaton Fire Perimeters"}\NormalTok{,}
+\NormalTok{             fontsize}\OperatorTok{=}\DecValTok{16}\NormalTok{,}
+\NormalTok{             fontweight}\OperatorTok{=}\StringTok{"bold"}
+\NormalTok{             )}
+\CommentTok{\# Display}
+\NormalTok{plt.tight\_layout()}
+\NormalTok{plt.show()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/cell-24-output-1.pdf}}
+
+The clipped tracts now align with each fire perimeter. The lines within
+the red area indicate where each census tract was divided. For the Eaton
+fire, most of the large forest tract is excluded, leaving only the
+burned area. I use these clipped tracts for the EJI comparison below, as
+they include only areas within the fire perimeters.
+
+\subsubsection{Fire perimeters on a
+basemap}\label{fire-perimeters-on-a-basemap}
+
+To identify the locations of the two fires in Los Angeles County, I plot
+their perimeters on a street basemap.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Plot both fire perimeters}
+\NormalTok{fig, ax }\OperatorTok{=}\NormalTok{ plt.subplots(}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{, figsize}\OperatorTok{=}\NormalTok{(}\DecValTok{14}\NormalTok{, }\DecValTok{12}\NormalTok{))}
+
+\CommentTok{\# Add Palisades fire perimeter}
+\NormalTok{palisades\_3857.plot(ax}\OperatorTok{=}\NormalTok{ax,}
+\NormalTok{                    color}\OperatorTok{=}\StringTok{"lightblue"}\NormalTok{,}
+\NormalTok{                    alpha}\OperatorTok{=}\FloatTok{0.6}\NormalTok{,}
+\NormalTok{                    edgecolor}\OperatorTok{=}\StringTok{"steelblue"}\NormalTok{,}
+\NormalTok{                    linewidth}\OperatorTok{=}\DecValTok{2}\NormalTok{,}
+\NormalTok{                    label}\OperatorTok{=}\StringTok{"Palisades perimeter"}
+\NormalTok{                    )}
+\CommentTok{\# Add Eaton fire perimeter}
+\NormalTok{eaton\_3857.plot(ax}\OperatorTok{=}\NormalTok{ax,}
+\NormalTok{                color}\OperatorTok{=}\StringTok{"red"}\NormalTok{,}
+\NormalTok{                alpha}\OperatorTok{=}\FloatTok{0.4}\NormalTok{,}
+\NormalTok{                edgecolor}\OperatorTok{=}\StringTok{"darkred"}\NormalTok{,}
+\NormalTok{                linewidth}\OperatorTok{=}\DecValTok{2}\NormalTok{,}
+\NormalTok{                label}\OperatorTok{=}\StringTok{"Eaton perimeter"}
+\NormalTok{                )}
+\CommentTok{\# Add legend}
+\NormalTok{plot\_scale }\OperatorTok{=}\NormalTok{ [Patch(facecolor}\OperatorTok{=}\StringTok{"lightblue"}\NormalTok{,}
+\NormalTok{                    edgecolor}\OperatorTok{=}\StringTok{"steelblue"}\NormalTok{,}
+\NormalTok{                    label}\OperatorTok{=}\StringTok{"Palisades perimeter"}\NormalTok{),}
+\NormalTok{              Patch(facecolor}\OperatorTok{=}\StringTok{"red"}\NormalTok{,}
+\NormalTok{                    edgecolor}\OperatorTok{=}\StringTok{"darkred"}\NormalTok{,}
+\NormalTok{                    label}\OperatorTok{=}\StringTok{"Eaton perimeter"}\NormalTok{)]}
+
+\NormalTok{ax.legend(}
+\NormalTok{    handles}\OperatorTok{=}\NormalTok{plot\_scale,}
+\NormalTok{    loc}\OperatorTok{=}\StringTok{"upper left"}
+\NormalTok{)}
+\CommentTok{\# Add basemap after the perimeters so it covers their extent}
+\NormalTok{ctx.add\_basemap(ax, crs}\OperatorTok{=}\NormalTok{palisades\_3857.crs, source}\OperatorTok{=}\NormalTok{ctx.providers.Esri.WorldStreetMap)}
+
+\CommentTok{\# Add title and hide the axes}
+\NormalTok{ax.set\_title(}\StringTok{"Eaton and Palisades Fire Perimeters"}\NormalTok{, fontsize}\OperatorTok{=}\DecValTok{14}\NormalTok{, fontweight}\OperatorTok{=}\StringTok{"bold"}\NormalTok{)}
+\NormalTok{ax.axis(}\StringTok{"off"}\NormalTok{)}
+
+\CommentTok{\# Display}
+\NormalTok{plt.tight\_layout()}
+\NormalTok{plt.show()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/cell-25-output-1.pdf}}
+
+The basemap indicates that the Palisades fire affected the coastal area
+between Malibu and Santa Monica, while the Eaton fire occurred in the
+foothills above Pasadena and Altadena. These locations are approximately
+40 km apart on opposite sides of Los Angeles.
+
+\subsubsection{Visualizing minority populations affected by the
+fires}\label{visualizing-minority-populations-affected-by-the-fires}
+
+To compare the communities within each fire area, I map
+\texttt{E\_MINRTY}, which estimates the percentage of residents in each
+census tract who identify as a racial or ethnic minority. I use the
+clipped tracts since they only include the areas that actually burned.
+Both maps use the same color scale, so each color stands for the same
+percentage in both panels.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Use the clipped census tracts for this map}
+\NormalTok{palisades\_tracts }\OperatorTok{=}\NormalTok{ eji\_palisades\_clip}
+\NormalTok{eaton\_tracts }\OperatorTok{=}\NormalTok{ eji\_eaton\_clip}
+
+\CommentTok{\# Create two maps side by side}
+\NormalTok{fig, (ax1, ax2) }\OperatorTok{=}\NormalTok{ plt.subplots(}\DecValTok{1}\NormalTok{, }\DecValTok{2}\NormalTok{, figsize}\OperatorTok{=}\NormalTok{(}\DecValTok{20}\NormalTok{, }\DecValTok{10}\NormalTok{))}
+
+\CommentTok{\# Select the EJI variable to map}
+\NormalTok{eji\_variable }\OperatorTok{=} \StringTok{"E\_MINRTY"}
+
+\CommentTok{\# Find common min/max for legend range}
+\NormalTok{vmin }\OperatorTok{=} \BuiltInTok{min}\NormalTok{(palisades\_tracts[eji\_variable].}\BuiltInTok{min}\NormalTok{(), eaton\_tracts[eji\_variable].}\BuiltInTok{min}\NormalTok{())}
+\NormalTok{vmax }\OperatorTok{=} \BuiltInTok{max}\NormalTok{(palisades\_tracts[eji\_variable].}\BuiltInTok{max}\NormalTok{(), eaton\_tracts[eji\_variable].}\BuiltInTok{max}\NormalTok{())}
+
+\CommentTok{\# Plot Palisades census tracts}
+\NormalTok{palisades\_tracts.plot(}
+\NormalTok{    column}\OperatorTok{=}\NormalTok{eji\_variable,}
+\NormalTok{    vmin}\OperatorTok{=}\NormalTok{vmin, vmax}\OperatorTok{=}\NormalTok{vmax,}
+\NormalTok{    cmap}\OperatorTok{=}\StringTok{"Reds"}\NormalTok{,}
+\NormalTok{    legend}\OperatorTok{=}\VariableTok{False}\NormalTok{,}
+\NormalTok{    ax}\OperatorTok{=}\NormalTok{ax1,}
+\NormalTok{    edgecolor}\OperatorTok{=}\StringTok{"black"}\NormalTok{,}
+\NormalTok{    linewidth}\OperatorTok{=}\FloatTok{0.5}\NormalTok{,}
+\NormalTok{    alpha}\OperatorTok{=}\FloatTok{0.85}
+\NormalTok{)}
+\NormalTok{ax1.set\_title(}\StringTok{"Minority Population in Palisades Fire Area"}\NormalTok{, fontsize}\OperatorTok{=}\DecValTok{20}\NormalTok{)}
+\NormalTok{ax1.axis(}\StringTok{"off"}\NormalTok{)}
+
+\CommentTok{\# Plot Eaton census tracts}
+\NormalTok{eaton\_tracts.plot(}
+\NormalTok{    column}\OperatorTok{=}\NormalTok{eji\_variable,}
+\NormalTok{    vmin}\OperatorTok{=}\NormalTok{vmin, vmax}\OperatorTok{=}\NormalTok{vmax,}
+\NormalTok{    cmap}\OperatorTok{=}\StringTok{"Reds"}\NormalTok{,}
+\NormalTok{    legend}\OperatorTok{=}\VariableTok{False}\NormalTok{,}
+\NormalTok{    ax}\OperatorTok{=}\NormalTok{ax2,}
+\NormalTok{    edgecolor}\OperatorTok{=}\StringTok{"black"}\NormalTok{,}
+\NormalTok{    linewidth}\OperatorTok{=}\FloatTok{0.5}\NormalTok{,}
+\NormalTok{    alpha}\OperatorTok{=}\FloatTok{0.85}
+\NormalTok{)}
+\NormalTok{ax2.set\_title(}\StringTok{"Minority Population in Eaton Fire Area"}\NormalTok{, fontsize}\OperatorTok{=}\DecValTok{20}\NormalTok{)}
+\NormalTok{ax2.axis(}\StringTok{"off"}\NormalTok{)}
+
+\CommentTok{\# Add basemaps using contextily}
+\NormalTok{ctx.add\_basemap(ax1, crs}\OperatorTok{=}\NormalTok{palisades\_tracts.crs, source}\OperatorTok{=}\NormalTok{ctx.providers.Esri.WorldStreetMap)}
+\NormalTok{ctx.add\_basemap(ax2, crs}\OperatorTok{=}\NormalTok{eaton\_tracts.crs, source}\OperatorTok{=}\NormalTok{ctx.providers.Esri.WorldStreetMap)}
+
+\CommentTok{\# Add overall title}
+\NormalTok{fig.suptitle(}\StringTok{"Percent of Minority Population {-} Fire Areas Comparison"}\NormalTok{, fontsize}\OperatorTok{=}\DecValTok{28}\NormalTok{, y}\OperatorTok{=}\FloatTok{0.95}\NormalTok{)}
+
+\CommentTok{\# Add shared colorbar at the bottom}
+\NormalTok{cmap }\OperatorTok{=}\NormalTok{ plt.get\_cmap(}\StringTok{"Reds"}\NormalTok{)}
+\NormalTok{sm }\OperatorTok{=}\NormalTok{ plt.cm.ScalarMappable(norm}\OperatorTok{=}\NormalTok{plt.Normalize(vmin}\OperatorTok{=}\NormalTok{vmin, vmax}\OperatorTok{=}\NormalTok{vmax), cmap}\OperatorTok{=}\NormalTok{cmap)}
+\NormalTok{cbar\_ax }\OperatorTok{=}\NormalTok{ fig.add\_axes([}\FloatTok{0.25}\NormalTok{, }\FloatTok{0.08}\NormalTok{, }\FloatTok{0.5}\NormalTok{, }\FloatTok{0.02}\NormalTok{])  }\CommentTok{\# [left, bottom, width, height]}
+\NormalTok{cbar }\OperatorTok{=}\NormalTok{ fig.colorbar(sm, cax}\OperatorTok{=}\NormalTok{cbar\_ax, orientation}\OperatorTok{=}\StringTok{"horizontal"}\NormalTok{)}
+\NormalTok{cbar.set\_label(}\StringTok{"Residents who identify as a racial or ethnic minority (\%)"}\NormalTok{, fontsize}\OperatorTok{=}\DecValTok{18}\NormalTok{)}
+
+\CommentTok{\# Display}
+\NormalTok{plt.show()}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{index_files/figure-pdf/cell-26-output-1.pdf}}
+
+\subsection{Conclusion}\label{conclusion-1}
+
+Each map shows census tract areas inside one fire perimeter, colored by
+the estimated percentage of residents who identify as a racial or ethnic
+minority. Darker red means a higher percentage, and both maps use the
+same scale for direct comparison. Most tracts in the Palisades fire area
+are light, which means a lower share of minority residents. Most tracts
+in the Eaton fire area are much darker, especially in Altadena on the
+western edge of the fire. Along with Part 1, this analysis shows both
+where the fires burned and who lived in the affected areas.
+
+\subsubsection{Implications}\label{implications}
+
+Even though the two fires started on the same day in the same county,
+they affected very different communities. The Eaton fire burned through
+neighborhoods with a much higher share of racial and ethnic minority
+residents than the Palisades fire. Since minority communities have often
+faced more barriers to insurance payouts, disaster aid, and rebuilding,
+the same disaster can lead to very different recoveries. Relief efforts
+should consider these differences so support reaches the communities
+that may need it most.
+
+\subsubsection{Limitations}\label{limitations}
+
+This data has some limits. First, \texttt{E\_MINRTY} describes each
+census tract as a whole, so it cannot show exactly who lived inside the
+burned area, especially in tracts that were only partly burned. Second,
+the values come from American Community Survey 5-year estimates
+collected before 2025, so they may not reflect who lived there in
+January 2025. Finally, \texttt{E\_MINRTY} only measures race and
+ethnicity. It does not include income, insurance coverage, or home
+ownership, which also affect how well a community can recover after a
+wildfire.
+
+\section{Github Repository}\label{github-repository}
+
+More content, including the full step-by-step notebooks for both
+analyses, is available in my GitHub repository:
+\href{https://github.com/Amapolaa/Eaton-Palisades-Fire}{Eaton-Palisades-Fire}.
+
+\section{Acknowledgments}\label{acknowledgments}
+
+The code in this post is adapted from exercises by Carmen Galaz García
+for EDS 220: Working with Environmental Datasets at the Bren School, UC
+Santa Barbara (Galaz García, 2026).
+
+\section{References}\label{references}
+
+California Governor's Office of Emergency Services. (2026, January 7).
+\emph{A year after the LA fires: Pacific Palisades and Altadena
+communities recover}.
+\url{https://www.news.caloes.ca.gov/a-year-after-the-la-fires-pacific-palisades-and-altadena-communities-recover/}
+
+Centers for Disease Control and Prevention, \& Agency for Toxic
+Substances and Disease Registry. (2024). \emph{2024 Environmental
+Justice Index} {[}Data set{]}. Retrieved December 7, 2026, from
+\url{https://www.atsdr.cdc.gov/place-health/php/eji/eji-data-download.html}
+
+Earth Resources Observation and Science (EROS) Center. (2020).
+\emph{Landsat 8--9 Operational Land Imager / Thermal Infrared Sensor
+Level-2, Collection 2} {[}Data set{]}. U.S. Geological Survey. Retrieved
+December 9, 2026, from \url{https://doi.org/10.5066/P9OGBGM6}
+
+Galaz García, C. (2026). \emph{EDS 220: Working with environmental
+datasets} {[}Course materials{]}. Bren School of Environmental Science
+\& Management, University of California, Santa Barbara.
+\url{https://meds-eds-220.github.io/MEDS-eds-220-course/}
+
+Los Angeles County Enterprise GIS. (2025). \emph{Palisades and Eaton
+dissolved fire perimeters (2025)} {[}Data set{]}.
+\url{https://egis-lacounty.hub.arcgis.com/maps/ad51845ea5fb4eb483bc2a7c38b2370c/about}
+
+Riebeek, H. (2014, March 14). \emph{Why is that forest red and that
+cloud blue? How to interpret a false-color satellite image}. NASA Earth
+Observatory.
+\url{https://science.nasa.gov/earth/earth-observatory/how-to-interpret-a-false-color-satellite-image/}
+
+Swope, E. (2025, January 7). \emph{Firefighters battle the Palisades
+Fire as it burns multiple structures in the Pacific Palisades
+neighborhood} {[}Photograph{]}. Associated Press. In \emph{Palisades and
+Eaton fire have been fully contained as LA begins road to recovery}, The
+National Desk.
+\url{https://thenationaldesk.com/news/americas-news-now/palisades-and-eaton-fire-have-been-fully-contained-as-la-begins-road-to-recovery-mayor-karen-bass-calfire-gavin-newsom-los-angeles-california-santa-ana-winds-altadena}
+
+
+
+
+\end{document}

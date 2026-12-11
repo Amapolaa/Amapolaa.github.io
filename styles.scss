@@ -43,3 +43,14 @@ h1, h2 {
   object-position: center top;
   border-radius: 6px !important;
 }
+
+/* Make figures shrink to fit the page instead of scrolling */
+.cell-output-display img,
+.cell-output-display svg {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+.cell-output-display {
+  overflow-x: visible !important;
+}
