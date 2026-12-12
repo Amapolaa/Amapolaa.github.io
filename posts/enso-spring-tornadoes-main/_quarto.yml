@@ -1,5 +1,0 @@
-project:
-  output-dir: docs
-  execute-dir: project
-  render:
-    - reports/enso-tornado-blog.qmd

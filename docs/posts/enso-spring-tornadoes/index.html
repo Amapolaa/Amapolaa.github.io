@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Amapola Garcia">
+<meta name="dcterms.date" content="2026-12-11">
+<meta name="description" content="Is winter ENSO linked to spring tornado counts in Texas, Oklahoma, and Kansas?">
+
+<title>From Pacific Winters to Spring Tornadoes – Amapola Garcia</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-51e28b9d5ef7aa654acc9d4d51f75170.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="../../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Amapola Garcia</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../post.html"> 
+<span class="menu-text">Blog</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../resources.html"> 
+<span class="menu-text">Resources</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-page-left">
+      <h1 class="title">From Pacific Winters to Spring Tornadoes</h1>
+                  <div>
+        <div class="description">
+          Is winter ENSO linked to spring tornado counts in Texas, Oklahoma, and Kansas?
+        </div>
+      </div>
+                          <div class="quarto-categories">
+                <div class="quarto-category">R</div>
+                <div class="quarto-category">Statistics</div>
+                <div class="quarto-category">MEDS</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta column-page-left">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>Amapola Garcia </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">December 11, 2026</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a>
+  <ul class="collapse">
+  <li><a href="#why-this-matters" id="toc-why-this-matters" class="nav-link" data-scroll-target="#why-this-matters">Why this matters</a></li>
+  <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
+  <li><a href="#tornado-reports" id="toc-tornado-reports" class="nav-link" data-scroll-target="#tornado-reports">Tornado reports</a></li>
+  <li><a href="#enso-conditions" id="toc-enso-conditions" class="nav-link" data-scroll-target="#enso-conditions">ENSO conditions</a></li>
+  <li><a href="#preparing-the-data" id="toc-preparing-the-data" class="nav-link" data-scroll-target="#preparing-the-data">Preparing the data</a></li>
+  </ul></li>
+  <li><a href="#a-first-look-at-the-data" id="toc-a-first-look-at-the-data" class="nav-link" data-scroll-target="#a-first-look-at-the-data">A first look at the data</a>
+  <ul class="collapse">
+  <li><a href="#summary-statistics" id="toc-summary-statistics" class="nav-link" data-scroll-target="#summary-statistics">Summary statistics</a></li>
+  <li><a href="#tornado-reports-over-time" id="toc-tornado-reports-over-time" class="nav-link" data-scroll-target="#tornado-reports-over-time">Tornado reports over time</a></li>
+  <li><a href="#tornado-counts-and-oni" id="toc-tornado-counts-and-oni" class="nav-link" data-scroll-target="#tornado-counts-and-oni">Tornado counts and ONI</a></li>
+  <li><a href="#tornado-counts-by-month" id="toc-tornado-counts-by-month" class="nav-link" data-scroll-target="#tornado-counts-by-month">Tornado counts by month</a></li>
+  <li><a href="#how-might-winter-enso-be-linked-to-spring-tornadoes" id="toc-how-might-winter-enso-be-linked-to-spring-tornadoes" class="nav-link" data-scroll-target="#how-might-winter-enso-be-linked-to-spring-tornadoes">How might winter ENSO be linked to spring tornadoes?</a></li>
+  <li><a href="#what-i-expected-to-find" id="toc-what-i-expected-to-find" class="nav-link" data-scroll-target="#what-i-expected-to-find">What I expected to find</a></li>
+  <li><a href="#statistical-model" id="toc-statistical-model" class="nav-link" data-scroll-target="#statistical-model">Statistical model</a></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">Results</a></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">Discussion</a></li>
+  <li><a href="#limitations" id="toc-limitations" class="nav-link" data-scroll-target="#limitations">Limitations</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block column-page-left" id="quarto-document-content">
+
+
+
+
+
+<div class="quarto-figure quarto-figure-left">
+<figure class="figure">
+<p><img src="Supercell Medium.png" class="img-fluid quarto-figure quarto-figure-left figure-img" alt="Cumulonimbus cloud"></p>
+</figure>
+</div>
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
+<p><em>Can winter conditions in the tropical Pacific provide insight into spring tornado activity in Texas, Oklahoma, and Kansas?</em></p>
+<p>Texas, Oklahoma and Kansas are in the heart of “Tornado Alley,” where spring tornadoes are a constant threat to life, property and infrastructure. El Niño and La Niña are the warm and cool phases of the El Niño–Southern Oscillation (ENSO) which is the pattern of tropical Pacific Ocean temperatures (Becker, 2014).</p>
+<p>ENSO affects the position of the jet stream over North America in winter and spring. The jet stream controls the movement of storm systems and fronts and in turn affects the amount of warm, moist air from the Gulf of Mexico that will interact with the cold, dry air coming in from Canada which is of course vital to the formation of a tornado (Allen et al., 2015).</p>
+<p>Previous work has looked at the ENSO-tornado link in the US. Allen et al.&nbsp;(2015) found that La Niña is associated with more tornadoes and El Niño with fewer. Lepore et al.&nbsp;(2017) used ENSO to forecast March-May tornado and hail activity. In this post I look at the relationship between winter ENSO and monthly tornadoes (March-May) in Texas, Oklahoma and Kansas from 1950 to 2025.</p>
+<section id="why-this-matters" class="level2">
+<h2 class="anchored" data-anchor-id="why-this-matters">Why this matters</h2>
+<p>The link between winter ENSO and spring tornado frequency is something that could be used to underpin seasonal preparedness. Emergency managers and local agencies could use this to time their preparedness messages and to adjust their resources prior to tornado season. If I knew that La Niña winters were followed by a higher frequency of spring tornadoes then I could in theory launch our preparedness messages earlier and potentially increase staffing or shelter capacity. Insurance companies and utilities could also use this information in their own seasonal planning. This is an analysis of the monthly tornado reports and so does not in any way allow you to predict when or where an individual tornado will occur.</p>
+</section>
+<section id="data" class="level2">
+<h2 class="anchored" data-anchor-id="data">Data</h2>
+<p>I used two datasets:</p>
+<ul>
+<li><p><strong>Tornado reports:</strong> NOAA Storm Prediction Center, <a href="https://www.spc.noaa.gov/wcm/#data"><em>1950–2025 All Tornadoes</em></a></p></li>
+<li><p><strong>ENSO conditions:</strong> NOAA Oceanic Niño Index, <a href="https://psl.noaa.gov/data/correlation/oni.csv">ONI</a></p></li>
+</ul>
+</section>
+<section id="tornado-reports" class="level2">
+<h2 class="anchored" data-anchor-id="tornado-reports">Tornado reports</h2>
+<ul>
+<li><p>NOAA’s Storm Prediction Center compiles the historical tornado record from NWS storm reports to show where and when tornadoes occurred.</p></li>
+<li><p>Tornado reports come from a variety of sources including NWS damage surveys, emergency managers, law enforcement and storm spotters.</p></li>
+<li><p>Changes in how tornadoes are detected and reported (e.g., the introduction of Doppler radar in the 1990s) will affect historical tornado counts (Nouri et al., 2021). As my analysis is based on these records I present my results as patterns in <strong>reported</strong> tornadoes.</p></li>
+</ul>
+</section>
+<section id="enso-conditions" class="level2">
+<h2 class="anchored" data-anchor-id="enso-conditions">ENSO conditions</h2>
+<ul>
+<li><p>NOAA’s Climate Prediction Center calculates the Oceanic Niño Index (ONI) to track ENSO conditions. The ONI is the three month average of the sea surface temperature in the Niño 3.4 region of the tropical Pacific relative to the long term average (Barnston et al., 1997).</p>
+<ul>
+<li><strong>Positive ONI:</strong> warmer than usual</li>
+<li><strong>Negative ONI:</strong> cooler than usual</li>
+<li><strong>ONI near zero:</strong> close to the usual temperature</li>
+</ul></li>
+<li><p>ENSO has three phases: La Niña (ONI ≤ −0.5°C), neutral (between −0.5°C and 0.5°C) and El Niño (ONI ≥ 0.5°C) (Becker, 2014).</p></li>
+<li><p>I use the December-February ONI value to describe the winter before each spring. This gives a measure of tropical Pacific conditions for each winter, even if local weather varies widely by state and month.</p></li>
+</ul>
+</section>
+<section id="preparing-the-data" class="level2">
+<h2 class="anchored" data-anchor-id="preparing-the-data">Preparing the data</h2>
+<p>I’ve counted each tornado once per state and per month (removing duplicates for tornadoes that crossed county lines). I’ve included all state-months with zero tornadoes to give a complete picture of both quiet and active periods. Each spring month has been matched to the preceding winter’s ONI. The final dataset has 684 observations (76 years × 3 months × 3 states). Each observation is one state in one spring month of one year.</p>
+</section>
+</section>
+<section id="a-first-look-at-the-data" class="level1">
+<h1>A first look at the data</h1>
+<section id="summary-statistics" class="level2">
+<h2 class="anchored" data-anchor-id="summary-statistics">Summary statistics</h2>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+   0.00    3.00    9.00   16.38   23.25  129.00 </code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 4
+  st    spring_months    yr tornado_count
+  &lt;chr&gt; &lt;fct&gt;         &lt;dbl&gt;         &lt;int&gt;
+1 KS    May            2008           129</code></pre>
+</div>
+</div>
+<p>The median number of reported tornadoes per state per spring month was 9, while the mean was 16.38. The third quartile (75th percentile) was 23.25, indicating that 75% of state-months had 23 or fewer reports. Some months had much higher counts, such as 129 reports in Kansas in May 2008.</p>
+</section>
+<section id="tornado-reports-over-time" class="level2">
+<h2 class="anchored" data-anchor-id="tornado-reports-over-time">Tornado reports over time</h2>
+<p>Before looking at ONI, I plotted the total spring tornado reports for each state and year to see how counts changed over time.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>sp_labels <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(yr, st) <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">spring_total =</span> <span class="fu">sum</span>(tornado_count)) <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(yr, spring_total, <span class="at">color =</span> st)) <span class="sc">+</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>() <span class="sc">+</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Figure 1: Spring tornado reports by year (1950–2025)"</span>,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Year"</span>,</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Reported spring tornadoes"</span>,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"State"</span>,</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption>Total reported tornadoes from March through May in each state, 1950–2025</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Reported spring tornado counts fluctuate annually and were lower in the 1950s compared to later decades. This likely reflects improved detection and reporting, including Doppler radar and increased storm spotters, rather than an actual increase in tornadoes (Nouri et al., 2021).</p>
+</section>
+<section id="tornado-counts-and-oni" class="level2">
+<h2 class="anchored" data-anchor-id="tornado-counts-and-oni">Tornado counts and ONI</h2>
+<p>Next, I plotted monthly tornado counts against ONI to see whether tornado activity increased or decreased as ONI rose. Each point is a pairing of a state’s monthly spring tornado count with the ONI (in °C) for the previous winter. The dashed lines are the ENSO thresholds (±0.5°C): La Niña winters are to the left of the lines, neutral winters are between the lines, and El Niño winters are to the right. Each colored line shows the linear trend for one month. Different slopes would indicate an interaction between ONI and month.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Each state will have its own panel and color to showcase the months</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(sp_labels, <span class="fu">aes</span>(<span class="at">x =</span> ONI, <span class="at">y =</span> tornado_count, <span class="at">color =</span> <span class="fu">factor</span>(spring_months))) <span class="sc">+</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Dashed lines at the ENSO threshold (+-0.5)</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.5</span>, <span class="fl">0.5</span>), <span class="at">linetype =</span> <span class="st">"dashed"</span>, <span class="at">color =</span> <span class="st">"gray50"</span>) <span class="sc">+</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Labels for: La Niña, Neutral, El Niño</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="sc">-</span><span class="fl">1.2</span>, <span class="at">y =</span> <span class="dv">130</span>, <span class="at">label =</span> <span class="st">"La Niña"</span>, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">color =</span> <span class="st">"steelblue"</span>) <span class="sc">+</span> </span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="dv">0</span>,    <span class="at">y =</span> <span class="dv">130</span>, <span class="at">label =</span> <span class="st">"Neutral"</span>, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">color =</span> <span class="st">"gray50"</span>) <span class="sc">+</span> </span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">annotate</span>(<span class="st">"text"</span>, <span class="at">x =</span> <span class="fl">1.5</span>,  <span class="at">y =</span> <span class="dv">130</span>, <span class="at">label =</span> <span class="st">"El Niño"</span>, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">color =</span> <span class="st">"firebrick"</span>) <span class="sc">+</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="at">alpha =</span> <span class="fl">0.55</span>) <span class="sc">+</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># One trend line per month</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span>    </span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span> st) <span class="sc">+</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>      <span class="at">title =</span> <span class="st">"Spring tornado counts vs. winter ONI"</span>,</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>      <span class="at">subtitle =</span> <span class="st">"March-May, 1950-2025"</span>,</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>      <span class="at">x =</span> <span class="st">"Winter Oceanic Niño Index (ONI, °C)"</span>,</span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>      <span class="at">y =</span> <span class="st">"Reported tornadoes per state per month"</span>,</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>      <span class="at">color =</span> <span class="st">"Month"</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="960"></p>
+<figcaption>Figure 2: Monthly spring tornado counts vs.&nbsp;the preceding winter’s ONI in each state. Colored lines are linear trends for each month</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Overall the tornado numbers didn’t go up or down in a consistent fashion as ONI increased, though the trend lines do vary by month. In Kansas all three trend lines are essentially flat. In Oklahoma and Texas the May lines go up, the March and April lines in Texas go down a little. So there may be an interaction between ONI and month with ONI perhaps being more important in May. The points are all over the place across the La Niña, neutral and El Niño winters so the trends are very weak. In every state May had the highest counts and March the lowest.</p>
+</section>
+<section id="tornado-counts-by-month" class="level2">
+<h2 class="anchored" data-anchor-id="tornado-counts-by-month">Tornado counts by month</h2>
+<p>While looking at the scatter plot, I kept noticing that the biggest tornado counts almost always came from May. That made me curious. Was May just having a few extreme years, or is it truly the most active month every spring? So, I used a boxplot to compare March, April, and May side by side in each state.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(sp_labels, <span class="fu">aes</span>(<span class="at">x =</span> spring_months, <span class="at">y =</span> tornado_count, <span class="at">fill =</span> spring_months)) <span class="sc">+</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_boxplot</span>() <span class="sc">+</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">facet_wrap</span>(<span class="sc">~</span> st)<span class="sc">+</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">labs</span>(</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Reported tornado counts by spring month"</span>,</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Spring months"</span>,</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Reported tornadoes per state per month"</span>,</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">+</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_minimal</span>()  </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="index_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="768"></p>
+<figcaption>Figure 3: Spring tornado counts by state and month</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>The answer was clear. In every state, the boxes climb from March to April to May. So May isn’t just home to a few record-breaking outbreaks. It is consistently the busiest month for tornadoes. Texas stood out with the highest counts overall. May’s wide boxes show how much its activity can swing from year to year. Seeing how strongly the month and state shape tornado counts convinced me I needed to account for both before asking whether winter ENSO conditions matter.</p>
+</section>
+<section id="how-might-winter-enso-be-linked-to-spring-tornadoes" class="level2">
+<h2 class="anchored" data-anchor-id="how-might-winter-enso-be-linked-to-spring-tornadoes">How might winter ENSO be linked to spring tornadoes?</h2>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+<pre class="mermaid mermaid-js">flowchart TD
+    ENSO(("Winter ENSO")) --&gt; Count(("Monthly tornado reports"))
+    ENSO --&gt; Jet(("Jet stream position")) --&gt; Count
+    ENSO --&gt; Mexico(("Mexico temperature")) --&gt; Count
+    ENSO --&gt; Canada(("Canada temperature")) --&gt; Count
+    ENSO --&gt; Humidity(("Local humidity")) --&gt; Count
+    Month(("Spring month")) --&gt; Count
+    State(("State")) --&gt; Count
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>My DAG illustrates several potential links between winter ENSO and spring tornado activity. ENSO may shift the jet stream, which influences storm tracks and the interaction of warm, moist Gulf air with cooler Canadian air. I use the Oceanic Niño Index (ONI) to measure winter ENSO conditions, accounting for month and state. The jet stream, temperatures in Mexico and Canada, and local humidity are possible pathways not measured or tested separately.</p>
+</section>
+<section id="what-i-expected-to-find" class="level2">
+<h2 class="anchored" data-anchor-id="what-i-expected-to-find">What I expected to find</h2>
+<p>If El Niño winters are truly followed by quieter tornado seasons, as Allen et al.&nbsp;(2015) found for the United States, I would expect to see fewer spring tornadoes in Texas, Oklahoma, and Kansas after winters with a higher ONI. Instead of assuming this was true, I tested whether a warmer winter Pacific was connected to more or fewer tornadoes, while also considering state and month.</p>
+<ul>
+<li><span class="math inline">\(H_0\)</span> (null): After accounting for state and month, the expected monthly tornado count does <em>not</em> change as winter ONI increases (<span class="math inline">\(\beta_1 = 0\)</span>).</li>
+<li><span class="math inline">\(H_A\)</span> (alternative): After accounting for state and month, the expected monthly tornado count changes as winter ONI increases (<span class="math inline">\(\beta_1 \neq 0\)</span>).</li>
+</ul>
+</section>
+<section id="statistical-model" class="level2">
+<h2 class="anchored" data-anchor-id="statistical-model">Statistical model</h2>
+<p>I used a negative binomial regression to estimate how the expected monthly number of reported tornadoes changes with ONI. Tornado counts are whole numbers, cannot be negative, and include zeros. They are also right-skewed (Figure 3): most months have few tornadoes, and a few have very many. A negative binomial model allows more variation in the counts than a Poisson model. I include state and spring month because typical counts differ across places and across March, April, and May.</p>
+<p><span class="math display">\[
+\begin{gathered}
+Y \sim \operatorname{NegBin}(\mu, \theta) \\
+\log(\mu) = \beta_0 + \beta_1\,\text{ONI}
++ \text{state effect} + \text{month effect}
+\end{gathered}
+\]</span> Here,</p>
+<ul>
+<li><span class="math inline">\(Y\)</span> is the observed monthly tornado count</li>
+<li><span class="math inline">\(\mu\)</span> is the expected count</li>
+<li><span class="math inline">\(\theta\)</span> is the dispersion parameter, which controls how much the counts vary around <span class="math inline">\(\mu\)</span></li>
+<li><span class="math inline">\(\beta_1\)</span> is the change in the log of the expected count for each 1°C increase in ONI, for the same state and spring month</li>
+</ul>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fit the negative binomial model</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>tornado_model <span class="ot">&lt;-</span> MASS<span class="sc">::</span><span class="fu">glm.nb</span>(</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    tornado_count <span class="sc">~</span> ONI <span class="sc">+</span> st <span class="sc">+</span> spring_months,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> sp_labels</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="results" class="level2">
+<h2 class="anchored" data-anchor-id="results">Results</h2>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Show the estimate, standard error, z-value, and p-value for ONI</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(<span class="fu">summary</span>(tornado_model))[<span class="st">"ONI"</span>, ]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>  Estimate Std. Error    z value   Pr(&gt;|z|) 
+0.03140754 0.03747851 0.83801446 0.40202258 </code></pre>
+</div>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Convert the ONI estimate and its 95% confidence interval to percent change</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>oni <span class="ot">&lt;-</span> <span class="fu">coef</span>(<span class="fu">summary</span>(tornado_model))[<span class="st">"ONI"</span>, ]</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>estimate <span class="ot">&lt;-</span> oni[[<span class="st">"Estimate"</span>]]</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>se <span class="ot">&lt;-</span> oni[[<span class="st">"Std. Error"</span>]]</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="dv">100</span> <span class="sc">*</span> (<span class="fu">exp</span>(<span class="fu">c</span>(</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">percent_change =</span> estimate,</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">lower_95 =</span> estimate <span class="sc">-</span> <span class="fl">1.96</span> <span class="sc">*</span> se,</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">upper_95 =</span> estimate <span class="sc">+</span> <span class="fl">1.96</span> <span class="sc">*</span> se</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>)) <span class="sc">-</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>percent_change       lower_95       upper_95 
+      3.190596      -4.117850      11.056114 </code></pre>
+</div>
+</div>
+<p>After accounting for state and spring month, a 1°C higher ONI was associated with an estimated 3.2% increase in expected monthly reported tornadoes. The 95% CI was from a 4.1% decrease to an 11.1% increase, and the two-sided p-value was 0.402. As the p-value is well above 0.05 and the CI includes zero, I fail to reject the null hypothesis. I found no clear evidence of a relationship in either direction.</p>
+</section>
+<section id="discussion" class="level2">
+<h2 class="anchored" data-anchor-id="discussion">Discussion</h2>
+<p>These results show that winter ENSO conditions alone do not reliably forecast how many tornadoes will sweep through Texas, Oklahoma, and Kansas the following spring. While Allen et al.&nbsp;(2015) observed fewer tornadoes after El Niño winters across the United States, my analysis did not uncover a clear connection between winter ONI and monthly spring tornado counts in these three states. Instead, spring timing and the specific state played a much larger role in shaping tornado numbers than ONI.</p>
+<p>One reason could be that ENSO’s influence on tornadoes is more roundabout. While a warm or cool tropical Pacific can nudge the jet stream, tornadoes erupt only on those rare days when warm, humid Gulf air collides with brisk Canadian air. A single winter ONI value might miss the mark for those crucial days, especially in late spring, when ENSO’s grip often loosens. The ENSO signal itself may also fade in the southern Plains compared to the rest of the country.</p>
+<p>Still, my analysis cannot rule out a subtle or month-specific effect. The rising May trend lines in Oklahoma and Texas (Figure 2) suggest that ONI might play a bigger role in May, and evolving tornado reporting practices over time (Figure 1) add enough noise to potentially mask a small but real connection. For emergency managers, this underscores the need to stay vigilant every spring, especially in May, no matter whether the winter brought El Niño or La Niña.</p>
+</section>
+<section id="limitations" class="level2">
+<h2 class="anchored" data-anchor-id="limitations">Limitations</h2>
+<p>Before concluding, it is important to consider the limitations of this analysis:</p>
+<ol type="1">
+<li><p><strong>The SPC database only includes tornadoes that were observed and reported.</strong> Not every tornado that actually happened. Detection got better in the 1990s with Doppler radar and more trained storm spotters, so weak tornadoes in rural areas were probably missed in earlier decades (Nouri et al., 2021). Figure 1 shows lower reported counts in the 1950s, which may be due to underreporting rather than real changes in tornado activity.</p></li>
+<li><p><strong>The observations in this analysis are not fully independent.</strong> All nine state-months in a year use the same winter ONI value, and tornado outbreaks often hit neighboring states together. Since my model treats each observation as independent, the confidence interval and p-value might be too narrow.</p></li>
+<li><p><strong>The ONI gives just one number for a large region.</strong> Summarizing sea surface temperatures across the tropical Pacific. It does not capture local factors like humidity, wind shear, or temperature contrasts that actually determine if tornadoes form on a given day in Texas, Oklahoma, or Kansas.</p></li>
+<li><p><strong>There are also unmeasured pathways.</strong> My DAG suggests that winter ENSO could affect tornadoes through the jet stream and where warm, moist Gulf air meets cold, dry air from Canada along fronts. I did not have data on the jet stream, fronts, or these air masses, so I could not test these pathways directly. My model only estimates the combined effect of winter ONI on tornado counts, so I cannot say which pathway is most important or if some increase tornadoes while others decrease them.</p></li>
+<li><p><strong>Winter conditions do not always last into spring.</strong> I used the December to February ONI to describe each winter, but ENSO conditions often weaken or change in spring. This means the winter value may not match the conditions in April or May, when tornadoes are most common.</p></li>
+<li><p><strong>Monthly tornado counts can hide outbreaks.</strong> One outbreak day can produce dozens of tornadoes and make up most of a month’s total, like what happened in Kansas in May 2008. Monthly counts may miss patterns in how often tornado days actually happen.</p></li>
+<li><p><strong>This analysis only covers three states:</strong> Texas, Oklahoma, and Kansas. The link between ENSO and tornadoes might be different in other regions, like the Southeast, so these results may not apply to the rest of the United States.</p></li>
+</ol>
+</section>
+<section id="conclusion" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
+<p>I started this project wondering whether winter conditions in the tropical Pacific could predict the upcoming tornado season in Texas, Oklahoma, and Kansas. After adjusting for state and spring month, I found no clear evidence linking winter ONI to monthly tornado counts from 1950 to 2025. The estimated association was minimal, and the confidence interval included both decreases and increases in counts.</p>
+<p>The most notable finding was the seasonal pattern. In every state, May had far more reported tornadoes than March, and Texas consistently reported the highest counts. For emergency managers, this suggests that preparedness should remain a priority each spring, especially in May, regardless of winter El Niño or La Niña conditions.</p>
+<p>There is more to uncover. The rising May trend lines in Oklahoma and Texas (see Figure 2) hint that ONI’s influence might shift from month to month. Future studies could explore this by adding an ONI-by-month interaction to the model. Bringing in data on jet stream position or Gulf moisture could help test the pathways mapped in my DAG. Accounting for changes in tornado reporting or zeroing in on consistently reported stronger tornadoes might reveal a subtler ENSO signal that slipped past this analysis.</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<p>Allen, J. T., Tippett, M. K., &amp; Sobel, A. H. (2015). Influence of the El Niño/Southern Oscillation on tornado and hail frequency in the United States. <em>Nature Geoscience, 8</em>, 278–283. https://doi.org/10.1038/ngeo2385</p>
+<p>Barnston, A. G., Chelliah, M., &amp; Goldenberg, S. B. (1997). Documentation of a highly ENSO-related SST region in the equatorial Pacific: Research note. <em>Atmosphere-Ocean, 35</em>(3), 367–383. https://doi.org/10.1080/07055900.1997.9649597</p>
+<p>Becker, E. (2014, May 5). <em>What is the El Niño–Southern Oscillation (ENSO) in a nutshell?</em> Climate.gov. https://www.climate.gov/news-features/blogs/enso/what-el-nino-southern-oscillation-enso-nutshell</p>
+<p>Lepore, C., Tippett, M. K., &amp; Allen, J. T. (2017). ENSO-based probabilistic forecasts of March–May U.S. tornado and hail activity. <em>Geophysical Research Letters, 44</em>(17), 9093–9101. https://doi.org/10.1002/2017GL074781</p>
+<p>Nouri, N., Devineni, N., Were, V., et al.&nbsp;(2021). Explaining the trends and variability in the United States tornado records using climate teleconnections and shifts in observational practices. <em>Scientific Reports, 11</em>, 1741. https://doi.org/10.1038/s41598-021-81143-5</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
