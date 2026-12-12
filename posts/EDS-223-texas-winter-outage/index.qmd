@@ -14,8 +14,9 @@ code-fold: true
 ---
 
 ## Introduction
-In February 2021, Winter Storm Uri severely strained Texas’s power grid, leading the Electric Reliability Council of Texas (ERCOT) to implement rolling blackouts. Over 4.8 million customers lost power, disrupting electricity and water services statewide (Campbell, 2021). This figure highlights the crisis's scale and prompts examination of outage locations in the Houston area. Because outages reduce outdoor lighting, decreases in nighttime brightness may indicate areas that lost power.
+In February 2021, Winter Storm Uri brought record-breaking cold to Texas and severely strained the state's power grid. Unlike most of the United States, Texas runs its own grid, managed by the Electric Reliability Council of Texas (ERCOT), which is largely isolated from neighboring grids. This meant Texas could import very little electricity from other states when it needed it most. At the same time, demand for heating surged while many power plants and natural gas facilities, which were not built for extreme cold, froze and went offline. To prevent a total grid collapse, ERCOT ordered rolling blackouts. Over 4.8 million customers lost power, disrupting electricity and water services statewide (Campbell, 2021).
 
+Because the outages were so widespread and uneven, it is useful to know where they happened. In Houston, the state's largest city, outages reduced outdoor lighting, so decreases in nighttime brightness seen from satellites may indicate areas that lost power. This analysis uses that idea to map possible blackout areas and estimate how many homes were affected.
 ## Purpose
 I compare the visible Infrared Imaging Radiometer Suite (VIIRS) night-light images from February 7 and 16, 2021, to identify locations in the Houston area where nighttime brightness dropped. Then I count the mapped residential building footprints overlapping these potential outage areas.
 
@@ -314,10 +315,10 @@ tmap_arrange(feb_7_map,feb_16_map, ncol = 2, asp = NA)
 ```{r}
 #| fig-width: 8
 #| fig-height: 9
-#| out-width: "100%"
+#| out-width: "90%"
 #| code-fold: true
 #| message: false
-#|fig-cap: "Blue dots mark buildings in possible outage areas. Basemap © OpenStreetMap contributors."
+#| fig-cap: "Blue dots mark buildings in possible outage areas. Basemap © OpenStreetMap contributors."
 
 #creates one point inside each building footprint
 building_points <- sf::st_as_sf(
@@ -343,7 +344,7 @@ tm_shape(blackout_no_highways) +
   )+
   tm_add_legend(
     type = "symbols",
-    title = "Map key",
+    title = "Affected areas and Building",
     labels = c("Blackout areas", "Affected buildings"),
     fill = c("#D55E00", "#0072B2"),
     fill_alpha = c(1, 0.65)
@@ -360,8 +361,9 @@ The comparison utilizes images from only two dates. A decrease in nighttime brig
 ## Key Findings
 The VIIRS comparison revealed pockets in Houston where nighttime brightness faded between February 7 and February 16, 2021. By overlaying building maps on these dimmed zones, we pinpointed specific structures that may have been affected. While a drop in brightness hints at possible outages, these locations remain unconfirmed and should be viewed as potential, not definite, outage sites.
 
-## Future Implications
-I would cross-check the satellite-based map with utility outage records to find areas of overlap. To investigate whether lower-income neighborhoods experienced more outages, I would measure the proportion of mapped buildings in each census tract that fell within possible outage zones and compare those proportions by median household income. If utility records provide outage start and end times, I could also examine how long each community endured without power.
+## Future Work
+
+This work can be expanded on in several ways to better understand who was affected by the blackouts.I would cross-check the satellite-based map with utility outage records to find areas of overlap. To investigate whether lower-income neighborhoods experienced more outages, I would measure the proportion of mapped buildings in each census tract that fell within possible outage zones and compare those proportions by median household income. If utility records provide outage start and end times, I could also examine how long each community endured without power.
 
 ## Github Repository
 Explore the R code I used to compare Houston's night lights and map possible outage areas in the project repository [here](https://github.com/Amapolaa/Texas-Winter-Outage).
