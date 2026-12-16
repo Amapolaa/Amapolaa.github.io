@@ -15,7 +15,7 @@ execute:
   message: false
 ---
 
-![](<Supercell Medium.png>){fig-align="left" fig-alt="Cumulonimbus cloud"}
+![Cumulonimbus Cloud, Photo by:  Amapola Garcia](<Supercell Medium.png>){fig-align="left" fig-alt="Cumulonimbus cloud"}
 
 # Introduction
 
