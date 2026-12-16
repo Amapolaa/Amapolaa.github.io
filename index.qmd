@@ -17,4 +17,14 @@ about:
       href: mailto:amapola.agg@gmail.com 
 ---
 
-This is a my personal website. Happy Fall!!
+# 🌱 Welcome 🌪️ 
+
+
+
+I'm Amapola, an environmental data scientist in training at UC Santa Barbara's
+Bren School. I use data, maps, and code to explore how environmental change
+affects people and places.
+
+Check out my [posts](post.qmd) to see my latest work, or connect with me below.
+
+Thanks for stopping by!
